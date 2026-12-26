@@ -238,6 +238,10 @@ namespace Coatsink.Common
 				{
 					return null;
 				}
+			}
+
+			string IMemberSink.this[string name]
+			{
 				set
 				{
 				}
