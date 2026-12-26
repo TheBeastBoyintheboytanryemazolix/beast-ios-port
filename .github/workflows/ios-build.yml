@@ -41,7 +41,7 @@ jobs:
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
         with:
           projectPath: .
-          unityVersion: auto
+          unityVersion: 6000.3.24f1
           targetPlatform: iOS
           customParameters: -logFile /github/workspace/UnityEditor.log
 
