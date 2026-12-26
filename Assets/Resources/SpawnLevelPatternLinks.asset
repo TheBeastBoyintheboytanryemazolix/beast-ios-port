@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b011001b18c1b6e22a8134b223720a54, type: 3}
+  m_Name: SpawnLevelPatternLinks
+  m_EditorClassIdentifier:
+  _patterns:
+  - scene: Billboard
+    pattern: {fileID: 11400000, guid: 5fabc455ac1abc84bb7b5fd2bfb510aa, type: 2}
+  - scene: Blimp
+    pattern: {fileID: 11400000, guid: 5fabc455ac1abc84bb7b5fd2bfb510aa, type: 2}
+  - scene: Buoy
+    pattern: {fileID: 11400000, guid: a96a2f6b9ed70294284351f2e7d7c009, type: 2}
+  - scene: Subway
+    pattern: {fileID: 11400000, guid: 1af2a3f4bd72e184892ae95c245817de, type: 2}
+  - scene: Chute
+    pattern: {fileID: 11400000, guid: 0dfea587ea9f0714aaf605813a6deea2, type: 2}
+  - scene: Containers
+    pattern: {fileID: 11400000, guid: 1367a0833f15ac74e8330c78df520648, type: 2}
+  - scene: Elevators
+    pattern: {fileID: 11400000, guid: 31747ad75b2d28b458674eca83673fc4, type: 2}
+  - scene: Girders
+    pattern: {fileID: 11400000, guid: fd098a808ea9aad41a096751b663d4b5, type: 2}
+  - scene: Gondola
+    pattern: {fileID: 11400000, guid: 1367a0833f15ac74e8330c78df520648, type: 2}
+  - scene: Grind
+    pattern: {fileID: 11400000, guid: a5a98ce92ecd5db459d482baec55570b, type: 2}
+  - scene: Incinerator
+    pattern: {fileID: 11400000, guid: 71063d619667c5f408baa9ad1d3a1ec1, type: 2}
+  - scene: Lighthouse
+    pattern: {fileID: 11400000, guid: d540a3eb0613b74409f155cc8e549edf, type: 2}
+  - scene: Ring
+    pattern: {fileID: 11400000, guid: 38a3f653003a3844092585c1c33f4c33, type: 2}
+  - scene: Rooftop
+    pattern: {fileID: 11400000, guid: 8a0564bb967e2144ebe260ae84f32e6e, type: 2}
+  - scene: Towers
+    pattern: {fileID: 11400000, guid: d540a3eb0613b74409f155cc8e549edf, type: 2}
+  - scene: Trucks
+    pattern: {fileID: 11400000, guid: 77f134f996f8b4a498180f81a6fdc190, type: 2}
+  - scene: Vents
+    pattern: {fileID: 11400000, guid: c79ad7d7e9906bc4cac637f512b10c47, type: 2}
+  - scene: Alley
+    pattern: {fileID: 11400000, guid: 76597333632799d4d8e9e8330f25d9b6, type: 2}
+  - scene: Train
+    pattern: {fileID: 11400000, guid: 1367a0833f15ac74e8330c78df520648, type: 2}
+  - scene: Wheel
+    pattern: {fileID: 11400000, guid: 0c00221a55c384841a8f929dc60b74d0, type: 2}

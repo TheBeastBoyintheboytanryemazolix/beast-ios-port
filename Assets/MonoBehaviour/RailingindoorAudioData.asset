@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: RailingindoorAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 6
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.09
+  hardImpactVolumeModifier: 0.09
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: db1caa9b20bc79c4b8ca4a5a35727e4a, type: 3}
+  - {fileID: 8300000, guid: 5d16aa6f335ca4a448292939cf279517, type: 3}
+  - {fileID: 8300000, guid: 7827fed16a33ffc46af87feb2f1da623, type: 3}
+  - {fileID: 8300000, guid: 58057d33eeaab004e95ca3459e6be7ae, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: c30c90774301dfd4098d3953748f6d6e, type: 3}
+  - {fileID: 8300000, guid: 44fbc45597dda4d499ceea909daebaf2, type: 3}
+  - {fileID: 8300000, guid: 32613882d3315c34c91de26b7792270c, type: 3}
+  - {fileID: 8300000, guid: 605e20f323404044f81b49fe1f8fb622, type: 3}

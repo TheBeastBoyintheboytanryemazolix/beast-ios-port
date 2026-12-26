@@ -1,0 +1,117 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf12f94b81d2df21e3281032d235341, type: 3}
+  m_Name: Aquarium
+  m_EditorClassIdentifier:
+  beastTypePref:
+  - {fileID: 1709254077376921, guid: 05f0599a6347d8147bb8e4ff7fbe32e7, type: 2}
+  - {fileID: 1709254077376921, guid: b23d0b7b631cee243964423743bde6e9, type: 2}
+  - {fileID: 1709254077376921, guid: 4d1f23b1db7b3744282ac40f76fbcb48, type: 2}
+  fallbackColourIndex: 070000000200000003000000040000000500000006000000070000000800000010000000110000001200000013000000
+  fallbackSpawnLocations: 02000000
+  fallbackCostumes:
+  - Scuba
+  - SCIENTIST
+  - Security
+  - Security female
+  - Grounds keeper
+  - Grounds keeper female
+  - Pirate
+  - PENGUIN
+  levelWaves:
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Scuba
+      type: 2
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: SCIENTIST
+      type: 0
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Scuba
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Security
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: SCIENTIST
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Scuba
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: SCIENTIST
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Grounds keeper
+      type: 2
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Pirate
+      type: 1
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Security female
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Pirate
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Pirate
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Security female
+      type: 1
+  overCode: GAME_WAVES_WAVE_LOST
+  overColour: {r: 1, g: 1, b: 1, a: 1}

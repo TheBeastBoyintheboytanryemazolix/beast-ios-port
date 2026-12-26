@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5b86ccceb4b61a30aed7ab8e41de137, type: 3}
+  m_Name: Gondola
+  m_EditorClassIdentifier:
+  sceneData:
+    sceneName: Gondola
+    enableEscalations: 0
+    gameModeData:
+    - gamemode: 1
+      escalationDuration: 300
+      enableMinorEscalations: 1
+      enableMajorEscalations: 1
+      enableFinalEscalations: 1
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 2
+      escalationDuration: 0
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 4
+      escalationDuration: 300
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 8
+      escalationDuration: 0
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 16
+      escalationDuration: 300
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 32
+      escalationDuration: 0
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 64
+      escalationDuration: 300
+      enableMinorEscalations: 1
+      enableMajorEscalations: 1
+      enableFinalEscalations: 1
+      enableEscalateOnPlayerDeath: 1
+    - gamemode: 128
+      escalationDuration: 300
+      enableMinorEscalations: 1
+      enableMajorEscalations: 0
+      enableFinalEscalations: 0
+      enableEscalateOnPlayerDeath: 1

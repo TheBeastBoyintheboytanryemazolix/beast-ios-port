@@ -1,0 +1,30 @@
+using UnityEngine;
+
+[ExecuteInEditMode]
+[RequireComponent(typeof(Camera))]
+[AddComponentMenu("Image Effects/Color Adjustments/Contrast Enhance (Unsharp Mask)")]
+internal class ContrastEnhance : PostEffectsBase
+{
+	public float intensity;
+
+	public float threshhold;
+
+	private Material separableBlurMaterial;
+
+	private Material contrastCompositeMaterial;
+
+	public float blurSpread;
+
+	public Shader separableBlurShader;
+
+	public Shader contrastCompositeShader;
+
+	public override bool CheckResources()
+	{
+		return false;
+	}
+
+	private void OnRenderImage(RenderTexture source, RenderTexture destination)
+	{
+	}
+}

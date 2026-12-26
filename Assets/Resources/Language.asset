@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba863e07f3774fe7da034d37ee360fb9, type: 3}
+  m_Name: Language
+  m_EditorClassIdentifier:
+  languages:
+  - key: english
+    useIfSystemLanguageEquals: 0a0000002a000000
+    ps4For: 12000000
+  - key: french
+    useIfSystemLanguageEquals: 0e000000
+    ps4For: 0200000016000000
+  - key: brazilian_portuguese
+    useIfSystemLanguageEquals: 1c000000
+    ps4For: 1100000007000000
+  - key: german
+    useIfSystemLanguageEquals: 0f000000
+    ps4For: 04000000
+  - key: italian
+    useIfSystemLanguageEquals: 15000000
+    ps4For: 05000000
+  - key: spanish
+    useIfSystemLanguageEquals: 22000000
+    ps4For: 0300000014000000
+  - key: us
+    useIfSystemLanguageEquals:
+    ps4For: 01000000

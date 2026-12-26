@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: WheelAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.3
+  hardImpactVolumeModifier: 0.4
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 4442ca95a11a0c646a16d44ff4dc96de, type: 3}
+  - {fileID: 8300000, guid: 85215ea4f9f794d44a2fc01a5f02438f, type: 3}
+  - {fileID: 8300000, guid: 0e9d9c52cb160424ead8baca194d65ff, type: 3}
+  - {fileID: 8300000, guid: d89536118d9514544a2329192894c239, type: 3}
+  - {fileID: 8300000, guid: 5b8b3b4e6502744429ef1e7b893a1e92, type: 3}
+  - {fileID: 8300000, guid: bdbb8041dc8dc07469ce5a79de9f987d, type: 3}
+  - {fileID: 8300000, guid: b72e5e0ebac9dda4b96dcf415f6b5a5a, type: 3}
+  - {fileID: 8300000, guid: 4f96bd899d868b247bd54d7bdd61ccca, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: ac40cfd5ee037a540a2c1762a1cfdc0a, type: 3}
+  - {fileID: 8300000, guid: 560ab7f8e650ffe4aa59da8068b463a6, type: 3}
+  - {fileID: 8300000, guid: a504fdb6465da834b937ca029d9111b5, type: 3}
+  - {fileID: 8300000, guid: 793ca55aa21a8be4b8422542e33d953a, type: 3}
+  - {fileID: 8300000, guid: e635b6719e826534bb31651f8e4401c2, type: 3}
+  - {fileID: 8300000, guid: 587190363174b6c428de356d883045a3, type: 3}
+  - {fileID: 8300000, guid: 358920b27a8e5ff4d8ff30770a561ec2, type: 3}
+  - {fileID: 8300000, guid: 7c335784f1e6828439af24447053a13a, type: 3}

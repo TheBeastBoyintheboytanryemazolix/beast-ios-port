@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4730242686860875}
+  - component: {fileID: 114724804207875695}
+  m_Layer: 0
+  m_Name: Debug Manager
+  m_TagString: Debug Manager
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4730242686860875
+Transform:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!114 &114724804207875695
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7871f8ae7e1d0bcc706944445dcb0e29, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  prefabObject:
+  - {fileID: 1709254077376921, guid: c3d7cd7db3a7007499e7b2ccb934ccef, type: 2}
+  - {fileID: 1709254077376921, guid: 8bd9b46cfac629c4fa94c59a0827fdd5, type: 2}
+  - {fileID: 1709254077376921, guid: 227ad7a24d5ab9d419080c7743dc11a2, type: 2}
+  - {fileID: 1709254077376921, guid: f18846a658c2b0842896d08a45cb0c24, type: 2}
+  - {fileID: 1709254077376921, guid: 82672c304b35784419f8ef3abfc5667b, type: 2}
+  - {fileID: 1709254077376921, guid: 25c905a213e636a43b30884efbef980f, type: 2}
+  - {fileID: 1709254077376921, guid: ec1197a18835fdc479f659421d57486b, type: 2}
+  - {fileID: 1709254077376921, guid: f18846a658c2b0842896d08a45cb0c24, type: 2}
+  - {fileID: 1709254077376921, guid: f18846a658c2b0842896d08a45cb0c24, type: 2}
+  smallActorPrefab: {fileID: 0}
+  mediumActorPrefab: {fileID: 0}
+  largeActorPrefab: {fileID: 0}
+  showDebugView: 0

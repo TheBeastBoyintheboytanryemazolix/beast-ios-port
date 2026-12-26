@@ -1,0 +1,303 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c4a8bb358753f53a02fcfa13fb778b3, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier:
+  globalMusicConfig:
+    pauseMusic: {fileID: 8300000, guid: 87ed796ace9e21446ae5f0e3e3772884, type: 3}
+    loadingMusic: {fileID: 0}
+    audioSettingsModified: {fileID: 8300000, guid: 9e512230363d5eb4f98e90cb404a4394, type: 3}
+    audioSettingsModifiedVolume: 0.2
+    warpVolume: 0.2
+  transitionTimeData:
+    musicFadeInTime: 3
+    musicFadeOutTime: 5
+    pauseFadeTime: 0
+    warpDelayTime: 0.3
+  uiDefaultConfig:
+    hightlightSFX: {fileID: 8300000, guid: 069bc73bd1997b247b25080a977097ae, type: 3}
+    highlightSFXVolume: 0.2
+    clickSFX: {fileID: 8300000, guid: 5be88e4da7a225446ab228862ccf69bf, type: 3}
+    clickSFXVolume: 0.2
+    changeValSFX: {fileID: 8300000, guid: 72014d958b71a99489928a0a174cc360, type: 3}
+    changeValSFXVolume: 0.2
+  koSoundConfig:
+    koSoundVolume: 0.6
+    finalKOSound: {fileID: 8300000, guid: ae83e18ec873c8b4fb8f83ec472b8a49, type: 3}
+    KOSounds:
+    - {fileID: 8300000, guid: c46508b493e651a47ab3959214fd9fa8, type: 3}
+    - {fileID: 8300000, guid: 7fc8c340f2a15fb47adb0f3e233df455, type: 3}
+    - {fileID: 8300000, guid: 55d7df73d03f46b4ea37f63b03245a37, type: 3}
+    - {fileID: 8300000, guid: e8e4216ee74452841a552912c7276164, type: 3}
+    - {fileID: 8300000, guid: 0dda0b14a8767f04482f223873641945, type: 3}
+    - {fileID: 8300000, guid: c844832b9a8803e45a30804c6f0b5236, type: 3}
+  sceneAudioConfigs:
+  - sceneName: Beef
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 5208459c9a3f78e4cb90555b37e78926, type: 3}
+      bSide: {fileID: 8300000, guid: f963a0f0d9e2fdb498b67e03e02c46e6, type: 3}
+      drums: {fileID: 8300000, guid: 369afe1fc1561b940bcca227170f5a2c, type: 3}
+      warpA: {fileID: 8300000, guid: dec2e687831d8224eaeef5a1e8c1675e, type: 3}
+      warpB: {fileID: 8300000, guid: d6438e523e228824282f5e6e2a829d8e, type: 3}
+      ambience: {fileID: 8300000, guid: 8d4412a5061a40e42a5c8abcbf62c72b, type: 3}
+  - sceneName: Billboard
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: edb93f68e4bb7f94aae45e85a40a18f6, type: 3}
+      bSide: {fileID: 8300000, guid: efca7bc60ebbf154ea1dbd59fde015cd, type: 3}
+      drums: {fileID: 8300000, guid: 42ce333e8a11c5646bd5db7085d7b2b6, type: 3}
+      warpA: {fileID: 8300000, guid: 41533871729b7e64587149b5b94dd7d2, type: 3}
+      warpB: {fileID: 8300000, guid: 2ed4cc6630de13241ade600debbcbabb, type: 3}
+      ambience: {fileID: 8300000, guid: f318a855bb258334aab97a1c28b11f3f, type: 3}
+  - sceneName: Blimp
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: b662e583d5c13ef44911f2b7f2b5cb45, type: 3}
+      bSide: {fileID: 8300000, guid: 3cc7b1ccb1fff9e4f88d81aac8ebcbb2, type: 3}
+      drums: {fileID: 8300000, guid: d24bb8684d2526f4faf301b6d8418fc6, type: 3}
+      warpA: {fileID: 8300000, guid: 0a8a9525fe3b25645adda149abbeaaf2, type: 3}
+      warpB: {fileID: 8300000, guid: 8a193fc9810b9be4391738df86aa9465, type: 3}
+      ambience: {fileID: 8300000, guid: 8d4412a5061a40e42a5c8abcbf62c72b, type: 3}
+  - sceneName: Buoy
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 39eb473514e3aae4f9741619605340ce, type: 3}
+      bSide: {fileID: 8300000, guid: dd2799f2b2416a84d8dedc8df8ecd9f4, type: 3}
+      drums: {fileID: 8300000, guid: ae6c00ebc428d2144bbf9756c80555b7, type: 3}
+      warpA: {fileID: 8300000, guid: a7717fef6484ecb4581847b4fc139c93, type: 3}
+      warpB: {fileID: 8300000, guid: 9c0062c5a4d87ba48bc8f06dbbc3f06c, type: 3}
+      ambience: {fileID: 8300000, guid: 0c8e9c1beb373b046bdd197945cfee72, type: 3}
+  - sceneName: Chute
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 6a13abdad071aa444be084898eb9a0a4, type: 3}
+      bSide: {fileID: 8300000, guid: 4f89364105f74c14a8ac90234d85ccf7, type: 3}
+      drums: {fileID: 8300000, guid: 44b9f8eab481a9e45b756dd5879f67a5, type: 3}
+      warpA: {fileID: 8300000, guid: 86a8e4a1e7eefcb479c0ac7610503a34, type: 3}
+      warpB: {fileID: 8300000, guid: 4075412bf167fc04a8c59795269008ca, type: 3}
+      ambience: {fileID: 8300000, guid: d073888bc2a156e4bbcdac0fd86cb201, type: 3}
+  - sceneName: Containers
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: c78ea4f8b77987a49a83177d3b42e9aa, type: 3}
+      bSide: {fileID: 8300000, guid: 8603f0a44f699f74da6497b7cdf47307, type: 3}
+      drums: {fileID: 8300000, guid: 41a241d3e1f67434f9f224cafb57d2a7, type: 3}
+      warpA: {fileID: 8300000, guid: fa29ff7cc39fcc24083b2a411567b71f, type: 3}
+      warpB: {fileID: 8300000, guid: e62fd7f187e131b42ba0458bfff2aeda, type: 3}
+      ambience: {fileID: 8300000, guid: af4e8af39fd727945a8711a55fe871c2, type: 3}
+  - sceneName: Elevators
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: cdcfa9a72ad6d134a9ab34d7fa0b8756, type: 3}
+      bSide: {fileID: 8300000, guid: dd349b58cdccfdb4d983693a3a425d14, type: 3}
+      drums: {fileID: 8300000, guid: d3b1012d17d325e47bc6f951fd57265d, type: 3}
+      warpA: {fileID: 8300000, guid: cd73785adb2ff4e41b7c77c799c7e188, type: 3}
+      warpB: {fileID: 8300000, guid: 3d7c746ef4377e047812050916aecf42, type: 3}
+      ambience: {fileID: 8300000, guid: d9d9e26cfaafbcf4ab8b6c9b6d0cae34, type: 3}
+  - sceneName: Vents
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: fcce1977935a1454c9f84f8e3a227b7a, type: 3}
+      bSide: {fileID: 8300000, guid: 2acdda6ec6f4c5646a91d4b31f992e39, type: 3}
+      drums: {fileID: 8300000, guid: 92625bfca85234a45b1ba3c21291dd28, type: 3}
+      warpA: {fileID: 8300000, guid: 6d7cc1a538ef28141a63833639657e35, type: 3}
+      warpB: {fileID: 8300000, guid: 9497bd5e8f7501d4cb4d959489e1d58f, type: 3}
+      ambience: {fileID: 8300000, guid: b9e161800179c7b4a9ee3870a4e2f226, type: 3}
+  - sceneName: Girders
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 7a99eec0f1082ed47839ec7b89f7ff83, type: 3}
+      bSide: {fileID: 8300000, guid: 73635b47b845ad644a66281fdca5ed9e, type: 3}
+      drums: {fileID: 8300000, guid: 09b74c6a6544eef4ba16fb14bf7f6ef5, type: 3}
+      warpA: {fileID: 8300000, guid: 0a5360574d26793418a4f740ed7efde3, type: 3}
+      warpB: {fileID: 8300000, guid: 2cf0b4fba1509ec40b3ad56640affa18, type: 3}
+      ambience: {fileID: 8300000, guid: 53878320a97ad31478bc53725502c727, type: 3}
+  - sceneName: Gondola
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 74589986a4788f94d8e212b5bca654b0, type: 3}
+      bSide: {fileID: 8300000, guid: 4bbdeab6508aae64e9c5913225a2fb2c, type: 3}
+      drums: {fileID: 8300000, guid: b17a9cf30c6512645a9890282d1957bd, type: 3}
+      warpA: {fileID: 8300000, guid: c49038c8b7b1d7e408b1c616d2a39071, type: 3}
+      warpB: {fileID: 8300000, guid: 433018a34ea478d4cbb7c9a3dbecb87a, type: 3}
+      ambience: {fileID: 8300000, guid: 5de12d196c547e448b690241b580d6e9, type: 3}
+  - sceneName: Grind
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 49cdf64ad41c48e47a111389bb2f197b, type: 3}
+      bSide: {fileID: 8300000, guid: d42bae241d50e954db0fe4c55ba0dcd1, type: 3}
+      drums: {fileID: 8300000, guid: 59106c18a9656d442beb9e89cf7f9d69, type: 3}
+      warpA: {fileID: 8300000, guid: 8e2515fc4c62852428bf925a8df49900, type: 3}
+      warpB: {fileID: 8300000, guid: 5ce7144fd6bf8254f836a648b0314f85, type: 3}
+      ambience: {fileID: 8300000, guid: fcda864342382494fb129321e8e29595, type: 3}
+  - sceneName: Hotdog
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: db8da2de7dfa26f4a98ade3ea35cadd6, type: 3}
+      bSide: {fileID: 8300000, guid: 6742821c71350db48a9d999d2f775261, type: 3}
+      drums: {fileID: 8300000, guid: 1f1f367217dde804da6a1300658c195d, type: 3}
+      warpA: {fileID: 8300000, guid: 07ec45abea55a4c4da4981f190c90c2f, type: 3}
+      warpB: {fileID: 8300000, guid: 1e9460c5bfb338d49920977c90b233b8, type: 3}
+      ambience: {fileID: 8300000, guid: e10bd095edf56bc4ca4c854a47ea1333, type: 3}
+  - sceneName: Incinerator
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 65be63e7d25c2464d8cab3159612fff1, type: 3}
+      bSide: {fileID: 8300000, guid: 45f4e4db1f113e34b90243d8d4d99e91, type: 3}
+      drums: {fileID: 8300000, guid: 9ba01db125f9b4242b7e48080c19d87c, type: 3}
+      warpA: {fileID: 8300000, guid: 121e83ac2c2e7d843ba55b2d84e41a62, type: 3}
+      warpB: {fileID: 8300000, guid: 87b7cf5f407447e44bbff55a077de79d, type: 3}
+      ambience: {fileID: 8300000, guid: fa8fa7a421c3a8c4e89e5310a99dc67c, type: 3}
+  - sceneName: Lighthouse
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 1add07cb1075c3941992111d0c2740ef, type: 3}
+      bSide: {fileID: 8300000, guid: b1b5e08833692a442bf9d2d1afb13994, type: 3}
+      drums: {fileID: 8300000, guid: d018e9963cfb39b4bb96918378a3e5cf, type: 3}
+      warpA: {fileID: 8300000, guid: c39d94b200f1b8345871aee0fcdf6109, type: 3}
+      warpB: {fileID: 8300000, guid: 0a8f63ff3d9787541b42ec75e678506d, type: 3}
+      ambience: {fileID: 8300000, guid: 992a990ad2a91db42bc04dfeeacf1168, type: 3}
+  - sceneName: Ring
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: cc68a6403f34c9846904489189eb24f1, type: 3}
+      bSide: {fileID: 8300000, guid: a1e89ea32e849964487a58177f29b587, type: 3}
+      drums: {fileID: 8300000, guid: a58456e79d740f442bf7196d63013e53, type: 3}
+      warpA: {fileID: 8300000, guid: 9cb3e7bfa67ac064e86691a6839b8aad, type: 3}
+      warpB: {fileID: 8300000, guid: ca9b8fa9620240e4e9006eee72bb5347, type: 3}
+      ambience: {fileID: 8300000, guid: b7f857b801c86e14fa48516a54c1ce6e, type: 3}
+  - sceneName: Rooftop
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: d1904ff184385c643964fb488196699b, type: 3}
+      bSide: {fileID: 8300000, guid: 41aa4d2b63dcab741a06f4f8bdcaf10f, type: 3}
+      drums: {fileID: 8300000, guid: be62b819b0fc83c45b28ef09d837882d, type: 3}
+      warpA: {fileID: 8300000, guid: da5c9cc824f5a1d49ae1b8a6b1ba3a56, type: 3}
+      warpB: {fileID: 8300000, guid: b1e0503b544d68c429ba3f9e96b1b48a, type: 3}
+      ambience: {fileID: 8300000, guid: 53878320a97ad31478bc53725502c727, type: 3}
+  - sceneName: Subway
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 564d26bfdbe5c644088d7023f3bbada8, type: 3}
+      bSide: {fileID: 8300000, guid: 841ac0e02de4d2f45bfcbb9721f6760d, type: 3}
+      drums: {fileID: 8300000, guid: 1339f910d400ee2448d9e38dab267189, type: 3}
+      warpA: {fileID: 8300000, guid: 4b1daf90f4a5b0e4c96af056fb542798, type: 3}
+      warpB: {fileID: 8300000, guid: 6b901f7f2572c924cbee23e7bb1abb03, type: 3}
+      ambience: {fileID: 8300000, guid: fb9b6217ef98b2340a3c64171730042c, type: 3}
+  - sceneName: Towers
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 316c0dc1abebd82478a0c0529c9c6247, type: 3}
+      bSide: {fileID: 8300000, guid: 6aa55c8a958789644a744c5da13c979f, type: 3}
+      drums: {fileID: 8300000, guid: f7c6efacf70141a47b31e4b8815e056d, type: 3}
+      warpA: {fileID: 8300000, guid: f71378fdfe08fda4caf392269aa9d81c, type: 3}
+      warpB: {fileID: 8300000, guid: 8ec3e8f1355f06c4da606743a51fbe0e, type: 3}
+      ambience: {fileID: 8300000, guid: 236334e3650371a49a0ac67978b5ca92, type: 3}
+  - sceneName: Trucks
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 43fb619e63547b74988e989395a2ef63, type: 3}
+      bSide: {fileID: 8300000, guid: 49ada20f51c314942989a90b8dedd31a, type: 3}
+      drums: {fileID: 8300000, guid: 355ae6f5bd765264c943992d2a5b197a, type: 3}
+      warpA: {fileID: 8300000, guid: 40ac6c6306d02884db91f4af3aa49c85, type: 3}
+      warpB: {fileID: 8300000, guid: 98624b6ea85205441ad35217d42560aa, type: 3}
+      ambience: {fileID: 8300000, guid: b691c471100bede4a829ab0b8f71f651, type: 3}
+  - sceneName: Wheel
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 5b9572bae7e96ec4195d3075a6c06f49, type: 3}
+      bSide: {fileID: 8300000, guid: 19da2916eba2c2d4e81e170b11c89df7, type: 3}
+      drums: {fileID: 8300000, guid: f45dd51aed067aa45abd853695ad7408, type: 3}
+      warpA: {fileID: 8300000, guid: 89af4bbba1152974a8f5951dd1acf142, type: 3}
+      warpB: {fileID: 8300000, guid: 85e431da212418249a35f024d5c4b1cc, type: 3}
+      ambience: {fileID: 8300000, guid: 92bdbb1546258aa45aa60c76a5cfd72d, type: 3}
+  - sceneName: Menu
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 91d6bac34967b6f44962874a88bc1774, type: 3}
+      bSide: {fileID: 8300000, guid: 3f6c0cbff830308419ae420c3f6b1036, type: 3}
+      drums: {fileID: 0}
+      warpA: {fileID: 0}
+      warpB: {fileID: 0}
+      ambience: {fileID: 8300000, guid: 236334e3650371a49a0ac67978b5ca92, type: 3}
+  - sceneName: Alley
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 5208459c9a3f78e4cb90555b37e78926, type: 3}
+      bSide: {fileID: 8300000, guid: f963a0f0d9e2fdb498b67e03e02c46e6, type: 3}
+      drums: {fileID: 8300000, guid: 369afe1fc1561b940bcca227170f5a2c, type: 3}
+      warpA: {fileID: 8300000, guid: dec2e687831d8224eaeef5a1e8c1675e, type: 3}
+      warpB: {fileID: 8300000, guid: d6438e523e228824282f5e6e2a829d8e, type: 3}
+      ambience: {fileID: 8300000, guid: 236334e3650371a49a0ac67978b5ca92, type: 3}
+  - sceneName: Train
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 9584f0f00c214a24b9f750e0e9ba253b, type: 3}
+      bSide: {fileID: 8300000, guid: dab2ebc2d4ea6704fa575d4a6e35dbbd, type: 3}
+      drums: {fileID: 8300000, guid: 07d8840373a98f94297a7ae595398c3e, type: 3}
+      warpA: {fileID: 8300000, guid: 589715f443e5e64479cb47eb4f440794, type: 3}
+      warpB: {fileID: 8300000, guid: c394181d53966ed41a78c0341f35f310, type: 3}
+      ambience: {fileID: 8300000, guid: 236334e3650371a49a0ac67978b5ca92, type: 3}
+  - sceneName: _bootScene
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 0}
+      bSide: {fileID: 0}
+      drums: {fileID: 0}
+      warpA: {fileID: 0}
+      warpB: {fileID: 0}
+      ambience: {fileID: 0}
+  - sceneName: Aquarium
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 9854323be86575743ae9f1f198ebe10a, type: 3}
+      bSide: {fileID: 8300000, guid: ff11810a2a5fa9342ae5d7fd7cb733b4, type: 3}
+      drums: {fileID: 8300000, guid: 4c634ede6b22c6f4abfd229af368feab, type: 3}
+      warpA: {fileID: 8300000, guid: 6f3bd2569bf8db74692876b74489b8f5, type: 3}
+      warpB: {fileID: 8300000, guid: 09aa38c550801b24792571280be3adb5, type: 3}
+      ambience: {fileID: 8300000, guid: 44e9358a7dd06b245b4a8d21c6da61c1, type: 3}
+  - sceneName: Trawler
+    audioMixer: {fileID: 24100000, guid: a3548eb2078093c48b897f7a1ee0f302, type: 2}
+    musicData:
+      maxVolume: 0.15
+      aSide: {fileID: 8300000, guid: 04abdc046dd48694298a6991363f10e6, type: 3}
+      bSide: {fileID: 8300000, guid: ec1d1aef7042e494fa0293aac2273b0e, type: 3}
+      drums: {fileID: 8300000, guid: 3affeaca2ca265d49bccd507e9f191db, type: 3}
+      warpA: {fileID: 8300000, guid: 07319cd96d9871b4e90010d9a5b53319, type: 3}
+      warpB: {fileID: 8300000, guid: 3b694c76437a8694bb59922e9d621f5a, type: 3}
+      ambience: {fileID: 8300000, guid: c252a7bdb95b12f448410bdd85620efa, type: 3}

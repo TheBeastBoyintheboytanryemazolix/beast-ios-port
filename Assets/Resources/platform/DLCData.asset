@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6f27c665d4f2c211d1d51a3ef582438, type: 3}
+  m_Name: DLCData
+  m_EditorClassIdentifier:
+  _serializer:
+  - key: YOGSCAST
+    name:
+    description:
+    ps4Index: []
+    steamAPI: 415410
+    oculusAPI:
+    discordAPI: 0
+    gogAPI: 0
+    xboxProductID:
+    xboxMount: 0
+    switchIndex: 0
+    switchMount: 0
+  - key: SUPER1
+    name:
+    description:
+    ps4Index:
+    - GANGBEASTSDLC1NA
+    - GANGBEASTSDLC1EU
+    steamAPI: 0
+    oculusAPI:
+    discordAPI: -1
+    gogAPI: 0
+    xboxProductID:
+    xboxMount: 0
+    switchIndex: -1
+    switchMount: 0
+  - key: SUPER2
+    name:
+    description:
+    ps4Index:
+    - GANGBEASTSDLC2NA
+    - GANGBEASTSDLC2EU
+    steamAPI: 0
+    oculusAPI:
+    discordAPI: -1
+    gogAPI: 0
+    xboxProductID:
+    xboxMount: 0
+    switchIndex: -1
+    switchMount: 0

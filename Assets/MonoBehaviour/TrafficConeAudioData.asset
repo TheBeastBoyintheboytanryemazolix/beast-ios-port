@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: TrafficConeAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 3
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 0.5
+  hardImpactVolumeModifier: 0.6
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 363e6715552aa6e43be58c8955b52ccb, type: 3}
+  - {fileID: 8300000, guid: 0db0e6f0c72277a4787214ac0afa3ec6, type: 3}
+  - {fileID: 8300000, guid: a673020c1a5c1064990dd328a2383589, type: 3}
+  - {fileID: 8300000, guid: 43f7b04d447d19244816a3a2aceda083, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: bbf8721b113fe404e99543bbc92f2ee6, type: 3}
+  - {fileID: 8300000, guid: 141ad4a68fd7d484580fe8f66a1a24d0, type: 3}
+  - {fileID: 8300000, guid: 8256a2011d807e94a96dd2a12b97ff7f, type: 3}
+  - {fileID: 8300000, guid: 9f718e1944094174a9ff95317cb9e76f, type: 3}

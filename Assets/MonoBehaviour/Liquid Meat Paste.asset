@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d4f10c5bca8c10f13f4ed32c2294390, type: 3}
+  m_Name: Liquid Meat Paste
+  m_EditorClassIdentifier:
+  density: 2
+  drag: 20
+  angularDrag: 20
+  maxVelocity: 0.01
+  maxAngularVelocity: 0.01
+  allowSinking: 1
+  sinkSpeed: 10
+  riseSpeed: 0.01
+  ripple: {fileID: 1709254077376921, guid: 697e3d68d2ce9e0439dbaeb3ec5d556b, type: 2}
+  rippleEmitDelay: 0
+  smallSplash: {fileID: 1709254077376921, guid: 7035cab38f5549444beae6c8d4dacc24, type: 2}
+  largeSplash: {fileID: 1709254077376921, guid: e90672da548e70f43992e315a2662d7b, type: 2}
+  splashEmitDelay: 0
+  smallSplashThreshold: 0
+  smallSplashAngularThreshold: 1
+  largeSplashThreshold: 8
+  largeSplashAngularThreshold: 10
+  bubble: {fileID: 0}
+  bubbleEmitDelay: 0

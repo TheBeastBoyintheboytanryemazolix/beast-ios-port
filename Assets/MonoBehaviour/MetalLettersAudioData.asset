@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MetalLettersAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 3
+  hardTriggerThreshold: 18
+  softImpactVolumeModifier: 0.1
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 1.5
+  maxSoftImpactPitchModifier: 2
+  minHardImpactPitchModifier: 2
+  maxHardImpactPitchModifier: 2.5
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: edb523558716038449a718e8b5e445c1, type: 3}
+  - {fileID: 8300000, guid: 5b324fb836063b8468cc74e4720c6329, type: 3}
+  - {fileID: 8300000, guid: 6d7f34868048c0045bae139a82ee18b3, type: 3}
+  - {fileID: 8300000, guid: 71982a0dc893eef499bc88bf64790699, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: de75094e4017d0f4483165678eb9aed7, type: 3}
+  - {fileID: 8300000, guid: 5ed34d925b96f7c4ab5db231192c9303, type: 3}
+  - {fileID: 8300000, guid: 27d540a8c81dda44c98b822036d2c480, type: 3}
+  - {fileID: 8300000, guid: e851e4b6b7980ac47babeefad93a214d, type: 3}

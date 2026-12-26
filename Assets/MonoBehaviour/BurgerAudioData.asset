@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BurgerAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.1
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: edb523558716038449a718e8b5e445c1, type: 3}
+  - {fileID: 8300000, guid: 5b324fb836063b8468cc74e4720c6329, type: 3}
+  - {fileID: 8300000, guid: 6d7f34868048c0045bae139a82ee18b3, type: 3}
+  - {fileID: 8300000, guid: 71982a0dc893eef499bc88bf64790699, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 8f980c17d2330d8449e30ae13984b7d4, type: 3}
+  - {fileID: 8300000, guid: affc993e8c29ebf45bd09668986b9a77, type: 3}
+  - {fileID: 8300000, guid: e87eb899e520a67428be821da3b3273a, type: 3}
+  - {fileID: 8300000, guid: d38517e0726642a45996348346c1007b, type: 3}

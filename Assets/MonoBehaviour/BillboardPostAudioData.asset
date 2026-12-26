@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BillboardPostAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.3
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: db5464e7e7799ae409b6b8c9a997fe0c, type: 3}
+  - {fileID: 8300000, guid: 5001582406a87174b88059e7f5cdfb1f, type: 3}
+  - {fileID: 8300000, guid: 64865c18258912d4682eeb1b7f78644b, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 77be59e30ac2a8c4aa2e84f4d314282b, type: 3}
+  - {fileID: 8300000, guid: d752c31e4a96838478539942cfded79d, type: 3}
+  - {fileID: 8300000, guid: 5d692d59d7628824ababc676f5526966, type: 3}
+  - {fileID: 8300000, guid: 117b08cddfd994e4abf0fd5a1d36e446, type: 3}
+  - {fileID: 8300000, guid: ffcaaa4b1d820024db6a2d901d89e69c, type: 3}

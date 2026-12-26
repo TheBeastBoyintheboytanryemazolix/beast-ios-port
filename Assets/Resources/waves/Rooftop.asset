@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcf12f94b81d2df21e3281032d235341, type: 3}
+  m_Name: Rooftop
+  m_EditorClassIdentifier:
+  beastTypePref:
+  - {fileID: 1709254077376921, guid: 05f0599a6347d8147bb8e4ff7fbe32e7, type: 2}
+  - {fileID: 1709254077376921, guid: b23d0b7b631cee243964423743bde6e9, type: 2}
+  - {fileID: 1709254077376921, guid: 4d1f23b1db7b3744282ac40f76fbcb48, type: 2}
+  fallbackColourIndex: 080000000700000006000000050000000400000003000000
+  fallbackSpawnLocations:
+  fallbackCostumes:
+  - PowerSuit
+  - BusinessSuit
+  - Construction 01
+  - Construction 02
+  - OfficeLong_2
+  - OfficeShort
+  - OfficeRolled
+  levelWaves:
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: OfficeLong_2
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Subway female
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Subway female
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Subway
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: OfficeRolled
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: OfficeLong_2
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: OfficeRolled
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Security
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Subway female
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Gang01
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Gang02
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Gang03
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 0
+      costume: Gang07 mohawk
+      type: 1
+  overCode: GAME_WAVES_WAVE_LOST
+  overColour: {r: 1, g: 1, b: 1, a: 1}

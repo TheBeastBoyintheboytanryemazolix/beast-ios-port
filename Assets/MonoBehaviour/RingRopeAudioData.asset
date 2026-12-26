@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: RingRopeAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 7d01ead0c39099b42a419a1b8d731481, type: 3}
+  - {fileID: 8300000, guid: 08ab19639cb529447adb96b9ea3f03b6, type: 3}
+  - {fileID: 8300000, guid: af23faa620bd5894cbab568c6e190894, type: 3}
+  - {fileID: 8300000, guid: deb54511a335eb14fa2bf441e59cd7d7, type: 3}
+  - {fileID: 8300000, guid: cab130bf5901b254faa737e909808163, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: aab059a7b75ab234e8831e1173f836e8, type: 3}
+  - {fileID: 8300000, guid: 0a8cf8720d6f52840882b75fc826f95e, type: 3}
+  - {fileID: 8300000, guid: 1cf1bfdc39c0d694c96b2e7b4ec6617b, type: 3}
+  - {fileID: 8300000, guid: 8b93c9af175bf0e42b0b47d6d1f89c49, type: 3}
+  - {fileID: 8300000, guid: 1f816963e6ad92b4aa9211408ec01f04, type: 3}
+  - {fileID: 8300000, guid: 31b4b1d02371bfa448aac7c044131f08, type: 3}

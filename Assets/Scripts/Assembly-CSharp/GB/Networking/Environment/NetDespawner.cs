@@ -1,0 +1,33 @@
+using System.Collections.Generic;
+using CoreNet.StateSync.Routers;
+using UnityEngine;
+
+namespace GB.Networking.Environment
+{
+	public class NetDespawner : MonoBehaviour
+	{
+		[SerializeField]
+		private List<DespawningChild> ChildrenToDespawn;
+
+		[SerializeField]
+		private bool DespawnAll;
+
+		[SerializeField]
+		[Range(0f, 1f)]
+		private float DespawnAllChance;
+
+		private bool _Initialised;
+
+		public void Start()
+		{
+		}
+
+		public void AddDespawningChild(BaseSyncRouter child, float chance = 0.5f)
+		{
+		}
+
+		public void ClearAllChildren()
+		{
+		}
+	}
+}

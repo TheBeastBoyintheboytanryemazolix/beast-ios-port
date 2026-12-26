@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MetalFenceDeeperAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.05
+  hardImpactVolumeModifier: 0.06
+  minSoftImpactPitchModifier: 0.7
+  maxSoftImpactPitchModifier: 0.8
+  minHardImpactPitchModifier: 0.7
+  maxHardImpactPitchModifier: 0.8
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 283b380988fdcab4d9aeacfcd0c7cebe, type: 3}
+  - {fileID: 8300000, guid: 98e6af7dc6b9eb043bd32d826abb0977, type: 3}
+  - {fileID: 8300000, guid: 686c4d7f32899f142bc170e8cb639ed0, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: fc261712b48d0e7448b7b2e2e0f56c1f, type: 3}
+  - {fileID: 8300000, guid: 3876984ed0cb8a341a143497fd618c2c, type: 3}

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: IceSurfaceAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 3
+  hardTriggerThreshold: 6
+  softImpactVolumeModifier: 0.3
+  hardImpactVolumeModifier: 0.5
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.6
+  maxHardImpactPitchModifier: 0.99
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: ca2c1dc64e971194f99ff097188b1556, type: 3}
+  - {fileID: 8300000, guid: 2094abcd51d2b67458b7422e2dc37526, type: 3}
+  - {fileID: 8300000, guid: d423801ba4c5e204796193ca11aaaa9f, type: 3}
+  - {fileID: 8300000, guid: f6483efe730d534478c04a42b975820d, type: 3}
+  - {fileID: 8300000, guid: d16669479e96ddd4e8cec8a71dbf5f36, type: 3}
+  - {fileID: 8300000, guid: c2dd89bd924b18b45869639f995f1fa6, type: 3}
+  - {fileID: 8300000, guid: ede01573579468b40904ccba3631317c, type: 3}
+  - {fileID: 8300000, guid: 4da14589ad8836e458af06eb56bb29df, type: 3}
+  - {fileID: 8300000, guid: 97db53fe28fc96745a85309d33222952, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: ca2c1dc64e971194f99ff097188b1556, type: 3}
+  - {fileID: 8300000, guid: 2094abcd51d2b67458b7422e2dc37526, type: 3}
+  - {fileID: 8300000, guid: d423801ba4c5e204796193ca11aaaa9f, type: 3}
+  - {fileID: 8300000, guid: f6483efe730d534478c04a42b975820d, type: 3}
+  - {fileID: 8300000, guid: d16669479e96ddd4e8cec8a71dbf5f36, type: 3}
+  - {fileID: 8300000, guid: c2dd89bd924b18b45869639f995f1fa6, type: 3}
+  - {fileID: 8300000, guid: ede01573579468b40904ccba3631317c, type: 3}
+  - {fileID: 8300000, guid: 4da14589ad8836e458af06eb56bb29df, type: 3}
+  - {fileID: 8300000, guid: 97db53fe28fc96745a85309d33222952, type: 3}

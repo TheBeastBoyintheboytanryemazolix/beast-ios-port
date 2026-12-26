@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BillboardSignAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 1.5
+  hardImpactVolumeModifier: 2
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 048aaa8296e4fa24aa534a984ce8d647, type: 3}
+  - {fileID: 8300000, guid: e3b3baa5ea3c41a44aebc9978747bd52, type: 3}
+  - {fileID: 8300000, guid: b96c3cc6ff5dd0843ab47cc58a17a90b, type: 3}
+  - {fileID: 8300000, guid: e7ec1f706dc5c1144bd7ab04d102c161, type: 3}
+  - {fileID: 8300000, guid: 02e3fe360cbabfc479c8eea59a5d3cca, type: 3}
+  - {fileID: 8300000, guid: da1828fd47cc3424a81b348c6cfb8e48, type: 3}
+  - {fileID: 8300000, guid: 465ebd65192a3b5479de9e6a421952ff, type: 3}
+  - {fileID: 8300000, guid: 27a7d96502e24ea4b91de22866604a85, type: 3}
+  - {fileID: 8300000, guid: 1ff325913bbf7724486a490038701331, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 048aaa8296e4fa24aa534a984ce8d647, type: 3}
+  - {fileID: 8300000, guid: e3b3baa5ea3c41a44aebc9978747bd52, type: 3}
+  - {fileID: 8300000, guid: b96c3cc6ff5dd0843ab47cc58a17a90b, type: 3}
+  - {fileID: 8300000, guid: e7ec1f706dc5c1144bd7ab04d102c161, type: 3}
+  - {fileID: 8300000, guid: 02e3fe360cbabfc479c8eea59a5d3cca, type: 3}
+  - {fileID: 8300000, guid: da1828fd47cc3424a81b348c6cfb8e48, type: 3}
+  - {fileID: 8300000, guid: 465ebd65192a3b5479de9e6a421952ff, type: 3}
+  - {fileID: 8300000, guid: 27a7d96502e24ea4b91de22866604a85, type: 3}
+  - {fileID: 8300000, guid: 1ff325913bbf7724486a490038701331, type: 3}

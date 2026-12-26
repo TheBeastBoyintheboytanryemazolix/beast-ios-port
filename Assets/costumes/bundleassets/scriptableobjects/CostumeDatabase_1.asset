@@ -1,0 +1,3764 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 380e3d1272c26e95529e96284f4e8c12, type: 3}
+  m_Name: CostumeDatabase
+  m_EditorClassIdentifier:
+  Tags: []
+  CostumeObjects:
+  - _uid: 1
+    PartName: Bear Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b8ace701f661c974e872617461dc3d2b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 2
+    PartName: Cat Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 37d154a5c4623c048baad361ebb5170e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 3
+    PartName: Chicken Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 791c994e9201ae946a545ca34d9ed62d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 4
+    PartName: Dino Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 33244cf0675f32943ae3b03ae8862faa, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 234
+    PartName: Fox Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 115ac75ce69f81c46bde1b434b33d103, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 231
+    PartName: Panda Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9eb12dd08a021b740b497fa970e53152, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 232
+    PartName: Penguin Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5754ddeb9c672ac4c92944dde13bfe42, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 233
+    PartName: Rhino Kigurumi
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 198d5e67e81fa9948bea8e54b6df28ac, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0100000006000000
+    Tags: []
+  - _uid: 281
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2d60340416740c148bdd2b3582a24a98, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0600000001000000
+    Tags: []
+  - _uid: 7
+    PartName: Construction Dungarees & Belt
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 812a55766646a47468b1c65681d51f0f, type: 2}
+    - {fileID: 1709254077376921, guid: 23ce3cba878f7b54584a94f385d26b6b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 6
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 079a823654d9d2540bfcbb05fa0a6c93, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 8
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3a0180baf869a6b4793e23c1bf44a0ec, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0500000006000000
+    Tags: []
+  - _uid: 9
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7497c955e0896764ea9da9189b0b6f84, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 10
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 29b46059cef487f47a86724891364059, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 11
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f029d33dc1818d74ca944d1edc70cdf4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 12
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 06d8a7a4fb099ca4ea30cee033b76ad4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 13
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c6686e9f3e17ab94a8ef60f544dcb772, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 145
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6edfe62644eaa9d48b2d972327b853d6, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts: 03000000
+    Tags: []
+  - _uid: 14
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 136467e8cded12542a87394488f1371d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 15
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 90cd1286e892f1742a1e7ae1843b5ef0, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 16
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 11da903aedf27284da580e8b941dc077, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 114
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 50dacb44b3b39fb41abc0fab6e8bd2f8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 115
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9418f46a54fa1404c83963bc63efbbec, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 116
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7024bd1dbd65bf244b14fd0acf165ab8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 17
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 1e87b52ee04f1214e82ac5f4c1436b93, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 18
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b4cb4d480a424a14ebd6abc92323c2c5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 19
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cf7d0a025ec659b4ea2e96a693a14b0d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 20
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ccc5840f1cae88a4d9a2be968666e5b9, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 21
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 816dace9d00e7ae4986da445f0ef49fd, type: 2}
+    - {fileID: 1709254077376921, guid: 3c87daffbda2b76469bfad4dcff7e053, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0500000006000000
+    Tags: []
+  - _uid: 22
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 82212f5d41e914947990a06f4e459b56, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 23
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d385377f4c28cab449aa0e73851115c9, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 25
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a7f44c5d810ed8940b82dbc4273d7845, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 26
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c87705cf3e4efbf44998b44aad9ee265, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 27
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3f80cce53eadbc240bdb7509635d775c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 28
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4cbfcfa31c6d711468c4abe581d76c04, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 29
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d77ccd8986b22ff43805f6b3a05a0647, type: 2}
+    - {fileID: 1709254077376921, guid: cb108d6e904b1214aaf5f57f97e90e99, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 30
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0fa918738ec1ba0418b9c016c2786ed8, type: 2}
+    - {fileID: 1709254077376921, guid: cb108d6e904b1214aaf5f57f97e90e99, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 31
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 08debfefe370319418c8f266edc47deb, type: 2}
+    - {fileID: 1709254077376921, guid: cb108d6e904b1214aaf5f57f97e90e99, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 32
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 734b0c7bdf077ab458c302bd102ccc46, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 33
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cbff72fb39900da46bf71cf64dcad2f6, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 34
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4a05a5cb89576f941a28001ba6f5db0b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 35
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: fdda72119270eb6499cfb1be2d8395b0, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 36
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: bb181cd1c87ec314783fff0a3aad88e1, type: 2}
+    - {fileID: 1709254077376921, guid: e6b9d7fbe12ff904ebe3a476763c6d72, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 37
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b28c71fa456125c4a95c12e99fa5e9af, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 38
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0fb7d244b950acd439ce4cdaa9f0cac5, type: 2}
+    - {fileID: 1709254077376921, guid: e13b41cab32afab45b1dc9ffd13a2fa8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 39
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c241d56312122794fafa711f5e942ad0, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 41
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f12a4a3d9ce9fd342bb97129bf67c945, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 42
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 91d1503ada06dec47b59a9c55d087f47, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 45
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 851870566996fcb4bb6e9e2bfc6dbb07, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 46
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4b32bd6ec3c30ad4e9d92fccaa7ebed4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 48
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2c2006c137846b24dba3d667a7f1af58, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 49
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e8cd64cb395865946b79f5f9197c58ca, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 50
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5fa8a4821a9e6e54cb5af5b10fbcc52b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 148
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3d514679cafe7534a929fba06ce01de9, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 51
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f20fb25b502eefc4ab8b29fca31d689d, type: 2}
+    - {fileID: 1709254077376921, guid: bd90e310c5a41a84191df30d2e9662a3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 52
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e843e3e2327d89340bc1b9694c2b9f3a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 53
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 27b818ebdaf34cf43935000d97742028, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 54
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: bd90e310c5a41a84191df30d2e9662a3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 56
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 93f0c913e1359914690647fe91cbfe10, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 57
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 50d2ec9a005fbd94d8764dcec8a2a012, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 58
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 587a43f1737a0e94489973ce884f3e2f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 59
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 60b7638ff7d4c57489b8dfa33fe95f0d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 150
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e4b79c446d2c62a449697ccf9e7eaeaf, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 60
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2c40d18d6c680704386acbd458b49ba2, type: 2}
+    - {fileID: 1709254077376921, guid: cb3df6ed44e440847afdd27a1f73beed, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 61
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b415bb81a9371994f90d52dc388f30a1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 62
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f29b84ff1e7442a4f98a0934edc0aa70, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 63
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9793154f0fc371f47a2342b887aa55b8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 64
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: edbb4cde8d6219948b169b17e165be4a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 03000000
+    Tags: []
+  - _uid: 65
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 32a2be9bb49b6ba45a27cb630410a08c, type: 2}
+    - {fileID: 1709254077376921, guid: 1a7273d81ab4eba4b8ff0d29a7d651f8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 66
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f2744534706cd6d4f9647999fe908931, type: 2}
+    - {fileID: 1709254077376921, guid: edbb4cde8d6219948b169b17e165be4a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 02000000
+    Tags: []
+  - _uid: 70
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: fbf1801784cb65349834281e59555404, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 71
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b114c371767880f4e91160de8d6608df, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 72
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e3396a74f16268748b7fa3e3f13d81b1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 73
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 607e50774dedaaa4a8198b73a8405e79, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 74
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ef6efbb57890a2d43af1237d7654ccb5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 75
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e77e52d08e121984ab5f663c8b1a8432, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 76
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ad5b7c306bdb6274d8d531b72b7dc6d4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 77
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5b82278a52b7b9f41addfedcbc7c34de, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 78
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a127081b7d193aa429eb3a6022352e7d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 79
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cd669f93b1f2beb4fbef1601e6ff8002, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 80
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 66bd09338cf70a24f91a5be9de7250e3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 81
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ee195746d25140c4e83ad2bd39d5385e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 82
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7e9e5150d57964d41ac581179bd28116, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 83
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0deead3dfeaca154aad36f340a8b708b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 84
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ae4046ec73e76704db4317d5dd597bf9, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 85
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 964bde1c211ba2c4b8cbe28a31e3d033, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 86
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8389e75c7f568e54d876f0602011760f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 87
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: df3d1bb59c65e69499e1f71820a047ad, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0300000003000000
+    Tags: []
+  - _uid: 88
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d790db24337e836459192a8d5a7be709, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 89
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d64723287379b2145a07742fe31a9666, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 90
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3e34208bc3452fb4eba8d04983b2b2a3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 91
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3aff52a1a580f9847b430ee9418c14e3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 92
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a130e713cff399c4882a9b01a21fe5c6, type: 2}
+    - {fileID: 1709254077376921, guid: 4664cc9d979314b439644d07195b2b30, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 93
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a594a3e3de45e2b47a0cd3935ae2316f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 94
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5ba9f0b4818d57941a1d6e9b2f3abd2b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 96
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 39b0dd762b7533e46bd74f7aa331a2be, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 95
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7c2af26a0876bd14d81759b8fb7ed201, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 97
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c859d94b7205c2b47ab1f2d6688c45e7, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 98
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b76fb07d3df3f41498fc7a515f6ac50b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 99
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a9e5cc55bf0da624c8f52a9b18c01c25, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 100
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 27d4f250657ef29468ad9a6f50eb7261, type: 2}
+    - {fileID: 1709254077376921, guid: 776d67c0ee4c4304ca6ecd6a3856a1d4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 101
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: dcbc7f05e95bef143990f03125d43888, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 03000000
+    Tags: []
+  - _uid: 102
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 43fa47460c5d9264ebe3249cba533419, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 103
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5aa72641beefba340aa771439e2d4be7, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 104
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8a16fedb3d56b444db8650cc01bbb4c9, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 105
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 609c6436eed3f8440be5d01efcf6a67f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 106
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 07a9d535964c47348a177a72c910c2e4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 107
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: efe340833ab89d7479a5b38a4315217a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 108
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ef019406d538ef545bb25b76e46c5512, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 109
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d2f058e0de40757419cd8b0198dd7217, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 110
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 38b716b5bd52b6d4fa299a518103e92e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 03000000
+    Tags: []
+  - _uid: 111
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8ca998c38d198f945aab55ccb907340c, type: 2}
+    - {fileID: 1709254077376921, guid: 63c09b7cfdbbc71408e04fbf92fc4ceb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 112
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3c2b5eb3877591f41b6392e4673ddd6f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 113
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9cae3a7a70b99054bba767ad8ef9a5d2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 117
+    PartName: Bandana Hair
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 635984f5c892f324181ac2ddb3112eab, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 118
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 1b559a9ca751160418fe6ac7938ed0ae, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 119
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ae6e6eaea53bd7f469b439dd5792d779, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 120
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4d349e77408443c4d9b2de90cf1febce, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 121
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4031c1952dc1e6b46a2b71507c72d361, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 122
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 26af142e3e9fc364384b398c4406d653, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 124
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 97e89998bbe956d4d8e80dd6ea6c2118, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 125
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: dab7dc0c3cc926b43911c2396c23c82c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 126
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3031eea2f703a114cb1c3a32c0227434, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 128
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3cc791452dc65da4881e7853f5ca9840, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 129
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 09cd29b051a03654e8de1229ec37e8c1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 130
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: bd2b9937b7b013a4aa5c7e05ac01a097, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 131
+    PartName: Paste Boy Suit
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 451ba0f762fdd6549bb4e443fa161738, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 060000000500000006000000
+    Tags: []
+  - _uid: 137
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b1b8b71baeb2e8f489e5f2364d9d7a44, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 138
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: fc48adb5de1e0524f90e989787718613, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 139
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5f5d4463ef47d1241ba1739ff413c877, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 140
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a0b3617068001dc48accd0ae8675d6df, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0600000001000000
+    Tags: []
+  - _uid: 141
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 98af05431b7635f4d96f0fd0ea51baef, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 142
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4cbd12b0593167c4d8e8049805160525, type: 2}
+    - {fileID: 1709254077376921, guid: 49ed5ce31831909419afa0cd5ffa8583, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 143
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: def2f7688679b194d980d31258e56e0c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 144
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: bdb054a381af33646b8f6c4ded96436e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 146
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f62817c467eb49647949b5d0b2284100, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 167
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8f9c172586c523c4698047ba3747162a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 168
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0c0acc420ff625544a8ba9124cbcc546, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 07000000
+    Tags: []
+  - _uid: 171
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d3aef9315b2a5f048bb241ad85815b1e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 172
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b72da09b00ed4634a8c857b3226e80c6, type: 2}
+    - {fileID: 1709254077376921, guid: 9515fffaec2e48a4e9b6355e987a3b96, type: 2}
+    - {fileID: 1709254077376921, guid: 06004ecd0b95e334581fe90196af0ec8, type: 2}
+    - {fileID: 1709254077376921, guid: 75b4a94150c738341aa641dbc29ca3ec, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 173
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5633400323e48f24f9abcc557256f0a2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 174
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d77ccd8986b22ff43805f6b3a05a0647, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 175
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0fa918738ec1ba0418b9c016c2786ed8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 176
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 08debfefe370319418c8f266edc47deb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 177
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 293858bcea0469142896c6326ce44497, type: 2}
+    - {fileID: 1709254077376921, guid: fd95ad5083f3e3a4391114cad50826b0, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 178
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0bf603e142b1ab54fa9d768a213886c3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 03000000
+    Tags: []
+  - _uid: 187
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0a1d750aeeb00304a9305775b2d7e1f6, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 192
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d4fd1c7f69b9e0948a932cca506b5d8c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 193
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c498814f79b39c743897ab565ad789a2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 194
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 521d761544672d641a2a2958d32fd7f3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 197
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cb67a42b61e929f4d9574690d7f12166, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 198
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 900e22b0b4110164e9aa615a9d36e53a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 199
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 123963d157db1054e85914ff2a9f9e86, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 200
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 431897f76513d9445b17e998669c4d9f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 201
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 43e2776d1b79d8d4c806a0985241805e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 237
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 56500e467acc0ca4e9ca2b62d49deb8a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 238
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e723026d8f9c81f4aa65136cf6925693, type: 2}
+    - {fileID: 1709254077376921, guid: 7cdf3b49ab0d3a441b90f5d531058d18, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 239
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 13d70e01a469b8340a446e4a22be1793, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 240
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 230a871ef468b7440a6fdce2b1423019, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 241
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0eb4f4d1ab3dc844f900944c95626c19, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 242
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8ba91983214ebf74c9cb565b07ab46bc, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 243
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a66e613b4823af347b427c4365f85573, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 0
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 245
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a66e613b4823af347b427c4365f85573, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 246
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 851870566996fcb4bb6e9e2bfc6dbb07, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 247
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: aedd60b225d03a04b9e1ec2091025e17, type: 2}
+    - {fileID: 1709254077376921, guid: 9515fffaec2e48a4e9b6355e987a3b96, type: 2}
+    - {fileID: 1709254077376921, guid: 06004ecd0b95e334581fe90196af0ec8, type: 2}
+    - {fileID: 1709254077376921, guid: 75b4a94150c738341aa641dbc29ca3ec, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 248
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 62912f53255dedd428bdf75d80f999bf, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 249
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: fbc7249b7b1d4b341bd9c70de2d3c68d, type: 2}
+    - {fileID: 1709254077376921, guid: bf0a8d5051551384caf819c9f39a2287, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 250
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7e94d104e18477a44a7e5f95b142dc96, type: 2}
+    - {fileID: 1709254077376921, guid: 74f3e1be39661ce4790d8cfcb8dfae45, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 251
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 641eb28b28ea95b4faf9d4465894b91c, type: 2}
+    - {fileID: 1709254077376921, guid: 83bd51378162da942b15a9743fa2a212, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 252
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ca9b22f93389b814783a82ba0a9f1984, type: 2}
+    - {fileID: 1709254077376921, guid: a30aad56dcff5fc41bda206be20f8e77, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 253
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 33a4a0c659d2812468864ad3d16f7015, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 254
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 213fa723682634d49aae199945f59372, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 255
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 43739719bbb9a5d41b32854ec574b7c5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 256
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5d0021503aa98a141a1276684aa7e202, type: 2}
+    - {fileID: 1709254077376921, guid: d4b0f039d0cd026428955a2aabc24308, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 257
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c0b256b1cf69d02468362d426532aee7, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 258
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: aee6ce396a4feed41a48d11940b2b824, type: 2}
+    - {fileID: 1709254077376921, guid: 966dca326375c2e4fa09166e9910709d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 259
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b875b7f5deeedff48b98e0f0b725905d, type: 2}
+    - {fileID: 1709254077376921, guid: 966dca326375c2e4fa09166e9910709d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 260
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: fd36cbc8ad1919547abcc5295c11dcb2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 262
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d130c9aa85337314d989d4fab2c4e0d2, type: 2}
+    - {fileID: 1709254077376921, guid: d29704018e6c691449618d721045a947, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 263
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 49ed5ce31831909419afa0cd5ffa8583, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 264
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2445ae88ed5754b49989dca774aa963b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 265
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b248aa5406f2032438e82c333e6e88d4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 266
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 757d86471b43cf145ba46ca39abb0edb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 268
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b248aa5406f2032438e82c333e6e88d4, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 275
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 16ec80438bce0b24b8daffb7e0306611, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 270
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b77adeab9ded5cc4780ef613d0f9445c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 272
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 54ca055dcbb76b94e953775f1aff5666, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 274
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b5d313970fd2c894c86aed7fa0cf073a, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 273
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f73029ff67bcdb34e9b26b92c97e2418, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0300000002000000
+    Tags: []
+  - _uid: 276
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c5afc9a28ef33104ea48bac005a9171b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 277
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4799bf72798e3954f844f704462aeadc, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 278
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3e7de44b702585b41b2f420bf072dea8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 279
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9ab5bf03049f31c43b40528b60407c21, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 280
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2edd40da4be16c24aa30980b76281318, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 282
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: d420142ec1466a94f842d060babbaa0c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 283
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5802267aa74ff974bb978b864a9e0ea5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 284
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4c3eaf79fd1db754abd5d2ec99ce48d2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 285
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ca250b6ea1e4c6f43b60eb067c76e3a8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 286
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a15ef00b2ebf1f3468a77e4bd70d171f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 287
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5297929a947bd144eaa2a52256a3bb30, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 288
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4760cabe6244190419a1e2ecac286f75, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 289
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9d0e3aac872113d45ba903441bbf6585, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 290
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2bf6012186524bd4bae3964e4277387f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 291
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 69e95b6f52da4b54294ffe710d8262cb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 292
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ce561a862003f334996ab6dd9cb4db16, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0600000001000000
+    Tags: []
+  - _uid: 293
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f8f09c4ba95eecd418b1396aa18e7208, type: 2}
+    - {fileID: 1709254077376921, guid: a9a106a3412a6424fa31a8a6750113fb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 294
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a630ceca9a39fed488f890c9c52cfda5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 295
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e0c7068b27f36ea4fa8e0c10a55a9137, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 296
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 1925aafed6319f8409da9980ad719029, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 297
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: dfd1f1bdb158a0a46a12b2ca32470fa2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 298
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 23ce3cba878f7b54584a94f385d26b6b, type: 2}
+    - {fileID: 1709254077376921, guid: fae4fda02eed8fb4d84a79178bb7f7f1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 299
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6535c94e076b2cd41b9464fa7fc823d2, type: 2}
+    - {fileID: 1709254077376921, guid: 23ce3cba878f7b54584a94f385d26b6b, type: 2}
+    - {fileID: 1709254077376921, guid: 4334a1c329db596429cd5d22f018eb20, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 300
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6535c94e076b2cd41b9464fa7fc823d2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 301
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6f7dbddb03dd1654485f86e9c3c371b8, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 302
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 466bbe32352896f4d8bef619e9ca8a8e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 303
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6150686eb2c8b8143b772da931a9609c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 304
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4b3cb90b1d8093a41b1188f31c483db6, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 305
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 733dbff71f0bc4a409e9d39ebc43a7c1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 306
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 71d5c3d1ad517fc48a99ea643b73a2c2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 307
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ec67bbd0d4bd89b459234153d8c28541, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 308
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5d7d6c7b201df7d4ba8bf9dd24c594b5, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 309
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 797da008e559d8b44a4672ee9d0ea9c1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 310
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4b7e82beef9a07e4fa10933f9e9e3cfb, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 311
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 971f3bbc4f845684987ef503311d0ffe, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 312
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 164d09126274b3342bb8e2f9d70d88fe, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 313
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 354a42257f22dcf438b4059a5cef08ed, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 314
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9da918481e7d62e4d89bc1982291fa4e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 315
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: eb2cec4fb3e1c054cb94e1a8164146da, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 316
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 1854f9b8e5eadc149ae76991823fe77d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 317
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a0f15dc7d9f0c8c4b8ff9529f3136301, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 318
+    PartName: costume_pigtails
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 5f9e09bb52a1992478c6e5c1c93758bd, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 319
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f644f6dbdd389c24c92f7a630152ad24, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 320
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0bb7e89d2b5efb14bb9dd41fdc969fa6, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 321
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b33565e8a4644b3429065b1b1e5befa9, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 322
+    PartName: Super 001 - Mask
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 736fcd76d88503e4394b65d287116d6c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 2
+    DisableParts:
+    Tags: []
+  - _uid: 323
+    PartName: Super 001 - Top
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 881481f5e20583544b497006487fa40b, type: 2}
+    - {fileID: 1709254077376921, guid: da5ac9494c72fdd4d815b8cd7f0ed52f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 324
+    PartName: Super 001 - Legs
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a71ec90daaad79b4ab1d19744b5c22e8, type: 2}
+    - {fileID: 1709254077376921, guid: 7aab11c8d38efe142b3c78a4194e3a26, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 325
+    PartName: Super 001 - Skirt
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 90b81d0d0471400439682db933084ee5, type: 2}
+    - {fileID: 1709254077376921, guid: a71ec90daaad79b4ab1d19744b5c22e8, type: 2}
+    - {fileID: 1709254077376921, guid: 7aab11c8d38efe142b3c78a4194e3a26, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 326
+    PartName: Super 002 - Mask
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c24652f7cba78ac4482c8192ba38f3c6, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 327
+    PartName: Super 002 - Top
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4cca1adc5d55c4c4ead8a14164e485f1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 328
+    PartName: Super 002 - Legs
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7a8f09bb1769caa44b3c3ff850ddc15e, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 329
+    PartName: Super 003 - Mask
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ab603ab4e9de1b94794c212f583a740b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 330
+    PartName: Super 003 - Suit
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e7be55560b146864c96ebb8656bffa2b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 331
+    PartName: Super 004 - Helmet
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 10e823af9f76cd34aa8e1de7064fc157, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 02000000
+    Tags: []
+  - _uid: 332
+    PartName: Super 004 - Suit
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: df6c7a193ef68d7428ffc665931d5078, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 333
+    PartName: Super 005 - Crown
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 30616b518f7955f48a213b560f2548ee, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 334
+    PartName: Super 005 - Top
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7bdf80544adfbaf4a9226b479868655b, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 335
+    PartName: Super 005 - Skirt
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3c20dcd0827a4f64ba93391baede4667, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 336
+    PartName: Super 006 - Mask
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 79da4aa12f3b1154ca966194bd34a077, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 02000000
+    Tags: []
+  - _uid: 337
+    PartName: Super 006 - Top
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 3ef8dae33a9a17047b4954371658e51f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 338
+    PartName: Super 006 - Legs
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 34f3dc48a032ca344b812684477b2b5c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 339
+    PartName: Super 006 - Legs with Belt
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 34f3dc48a032ca344b812684477b2b5c, type: 2}
+    - {fileID: 1709254077376921, guid: 09e46d61025c3504c9a1a51597a0beba, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 340
+    PartName: Super 007 - Suit
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cf20e590b3aba7346b500a942dc435e3, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 341
+    PartName: Super 008 - Helmet
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: beb39fe1de70da749921e2313fb4bb28, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 02000000
+    Tags: []
+  - _uid: 342
+    PartName: Super 008 - Suit
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: cb4f3565e68736b469768259b359b5ba, type: 2}
+    - {fileID: 1709254077376921, guid: f9fb067bce91b494d926ebdb99a8492d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0500000006000000
+    Tags: []
+  - _uid: 343
+    PartName: Super 008 - Wings
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f9fb067bce91b494d926ebdb99a8492d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  - _uid: 346
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 281487613c266664e9036b45aafb14b2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 347
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b945c2d3a2426d64cbc97daab0e31a4f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 348
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 02c5bdbad686f5c48ac88360d0bd9d29, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 349
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ae25f6a364b73c64884d2223ca42c5d1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 350
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 98820dcd712a51640b19907b28217a5d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 0500000006000000
+    Tags: []
+  - _uid: 351
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 7e0e9c8bf0bb1934baf21f4f168fb56d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts: 0200000003000000
+    Tags: []
+  - _uid: 352
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0a27dd3b67956c44ca067013b4fabd13, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 353
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 9bf716b51b54dd4499650529418062f1, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 354
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 16cd49f748bb4c64b9941d9c0b1163c2, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 3
+    DisableParts:
+    Tags: []
+  - _uid: 355
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f766fe91c6f3e8845a935351b6711f1c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 373
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: b6f8bc94ed2bce248956fef717259cae, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 356
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e3b1617df299e2240a5b6682163b410f, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 357
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0dab55962a5d58e4ca9e91def9b7fb47, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 010000000500000006000000
+    Tags: []
+  - _uid: 358
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: ec6c3e8472f453c47928a89f29c2fa95, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 010000000500000006000000
+    Tags: []
+  - _uid: 359
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 8cdffb862fd4e554d9a052aeab72e79d, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 360
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: bfe211c18a6a7414ab319f8bd570cf99, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 361
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: c7a5c81294d7e03459dc9905dd300514, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 362
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 77bac334027ea6f4c934dd23d793f0b0, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 363
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a746b0f748d7d1646b1ee49bda5d8e0c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 6
+    DisableParts:
+    Tags: []
+  - _uid: 364
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 6356a76ef61a63949917faa8faca0239, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 365
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 4cca1d5c7af897b4580fe7383fd466ea, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 366
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: a0a851fa87aa1d240b992a06ed7fc49c, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 367
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 2b95dcab51c77e045b6a02aa5cb46e04, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 368
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: e09c344b1b63f3042b1335ecc65b4612, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts:
+    Tags: []
+  - _uid: 369
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f1e74d0d0f90bf24d838bfb35ca5ac88, type: 2}
+    Enabled: 1
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 374
+    PartName: costume_vest_lifeVestPreserver_and_shirt
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: f1e74d0d0f90bf24d838bfb35ca5ac88, type: 2}
+    - {fileID: 1709254077376921, guid: e09c344b1b63f3042b1335ecc65b4612, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 05000000
+    Tags: []
+  - _uid: 370
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: aa118c5755b037446a31307ed48a5e28, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 4
+    DisableParts: 06000000
+    Tags: []
+  - _uid: 371
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: dfe1cb98a5f2d0b49895cd4942f9070c, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 1
+    DisableParts:
+    Tags: []
+  - _uid: 372
+    PartName:
+    CostumeItems:
+    - {fileID: 1709254077376921, guid: 0728a7889fbb28744a2927184811701e, type: 2}
+    Enabled: 0
+    Unlocked: 1
+    Unlockable: 1
+    DlcUnlocks:
+    achievementUnlocks: []
+    PrefabPath:
+    PrimaryPart: 5
+    DisableParts:
+    Tags: []
+  currentUID: 374

@@ -1,0 +1,125 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Runtime.CompilerServices;
+using GB.Setup;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+namespace Audio
+{
+	public class AudioResourceLoader : MonoBehaviour, IAsyncResourceLoader
+	{
+		[CompilerGenerated]
+		private sealed class _003CLoadAudioConfigs_003Ed__12 : IEnumerator<object>, IEnumerator, IDisposable
+		{
+			private int _003C_003E1__state;
+
+			private object _003C_003E2__current;
+
+			public AudioResourceLoader _003C_003E4__this;
+
+			private ResourceRequest _003CaudioConfigAsyncLoadRequest_003E5__2;
+
+			private ResourceRequest _003CjukeBoxAsyncLoadRequest_003E5__3;
+
+			object IEnumerator<object>.Current
+			{
+				[DebuggerHidden]
+				get
+				{
+					return null;
+				}
+			}
+
+			object IEnumerator.Current
+			{
+				[DebuggerHidden]
+				get
+				{
+					return null;
+				}
+			}
+
+			[DebuggerHidden]
+			public _003CLoadAudioConfigs_003Ed__12(int _003C_003E1__state)
+			{
+			}
+
+			[DebuggerHidden]
+			void IDisposable.Dispose()
+			{
+			}
+
+			private bool MoveNext()
+			{
+				return false;
+			}
+
+			bool IEnumerator.MoveNext()
+			{
+				//ILSpy generated this explicit interface implementation from .override directive in MoveNext
+				return this.MoveNext();
+			}
+
+			[DebuggerHidden]
+			void IEnumerator.Reset()
+			{
+			}
+		}
+
+		public static Action OnCurrentAudioDataChanged;
+
+		private static AudioConfig _mapTracker;
+
+		public static GlobalMusicConfig GlobalMusicData;
+
+		public static TransitionTimes TransitionTimeData;
+
+		public static UISoundConfig UISoundData;
+
+		public static KOSoundConfig KOSoundConfig;
+
+		public static SceneAudioConfig CurrentSceneAudioConfig;
+
+		public static JukeboxConfig JukeboxData;
+
+		public bool HasCompletedLoading()
+		{
+			return false;
+		}
+
+		public void Awake()
+		{
+		}
+
+		public void BeginAsyncLoading()
+		{
+		}
+
+		public bool HasFinishedAsyncLoading()
+		{
+			return false;
+		}
+
+		[IteratorStateMachine(typeof(_003CLoadAudioConfigs_003Ed__12))]
+		private IEnumerator LoadAudioConfigs()
+		{
+			return null;
+		}
+
+		public void OnDestroy()
+		{
+		}
+
+		public static SceneAudioConfig GetLevelData(string levelName)
+		{
+			return null;
+		}
+
+		public void LevelChanged(Scene prevScene, Scene newScene)
+		{
+		}
+	}
+}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: WoodBenchAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 6
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.08
+  hardImpactVolumeModifier: 0.08
+  minSoftImpactPitchModifier: 1.2
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 1.2
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 94dde88657d853741a619068de825a3a, type: 3}
+  - {fileID: 8300000, guid: 3b73d95d8ab6c4e47bb7f3f3a0154084, type: 3}
+  - {fileID: 8300000, guid: 3ca3c3330403e9b4b906608385c6c3c4, type: 3}
+  - {fileID: 8300000, guid: ac01478a41d8a1842b5188667d9f6ce7, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: cb32264afb0d0e84ead797d46d39419c, type: 3}
+  - {fileID: 8300000, guid: 0dd597c2f90a7f14eae7f0f19ebf95ec, type: 3}
+  - {fileID: 8300000, guid: 3c3f32e81c9b75c4ca7587caa88da9e9, type: 3}
+  - {fileID: 8300000, guid: 6aaff9b936fa4e145bbc9dc521222aad, type: 3}

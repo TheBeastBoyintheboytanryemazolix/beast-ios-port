@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BlimpBodyAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 3
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 0.4
+  hardImpactVolumeModifier: 0.8
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 0.99
+  minHardImpactPitchModifier: 1
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: d7c7054dc6730204ca89f9b09035a102, type: 3}
+  - {fileID: 8300000, guid: 2102082d98433fc48aba698f6b11a88a, type: 3}
+  - {fileID: 8300000, guid: 39b4b98dd64f55143bdeca56180a4322, type: 3}
+  - {fileID: 8300000, guid: 0fcdb522c5615bd49bf9d705ae7c12c4, type: 3}
+  - {fileID: 8300000, guid: 702adc041683d2c4c8d2fd8aabd9f241, type: 3}
+  - {fileID: 8300000, guid: a89a37a3b83123f4ca24043f2769f47b, type: 3}
+  - {fileID: 8300000, guid: 5f5a4a0a96c8b2c4996d3321f737605d, type: 3}
+  - {fileID: 8300000, guid: c72db071bd3abe544a1d1aff44450466, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 22f117aacf9ca5c46abc6d52a76b26b2, type: 3}
+  - {fileID: 8300000, guid: 384c397072d2c704183fa8a28452f81a, type: 3}
+  - {fileID: 8300000, guid: 07ae99595b0e4ca488eba6bf0ff73212, type: 3}
+  - {fileID: 8300000, guid: 8abf76d6fdcd05c44b5cc0e64db69ecf, type: 3}
+  - {fileID: 8300000, guid: e6617c4a94467fe4188917468643353d, type: 3}
+  - {fileID: 8300000, guid: 37c4cd5e8ae50dc49804b40a1048bc63, type: 3}
+  - {fileID: 8300000, guid: f1dcb348c05d7504cb9b8f5b257eb969, type: 3}
+  - {fileID: 8300000, guid: 3cfe42c9ca4b6884dba3690e0f29060b, type: 3}
+  - {fileID: 8300000, guid: 7d55f9aae27e1da4b85c1a3768c1127a, type: 3}

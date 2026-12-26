@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: GarageDoorAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: f521522e4124dc9458caa2913e2593b9, type: 3}
+  - {fileID: 8300000, guid: 0b9e269087f7d904883f944fe5dc70c3, type: 3}
+  - {fileID: 8300000, guid: 709e9e61a061c4240886c60461ef9f3e, type: 3}
+  - {fileID: 8300000, guid: 7443c60ec722cfc4c93422132fa76c95, type: 3}
+  - {fileID: 8300000, guid: 757d065fd1d014f4b8f9fd420a332d7f, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: b3be0ba220e55a249aaeb3e812df9962, type: 3}
+  - {fileID: 8300000, guid: 0c895a99901faae44bec295d5332e1cf, type: 3}
+  - {fileID: 8300000, guid: f3684c3dc40dbf84e90f6bb6adabc541, type: 3}
+  - {fileID: 8300000, guid: 1e34ae45453ae5d40bdfc66ee79990ab, type: 3}

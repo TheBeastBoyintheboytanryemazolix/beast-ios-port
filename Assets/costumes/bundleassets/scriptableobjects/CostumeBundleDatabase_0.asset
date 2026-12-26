@@ -1,0 +1,1205 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dd751cf91e95c2ef18afda46e0821ca, type: 3}
+  m_Name: CostumeBundleDatabase
+  m_EditorClassIdentifier:
+  CostumeBundles:
+  - BundleName: original-costumes
+    BundleAssets:
+    - CostumeObjectID: 1
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_bear
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/BearKigurumi/costume_kigurumi_bear.prefab
+    - CostumeObjectID: 2
+      CostumeItemID: 0
+      AssetName: costume_kigurumicat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/CatKigurumi/costume_kigurumicat.prefab
+    - CostumeObjectID: 3
+      CostumeItemID: 0
+      AssetName: costume_kigurumichicken
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/ChickenKigurumi/costume_kigurumichicken.prefab
+    - CostumeObjectID: 4
+      CostumeItemID: 0
+      AssetName: costume_kigurumidino
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/DinoKigurumi/costume_kigurumidino.prefab
+    - CostumeObjectID: 234
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_fox
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/FoxKigurumi/costume_kigurumi_fox.prefab
+    - CostumeObjectID: 231
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_panda
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/PandaKigurumi/costume_kigurumi_panda.prefab
+    - CostumeObjectID: 232
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_penguin
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/PenguinKigurumi/costume_kigurumi_penguin.prefab
+    - CostumeObjectID: 233
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_rhino
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/RhinoKigurumi/costume_kigurumi_rhino.prefab
+    - CostumeObjectID: 281
+      CostumeItemID: 0
+      AssetName: costume_kigurumi_reindeer
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Kigurumis/ReindeerKigurumi/costume_kigurumi_reindeer.prefab
+    - CostumeObjectID: 7
+      CostumeItemID: 0
+      AssetName: Construction_dungarees
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Construction/Construction_dungarees.prefab
+    - CostumeObjectID: 7
+      CostumeItemID: 1
+      AssetName: Construction_constructionBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Construction/Construction_constructionBelt.prefab
+    - CostumeObjectID: 6
+      CostumeItemID: 0
+      AssetName: Construction_hardHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Construction/Construction_hardHat.prefab
+    - CostumeObjectID: 8
+      CostumeItemID: 0
+      AssetName: FastFood_apron
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_apron.prefab
+    - CostumeObjectID: 9
+      CostumeItemID: 0
+      AssetName: FastFood_foodHygieneForageHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_foodHygieneForageHat.prefab
+    - CostumeObjectID: 10
+      CostumeItemID: 0
+      AssetName: costume_noveltyBurgerHat_lessfat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/costume_noveltyBurgerHat_lessfat.prefab
+    - CostumeObjectID: 11
+      CostumeItemID: 0
+      AssetName: costume_airTankBackpack_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FireFighter/costume_airTankBackpack_alt.prefab
+    - CostumeObjectID: 12
+      CostumeItemID: 0
+      AssetName: FireFighter_fireHelmet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FireFighter/FireFighter_fireHelmet.prefab
+    - CostumeObjectID: 13
+      CostumeItemID: 0
+      AssetName: FireFighter_fireJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FireFighter/FireFighter_fireJacket.prefab
+    - CostumeObjectID: 145
+      CostumeItemID: 0
+      AssetName: FireFighter_gasMask
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FireFighter/FireFighter_gasMask.prefab
+    - CostumeObjectID: 14
+      CostumeItemID: 0
+      AssetName: FoodProduction_01_foodHygieneHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_01/FoodProduction_01_foodHygieneHat.prefab
+    - CostumeObjectID: 15
+      CostumeItemID: 0
+      AssetName: FoodProduction_01_foodHygieneJacketWithGloves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_01/FoodProduction_01_foodHygieneJacketWithGloves.prefab
+    - CostumeObjectID: 16
+      CostumeItemID: 0
+      AssetName: FoodProduction_01_foodHygieneShoes
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_01/FoodProduction_01_foodHygieneShoes.prefab
+    - CostumeObjectID: 114
+      CostumeItemID: 0
+      AssetName: FoodProduction_02_foodHygieneFaceMask
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_02/FoodProduction_02_foodHygieneFaceMask.prefab
+    - CostumeObjectID: 115
+      CostumeItemID: 0
+      AssetName: FoodProduction_02_foodHygieneHairNet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_02/FoodProduction_02_foodHygieneHairNet.prefab
+    - CostumeObjectID: 116
+      CostumeItemID: 0
+      AssetName: FoodProduction_02_foodHygieneJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FoodProduction_02/FoodProduction_02_foodHygieneJacket.prefab
+    - CostumeObjectID: 17
+      CostumeItemID: 0
+      AssetName: Garbage_hiVisVest
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Garbage/Garbage_hiVisVest.prefab
+    - CostumeObjectID: 18
+      CostumeItemID: 0
+      AssetName: Garbage_militaryCap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Garbage/Garbage_militaryCap.prefab
+    - CostumeObjectID: 19
+      CostumeItemID: 0
+      AssetName: GroundsKeeper_overallsBottom
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/GroundsKeeper/GroundsKeeper_overallsBottom.prefab
+    - CostumeObjectID: 20
+      CostumeItemID: 0
+      AssetName: GroundsKeeper_overallsTop
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/GroundsKeeper/GroundsKeeper_overallsTop.prefab
+    - CostumeObjectID: 21
+      CostumeItemID: 0
+      AssetName: Hobo_parkaCoat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Hobo/Hobo_parkaCoat.prefab
+    - CostumeObjectID: 21
+      CostumeItemID: 1
+      AssetName: Hobo_scarf
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Hobo/Hobo_scarf.prefab
+    - CostumeObjectID: 22
+      CostumeItemID: 0
+      AssetName: Hobo_unkeptBeard
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Hobo/Hobo_unkeptBeard.prefab
+    - CostumeObjectID: 23
+      CostumeItemID: 0
+      AssetName: Hobo_woollyHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Hobo/Hobo_woollyHat.prefab
+    - CostumeObjectID: 25
+      CostumeItemID: 0
+      AssetName: costume_Footballer_Shorts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_Shorts.prefab
+    - CostumeObjectID: 26
+      CostumeItemID: 0
+      AssetName: IceCreamVendor_iceCreamManHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/IceCreamVendor/IceCreamVendor_iceCreamManHair.prefab
+    - CostumeObjectID: 27
+      CostumeItemID: 0
+      AssetName: IceCreamVendor_iceCreamManShorts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/IceCreamVendor/IceCreamVendor_iceCreamManShorts.prefab
+    - CostumeObjectID: 28
+      CostumeItemID: 0
+      AssetName: IceCreamVendor_iceCreamMustache
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/IceCreamVendor/IceCreamVendor_iceCreamMustache.prefab
+    - CostumeObjectID: 29
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtLongSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtLongSleeves.prefab
+    - CostumeObjectID: 29
+      CostumeItemID: 1
+      AssetName: costume_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/costume_tie.prefab
+    - CostumeObjectID: 30
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtRolledupSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtRolledupSleeves.prefab
+    - CostumeObjectID: 30
+      CostumeItemID: 1
+      AssetName: costume_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/costume_tie.prefab
+    - CostumeObjectID: 31
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtShortSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtShortSleeves.prefab
+    - CostumeObjectID: 31
+      CostumeItemID: 1
+      AssetName: costume_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/costume_tie.prefab
+    - CostumeObjectID: 32
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_slickSidePartingHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_slickSidePartingHair.prefab
+    - CostumeObjectID: 33
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_standardGlasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_standardGlasses.prefab
+    - CostumeObjectID: 34
+      CostumeItemID: 0
+      AssetName: Paremedic_bumbag
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/Paremedic_bumbag.prefab
+    - CostumeObjectID: 35
+      CostumeItemID: 0
+      AssetName: Paremedic_gloves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/Paremedic_gloves.prefab
+    - CostumeObjectID: 36
+      CostumeItemID: 0
+      AssetName: Pedestrian_05_beehiveHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_beehiveHair.prefab
+    - CostumeObjectID: 36
+      CostumeItemID: 1
+      AssetName: Pedestrian_05_powerEyebrows
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_powerEyebrows.prefab
+    - CostumeObjectID: 37
+      CostumeItemID: 0
+      AssetName: Pedestrian_05_pearlEarings
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_pearlEarings.prefab
+    - CostumeObjectID: 38
+      CostumeItemID: 0
+      AssetName: Pedestrian_05_powerSuitJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_powerSuitJacket.prefab
+    - CostumeObjectID: 38
+      CostumeItemID: 1
+      AssetName: Pedestrian_05_powerScarf
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_powerScarf.prefab
+    - CostumeObjectID: 39
+      CostumeItemID: 0
+      AssetName: costume_powerSuitSkirtFemale
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/costume_powerSuitSkirtFemale.prefab
+    - CostumeObjectID: 41
+      CostumeItemID: 0
+      AssetName: costume_collarShirtandVneck
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_01/costume_collarShirtandVneck.prefab
+    - CostumeObjectID: 42
+      CostumeItemID: 0
+      AssetName: Pedestrian_01_flatCap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_01/Pedestrian_01_flatCap.prefab
+    - CostumeObjectID: 45
+      CostumeItemID: 0
+      AssetName: costume_sportCoat_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_01/costume_sportCoat_alt.prefab
+    - CostumeObjectID: 46
+      CostumeItemID: 0
+      AssetName: Pedestrian_02_blouse
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/Pedestrian_02_blouse.prefab
+    - CostumeObjectID: 48
+      CostumeItemID: 0
+      AssetName: Pedestrian_02_permHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/Pedestrian_02_permHair.prefab
+    - CostumeObjectID: 49
+      CostumeItemID: 0
+      AssetName: Cap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cap/Cap.prefab
+    - CostumeObjectID: 50
+      CostumeItemID: 0
+      AssetName: Pedestrian_02_pleatedSkirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/Pedestrian_02_pleatedSkirt.prefab
+    - CostumeObjectID: 148
+      CostumeItemID: 0
+      AssetName: Pedestrian_02_oldLadyApron
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/Pedestrian_02_oldLadyApron.prefab
+    - CostumeObjectID: 51
+      CostumeItemID: 0
+      AssetName: Pedestrian_03_macCoat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_macCoat.prefab
+    - CostumeObjectID: 51
+      CostumeItemID: 1
+      AssetName: Pedestrian_03_skirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_skirt.prefab
+    - CostumeObjectID: 52
+      CostumeItemID: 0
+      AssetName: Pedestrian_03_oldLadyGlasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_oldLadyGlasses.prefab
+    - CostumeObjectID: 53
+      CostumeItemID: 0
+      AssetName: Pedestrian_03_oldLadyHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_oldLadyHair.prefab
+    - CostumeObjectID: 54
+      CostumeItemID: 0
+      AssetName: Pedestrian_03_skirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_skirt.prefab
+    - CostumeObjectID: 56
+      CostumeItemID: 0
+      AssetName: Pedestrian_04_shirtTieAndJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_04/Pedestrian_04_shirtTieAndJacket.prefab
+    - CostumeObjectID: 57
+      CostumeItemID: 0
+      AssetName: Pedestrian_04_comboverHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_04/Pedestrian_04_comboverHair.prefab
+    - CostumeObjectID: 58
+      CostumeItemID: 0
+      AssetName: Pedestrian_04_magnumFacialHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_04/Pedestrian_04_magnumFacialHair.prefab
+    - CostumeObjectID: 59
+      CostumeItemID: 0
+      AssetName: Pedestrian_04_trousers
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_04/Pedestrian_04_trousers.prefab
+    - CostumeObjectID: 150
+      CostumeItemID: 0
+      AssetName: Pedestrian_04_costume_collarShirtAndJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_04/Pedestrian_04_costume_collarShirtAndJacket.prefab
+    - CostumeObjectID: 60
+      CostumeItemID: 0
+      AssetName: Pirate_buccaneerJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pirate/Pirate_buccaneerJacket.prefab
+    - CostumeObjectID: 60
+      CostumeItemID: 1
+      AssetName: Pirate_noveltyHookHand
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pirate/Pirate_noveltyHookHand.prefab
+    - CostumeObjectID: 61
+      CostumeItemID: 0
+      AssetName: Pirate_musketeerFacialHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pirate/Pirate_musketeerFacialHair.prefab
+    - CostumeObjectID: 62
+      CostumeItemID: 0
+      AssetName: Pirate_Pegleg03
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pirate/Pirate_Pegleg03.prefab
+    - CostumeObjectID: 63
+      CostumeItemID: 0
+      AssetName: Pirate_pirateHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pirate/Pirate_pirateHat.prefab
+    - CostumeObjectID: 64
+      CostumeItemID: 0
+      AssetName: PoliceRiot_balaclava
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/PoliceRiot/PoliceRiot_balaclava.prefab
+    - CostumeObjectID: 65
+      CostumeItemID: 0
+      AssetName: PoliceRiot_riotGearJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/PoliceRiot/PoliceRiot_riotGearJacket.prefab
+    - CostumeObjectID: 65
+      CostumeItemID: 1
+      AssetName: PoliceRiot_riotGloves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/PoliceRiot/PoliceRiot_riotGloves.prefab
+    - CostumeObjectID: 66
+      CostumeItemID: 0
+      AssetName: PoliceRiot_riotHelmet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/PoliceRiot/PoliceRiot_riotHelmet.prefab
+    - CostumeObjectID: 66
+      CostumeItemID: 1
+      AssetName: PoliceRiot_balaclava
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/PoliceRiot/PoliceRiot_balaclava.prefab
+    - CostumeObjectID: 70
+      CostumeItemID: 0
+      AssetName: SubwayTrainDriver_transportDriverHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SubwayTrainDriver/SubwayTrainDriver_transportDriverHat.prefab
+    - CostumeObjectID: 71
+      CostumeItemID: 0
+      AssetName: TruckDriver_aviatorGlasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/TruckDriver_aviatorGlasses.prefab
+    - CostumeObjectID: 72
+      CostumeItemID: 0
+      AssetName: TruckDriver_baseballCap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/TruckDriver_baseballCap.prefab
+    - CostumeObjectID: 73
+      CostumeItemID: 0
+      AssetName: TruckDriver_clothShirtWithRolledSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/TruckDriver_clothShirtWithRolledSleeves.prefab
+    - CostumeObjectID: 74
+      CostumeItemID: 0
+      AssetName: TruckDriver_horseshoeFacialHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/TruckDriver_horseshoeFacialHair.prefab
+    - CostumeObjectID: 75
+      CostumeItemID: 0
+      AssetName: TruckDriver_jeans
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/TruckDriver_jeans.prefab
+    - CostumeObjectID: 76
+      CostumeItemID: 0
+      AssetName: costume_tShirt_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_tShirt_alt.prefab
+    - CostumeObjectID: 77
+      CostumeItemID: 0
+      AssetName: Wrestler_01_cape
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_01/Wrestler_01_cape.prefab
+    - CostumeObjectID: 78
+      CostumeItemID: 0
+      AssetName: Wrestler_01_leotardBottomLongLegged
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_01/Wrestler_01_leotardBottomLongLegged.prefab
+    - CostumeObjectID: 79
+      CostumeItemID: 0
+      AssetName: Wrestler_01_luchadorMask01
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_01/Wrestler_01_luchadorMask01.prefab
+    - CostumeObjectID: 80
+      CostumeItemID: 0
+      AssetName: Wrestler_02_leotardBottomsLeglessPants
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_02/Wrestler_02_leotardBottomsLeglessPants.prefab
+    - CostumeObjectID: 81
+      CostumeItemID: 0
+      AssetName: Wrestler_02_luchadorMask02
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_02/Wrestler_02_luchadorMask02.prefab
+    - CostumeObjectID: 82
+      CostumeItemID: 0
+      AssetName: Wrestler_03_leotardBottomShortLegged
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_03/Wrestler_03_leotardBottomShortLegged.prefab
+    - CostumeObjectID: 83
+      CostumeItemID: 0
+      AssetName: Wrestler_03_luchadorMask03
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_03/Wrestler_03_luchadorMask03.prefab
+    - CostumeObjectID: 84
+      CostumeItemID: 0
+      AssetName: Wrestler_04_leotardTopDualStrap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_04/Wrestler_04_leotardTopDualStrap.prefab
+    - CostumeObjectID: 85
+      CostumeItemID: 0
+      AssetName: Wrestler_04_luchadorMask04
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_04/Wrestler_04_luchadorMask04.prefab
+    - CostumeObjectID: 86
+      CostumeItemID: 0
+      AssetName: Wrestler_05_leotardTopSingleStrapL
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_05/Wrestler_05_leotardTopSingleStrapL.prefab
+    - CostumeObjectID: 87
+      CostumeItemID: 0
+      AssetName: Original_Hair_yogscast_hair_beard_slick
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/ADVENTURER/Original_Hair_yogscast_hair_beard_slick.prefab
+    - CostumeObjectID: 88
+      CostumeItemID: 0
+      AssetName: yogscast_shirt_adventure
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/ADVENTURER/yogscast_shirt_adventure.prefab
+    - CostumeObjectID: 89
+      CostumeItemID: 0
+      AssetName: yogscast_hair_bowlcut
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/ASTRONOUGHT/yogscast_hair_bowlcut.prefab
+    - CostumeObjectID: 90
+      CostumeItemID: 0
+      AssetName: yogscast_space_suit_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/ASTRONOUGHT/yogscast_space_suit_alt.prefab
+    - CostumeObjectID: 91
+      CostumeItemID: 0
+      AssetName: yogscast_hair_quif_other
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/BOWTIE/yogscast_hair_quif_other.prefab
+    - CostumeObjectID: 92
+      CostumeItemID: 0
+      AssetName: yogscast_suit_plane
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/BOWTIE/yogscast_suit_plane.prefab
+    - CostumeObjectID: 92
+      CostumeItemID: 1
+      AssetName: yogscast_bowtie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/BOWTIE/yogscast_bowtie.prefab
+    - CostumeObjectID: 93
+      CostumeItemID: 0
+      AssetName: yogscast_hair_quif
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/COSMONOUGHT/yogscast_hair_quif.prefab
+    - CostumeObjectID: 94
+      CostumeItemID: 0
+      AssetName: yogscast_hair_tash
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/COSMONOUGHT/yogscast_hair_tash.prefab
+    - CostumeObjectID: 96
+      CostumeItemID: 0
+      AssetName: yogscast_mask_walrus
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DOCTOR/yogscast_mask_walrus.prefab
+    - CostumeObjectID: 95
+      CostumeItemID: 0
+      AssetName: yogscast_space_suit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/COSMONOUGHT/yogscast_space_suit.prefab
+    - CostumeObjectID: 97
+      CostumeItemID: 0
+      AssetName: yogscast_coat_doctor
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DOCTOR/yogscast_coat_doctor.prefab
+    - CostumeObjectID: 98
+      CostumeItemID: 0
+      AssetName: yogscast_hair_big_beard
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DWARF/yogscast_hair_big_beard.prefab
+    - CostumeObjectID: 99
+      CostumeItemID: 0
+      AssetName: yogscast_hat_viking
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DWARF/yogscast_hat_viking.prefab
+    - CostumeObjectID: 100
+      CostumeItemID: 0
+      AssetName: yogscast_sholder_pads
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DWARF/yogscast_sholder_pads.prefab
+    - CostumeObjectID: 100
+      CostumeItemID: 1
+      AssetName: yogscast_shorts_with_sash
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/DWARF/yogscast_shorts_with_sash.prefab
+    - CostumeObjectID: 101
+      CostumeItemID: 0
+      AssetName: yogscast_hair_beard_bandana
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/EXPLORER/yogscast_hair_beard_bandana.prefab
+    - CostumeObjectID: 102
+      CostumeItemID: 0
+      AssetName: yogscast_jacket_with_sash
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/EXPLORER/yogscast_jacket_with_sash.prefab
+    - CostumeObjectID: 103
+      CostumeItemID: 0
+      AssetName: yogscast_backpack
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/FORRESTER/yogscast_backpack.prefab
+    - CostumeObjectID: 104
+      CostumeItemID: 0
+      AssetName: yogscast_body_warmer
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/FORRESTER/yogscast_body_warmer.prefab
+    - CostumeObjectID: 105
+      CostumeItemID: 0
+      AssetName: yogscast_hair_headband
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/FORRESTER/yogscast_hair_headband.prefab
+    - CostumeObjectID: 106
+      CostumeItemID: 0
+      AssetName: yogscast_dress_belt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/OWLCAP/yogscast_dress_belt.prefab
+    - CostumeObjectID: 107
+      CostumeItemID: 0
+      AssetName: yogscast_hat_owl
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/OWLCAP/yogscast_hat_owl.prefab
+    - CostumeObjectID: 108
+      CostumeItemID: 0
+      AssetName: yogscast_hair_goggles
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/SCIENTIST/yogscast_hair_goggles.prefab
+    - CostumeObjectID: 109
+      CostumeItemID: 0
+      AssetName: yogscast_coat_lab
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/SCIENTIST/yogscast_coat_lab.prefab
+    - CostumeObjectID: 110
+      CostumeItemID: 0
+      AssetName: yogscast_hair_beard_quif
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/TIE/yogscast_hair_beard_quif.prefab
+    - CostumeObjectID: 111
+      CostumeItemID: 0
+      AssetName: yogscast_suit_pinstripe
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/TIE/yogscast_suit_pinstripe.prefab
+    - CostumeObjectID: 111
+      CostumeItemID: 1
+      AssetName: yogscast_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/TIE/yogscast_tie.prefab
+    - CostumeObjectID: 112
+      CostumeItemID: 0
+      AssetName: yogscast_dress_oriental
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/WARRIOR/yogscast_dress_oriental.prefab
+    - CostumeObjectID: 113
+      CostumeItemID: 0
+      AssetName: yogscast_hair_oriental
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Yogscast/WARRIOR/yogscast_hair_oriental.prefab
+    - CostumeObjectID: 117
+      CostumeItemID: 0
+      AssetName: costume_bandanaHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Bandana/costume_bandanaHair.prefab
+    - CostumeObjectID: 118
+      CostumeItemID: 0
+      AssetName: BigBeard
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BeardBig/BigBeard.prefab
+    - CostumeObjectID: 119
+      CostumeItemID: 0
+      AssetName: Goatee
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Goatee/Goatee.prefab
+    - CostumeObjectID: 120
+      CostumeItemID: 0
+      AssetName: costume_tidyBeard
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TinyBeard/costume_tidyBeard.prefab
+    - CostumeObjectID: 121
+      CostumeItemID: 0
+      AssetName: Im_not_bald
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/ImNotBald/Im_not_bald.prefab
+    - CostumeObjectID: 122
+      CostumeItemID: 0
+      AssetName: professor
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Professor/professor.prefab
+    - CostumeObjectID: 124
+      CostumeItemID: 0
+      AssetName: costume_flatTop
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Flattop/costume_flatTop.prefab
+    - CostumeObjectID: 125
+      CostumeItemID: 0
+      AssetName: LongHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/LongHair/LongHair.prefab
+    - CostumeObjectID: 126
+      CostumeItemID: 0
+      AssetName: costume_mohawk
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Mohawk/costume_mohawk.prefab
+    - CostumeObjectID: 128
+      CostumeItemID: 0
+      AssetName: costume_headbandWithHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/HeadBandWithHair/costume_headbandWithHair.prefab
+    - CostumeObjectID: 129
+      CostumeItemID: 0
+      AssetName: NutkinsMullet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/NutkinsMullet/NutkinsMullet.prefab
+    - CostumeObjectID: 130
+      CostumeItemID: 0
+      AssetName: costume_perm
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Perm/costume_perm.prefab
+    - CostumeObjectID: 131
+      CostumeItemID: 0
+      AssetName: costume_meatSuit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/MeatSuit/costume_meatSuit.prefab
+    - CostumeObjectID: 137
+      CostumeItemID: 0
+      AssetName: costume_meatHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/MeatSuit/costume_meatHat.prefab
+    - CostumeObjectID: 138
+      CostumeItemID: 0
+      AssetName: costume_beefCityMascotHat_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BeefCityMascot/costume_beefCityMascotHat_alt.prefab
+    - CostumeObjectID: 139
+      CostumeItemID: 0
+      AssetName: costume_beefCityMascot_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BeefCityMascot/costume_beefCityMascot_alt.prefab
+    - CostumeObjectID: 140
+      CostumeItemID: 0
+      AssetName: Costume_Frogman_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Frogman/Costume_Frogman_alt.prefab
+    - CostumeObjectID: 141
+      CostumeItemID: 0
+      AssetName: ScubaGoggles
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Frogman/ScubaGoggles.prefab
+    - CostumeObjectID: 142
+      CostumeItemID: 0
+      AssetName: costume_denimVest
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/DenimVest/costume_denimVest.prefab
+    - CostumeObjectID: 142
+      CostumeItemID: 1
+      AssetName: costume_tShirt_red_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_tShirt_red_alt.prefab
+    - CostumeObjectID: 143
+      CostumeItemID: 0
+      AssetName: costume_bebopGlasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BebopGlasses/costume_bebopGlasses.prefab
+    - CostumeObjectID: 144
+      CostumeItemID: 0
+      AssetName: costume_boilerSuit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BoilerSuit/costume_boilerSuit.prefab
+    - CostumeObjectID: 146
+      CostumeItemID: 0
+      AssetName: GangJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/GangJacket/GangJacket.prefab
+    - CostumeObjectID: 167
+      CostumeItemID: 0
+      AssetName: FrogmanSuit_Airtank
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Frogman/FrogmanSuit_Airtank.prefab
+    - CostumeObjectID: 168
+      CostumeItemID: 0
+      AssetName: vest_tShirt_combo
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TshirtVestComboGlove/vest_tShirt_combo.prefab
+    - CostumeObjectID: 171
+      CostumeItemID: 0
+      AssetName: SecurityGuard_securityHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard_securityHat.prefab
+    - CostumeObjectID: 172
+      CostumeItemID: 0
+      AssetName: SecurityGuard01_collarShirtLongSleeves 1
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard01_collarShirtLongSleeves 1.prefab
+    - CostumeObjectID: 172
+      CostumeItemID: 1
+      AssetName: SecurityGuard_costume_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard_costume_tie.prefab
+    - CostumeObjectID: 172
+      CostumeItemID: 2
+      AssetName: costume_genericBadge
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/costume_genericBadge.prefab
+    - CostumeObjectID: 172
+      CostumeItemID: 3
+      AssetName: SecurityGuard_securityBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard_securityBelt.prefab
+    - CostumeObjectID: 173
+      CostumeItemID: 0
+      AssetName: costume_rucksack
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rucksack/costume_rucksack.prefab
+    - CostumeObjectID: 174
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtLongSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtLongSleeves.prefab
+    - CostumeObjectID: 175
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtRolledupSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtRolledupSleeves.prefab
+    - CostumeObjectID: 176
+      CostumeItemID: 0
+      AssetName: OfficeWorker01_collarShirtShortSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/OfficeWorker01/OfficeWorker01_collarShirtShortSleeves.prefab
+    - CostumeObjectID: 177
+      CostumeItemID: 0
+      AssetName: costume_denimJacket_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/DenimJacket/costume_denimJacket_alt.prefab
+    - CostumeObjectID: 177
+      CostumeItemID: 1
+      AssetName: costume_undertShirt_white
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_undertShirt_white.prefab
+    - CostumeObjectID: 178
+      CostumeItemID: 0
+      AssetName: costume_oldLadyHairAndRainBonnet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/BonnetHair/costume_oldLadyHairAndRainBonnet.prefab
+    - CostumeObjectID: 187
+      CostumeItemID: 0
+      AssetName: costume_pearlNecklace
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/costume_pearlNecklace.prefab
+    - CostumeObjectID: 192
+      CostumeItemID: 0
+      AssetName: costume_Footballer_Shorts_white
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_Shorts_white.prefab
+    - CostumeObjectID: 193
+      CostumeItemID: 0
+      AssetName: Wrestler_05_leotardTopSingleStrapR
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wrestler_05/Wrestler_05_leotardTopSingleStrapR.prefab
+    - CostumeObjectID: 194
+      CostumeItemID: 0
+      AssetName: costume_retro3Dglasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Retro3Dglasses/costume_retro3Dglasses.prefab
+    - CostumeObjectID: 197
+      CostumeItemID: 0
+      AssetName: costume_classicMullet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Mullet/costume_classicMullet.prefab
+    - CostumeObjectID: 198
+      CostumeItemID: 0
+      AssetName: costume_stubbyProfessorHair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/StubblyProfessor/costume_stubbyProfessorHair.prefab
+    - CostumeObjectID: 199
+      CostumeItemID: 0
+      AssetName: costume_tophat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Tophat/costume_tophat.prefab
+    - CostumeObjectID: 200
+      CostumeItemID: 0
+      AssetName: costume_fez
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Fez/costume_fez.prefab
+    - CostumeObjectID: 201
+      CostumeItemID: 0
+      AssetName: costume_sombrero
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Sombrero/costume_sombrero.prefab
+    - CostumeObjectID: 237
+      CostumeItemID: 0
+      AssetName: morty_hair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/morty_hair.prefab
+    - CostumeObjectID: 238
+      CostumeItemID: 0
+      AssetName: Rick_Hair
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/Rick_Hair.prefab
+    - CostumeObjectID: 238
+      CostumeItemID: 1
+      AssetName: rick_eyebrows
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/rick_eyebrows.prefab
+    - CostumeObjectID: 239
+      CostumeItemID: 0
+      AssetName: morty_shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/morty_shirt.prefab
+    - CostumeObjectID: 240
+      CostumeItemID: 0
+      AssetName: costume_mortytrousers
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/costume_mortytrousers.prefab
+    - CostumeObjectID: 241
+      CostumeItemID: 0
+      AssetName: rick_coat_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/rick_coat_alt.prefab
+    - CostumeObjectID: 242
+      CostumeItemID: 0
+      AssetName: Rick_trousers_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/Rick_trousers_alt.prefab
+    - CostumeObjectID: 243
+      CostumeItemID: 0
+      AssetName: costume_securityPants 1
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/costume_securityPants 1.prefab
+    - CostumeObjectID: 245
+      CostumeItemID: 0
+      AssetName: costume_securityPants 1
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/costume_securityPants 1.prefab
+    - CostumeObjectID: 246
+      CostumeItemID: 0
+      AssetName: costume_sportCoat_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_01/costume_sportCoat_alt.prefab
+    - CostumeObjectID: 247
+      CostumeItemID: 0
+      AssetName: SecurityRanger_collarShirtLongSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Ranger/SecurityRanger_collarShirtLongSleeves.prefab
+    - CostumeObjectID: 247
+      CostumeItemID: 1
+      AssetName: SecurityGuard_costume_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard_costume_tie.prefab
+    - CostumeObjectID: 247
+      CostumeItemID: 2
+      AssetName: costume_genericBadge
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/costume_genericBadge.prefab
+    - CostumeObjectID: 247
+      CostumeItemID: 3
+      AssetName: SecurityGuard_securityBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SecurityGuard/SecurityGuard_securityBelt.prefab
+    - CostumeObjectID: 248
+      CostumeItemID: 0
+      AssetName: costume_rangerPants 1
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Ranger/costume_rangerPants 1.prefab
+    - CostumeObjectID: 249
+      CostumeItemID: 0
+      AssetName: costume_denimJacket_stone_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/DenimJacket/costume_denimJacket_stone_alt.prefab
+    - CostumeObjectID: 249
+      CostumeItemID: 1
+      AssetName: costume_undertShirt_orange
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_undertShirt_orange.prefab
+    - CostumeObjectID: 250
+      CostumeItemID: 0
+      AssetName: costume_denimVestStone
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/DenimVest/costume_denimVestStone.prefab
+    - CostumeObjectID: 250
+      CostumeItemID: 1
+      AssetName: costume_tShirt_orange_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_tShirt_orange_alt.prefab
+    - CostumeObjectID: 251
+      CostumeItemID: 0
+      AssetName: FastFood_shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_shirt.prefab
+    - CostumeObjectID: 251
+      CostumeItemID: 1
+      AssetName: HodDogVendor_vendorTie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/HodDogVendor/HodDogVendor_vendorTie.prefab
+    - CostumeObjectID: 252
+      CostumeItemID: 0
+      AssetName: FastFood_shirtlong
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_shirtlong.prefab
+    - CostumeObjectID: 252
+      CostumeItemID: 1
+      AssetName: FastFood_tie
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_tie.prefab
+    - CostumeObjectID: 253
+      CostumeItemID: 0
+      AssetName: FastFood_shirtshort
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/FastFood/FastFood_shirtshort.prefab
+    - CostumeObjectID: 254
+      CostumeItemID: 0
+      AssetName: Pedestrian_02_permblonde
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_02/Pedestrian_02_permblonde.prefab
+    - CostumeObjectID: 255
+      CostumeItemID: 0
+      AssetName: Garbage_Gloves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Garbage/Garbage_Gloves.prefab
+    - CostumeObjectID: 256
+      CostumeItemID: 0
+      AssetName: Pedestrian_05_powerSuitplain
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_05/Pedestrian_05_powerSuitplain.prefab
+    - CostumeObjectID: 256
+      CostumeItemID: 1
+      AssetName: Pedestrian_06_powerScarfplain
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_06/Pedestrian_06_powerScarfplain.prefab
+    - CostumeObjectID: 257
+      CostumeItemID: 0
+      AssetName: Pedestrian_03_skirtblue
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pedestrian_03/Pedestrian_03_skirtblue.prefab
+    - CostumeObjectID: 258
+      CostumeItemID: 0
+      AssetName: costume_boilersuitparamedic
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/costume_boilersuitparamedic.prefab
+    - CostumeObjectID: 258
+      CostumeItemID: 1
+      AssetName: costume_genericBadgeparamedic
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/costume_genericBadgeparamedic.prefab
+    - CostumeObjectID: 259
+      CostumeItemID: 0
+      AssetName: paramedic_collarShirtShortSleeves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/paramedic_collarShirtShortSleeves.prefab
+    - CostumeObjectID: 259
+      CostumeItemID: 1
+      AssetName: costume_genericBadgeparamedic
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Paremedic/costume_genericBadgeparamedic.prefab
+    - CostumeObjectID: 260
+      CostumeItemID: 0
+      AssetName: Subway_militaryCap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SubwayTrainDriver/Subway_militaryCap.prefab
+    - CostumeObjectID: 262
+      CostumeItemID: 0
+      AssetName: SubwayTrainDriver_transportShirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SubwayTrainDriver/SubwayTrainDriver_transportShirt.prefab
+    - CostumeObjectID: 262
+      CostumeItemID: 1
+      AssetName: 'subway_tie '
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SubwayTrainDriver/subway_tie .prefab
+    - CostumeObjectID: 263
+      CostumeItemID: 0
+      AssetName: costume_tShirt_red_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/tShirt/costume_tShirt_red_alt.prefab
+    - CostumeObjectID: 264
+      CostumeItemID: 0
+      AssetName: Groundskeeper_baseballCap
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/GroundsKeeper/Groundskeeper_baseballCap.prefab
+    - CostumeObjectID: 265
+      CostumeItemID: 0
+      AssetName: costume_Footballer_Shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_Shirt.prefab
+    - CostumeObjectID: 266
+      CostumeItemID: 0
+      AssetName: costume_Footballer_VStripe_Shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_VStripe_Shirt.prefab
+    - CostumeObjectID: 268
+      CostumeItemID: 0
+      AssetName: costume_Footballer_Shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_Shirt.prefab
+    - CostumeObjectID: 275
+      CostumeItemID: 0
+      AssetName: costume_Footballer_HStripe
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Footballer/costume_Footballer_HStripe.prefab
+    - CostumeObjectID: 270
+      CostumeItemID: 0
+      AssetName: Big Eye
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Halloween/Big Eye.prefab
+    - CostumeObjectID: 272
+      CostumeItemID: 0
+      AssetName: costume_witch_hat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Halloween/costume_witch_hat.prefab
+    - CostumeObjectID: 274
+      CostumeItemID: 0
+      AssetName: costume_wizard_hat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Halloween/costume_wizard_hat.prefab
+    - CostumeObjectID: 273
+      CostumeItemID: 0
+      AssetName: Pumpkin Head
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Halloween/Pumpkin Head.prefab
+    - CostumeObjectID: 276
+      CostumeItemID: 0
+      AssetName: bandana
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Bandana/bandana.prefab
+    - CostumeObjectID: 277
+      CostumeItemID: 0
+      AssetName: costume_rangerHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Ranger/costume_rangerHat.prefab
+    - CostumeObjectID: 278
+      CostumeItemID: 0
+      AssetName: costume_jeansWithPockets
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/TruckDriver/costume_jeansWithPockets.prefab
+    - CostumeObjectID: 279
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Xmas_Boneloaf
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Xmas_Boneloaf.prefab
+    - CostumeObjectID: 280
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Xmas_BoneyLoafmas
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Xmas_BoneyLoafmas.prefab
+    - CostumeObjectID: 282
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Xmas_Puddin
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Xmas_Puddin.prefab
+    - CostumeObjectID: 283
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Xmas_Raindeer
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Xmas_Raindeer.prefab
+    - CostumeObjectID: 284
+      CostumeItemID: 0
+      AssetName: Santa_Suit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Santa/Santa_Suit.prefab
+    - CostumeObjectID: 285
+      CostumeItemID: 0
+      AssetName: Santa_Hat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Christmas/Santa_Hat.prefab
+    - CostumeObjectID: 286
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Big Heart_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Big Heart_alt.prefab
+    - CostumeObjectID: 287
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Big Heart Red
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Big Heart Red.prefab
+    - CostumeObjectID: 288
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Small Hearts Red
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Small Hearts Red.prefab
+    - CostumeObjectID: 289
+      CostumeItemID: 0
+      AssetName: costume_woolyjumper_Small Hearts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Wooly Jumpers/costume_woolyjumper_Small Hearts.prefab
+    - CostumeObjectID: 290
+      CostumeItemID: 0
+      AssetName: Heart Glasses
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Heart Glasses/Heart Glasses.prefab
+    - CostumeObjectID: 291
+      CostumeItemID: 0
+      AssetName: Heart_Shorts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Heart Shorts/Heart_Shorts.prefab
+    - CostumeObjectID: 292
+      CostumeItemID: 0
+      AssetName: costume_Kigurumi_Daisy
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Daisy Kigurumi/costume_Kigurumi_Daisy.prefab
+    - CostumeObjectID: 293
+      CostumeItemID: 0
+      AssetName: Cupid (cupid_halo)
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cupid/Cupid (cupid_halo).prefab
+    - CostumeObjectID: 293
+      CostumeItemID: 1
+      AssetName: Cupid (cupid_hair)
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cupid/Cupid (cupid_hair).prefab
+    - CostumeObjectID: 294
+      CostumeItemID: 0
+      AssetName: Cupid (cupid_wings)
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cupid/Cupid (cupid_wings).prefab
+    - CostumeObjectID: 295
+      CostumeItemID: 0
+      AssetName: costume_cupidloincloth_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cupid/costume_cupidloincloth_alt.prefab
+    - CostumeObjectID: 296
+      CostumeItemID: 0
+      AssetName: Railway_hardHat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/Railway_hardHat.prefab
+    - CostumeObjectID: 297
+      CostumeItemID: 0
+      AssetName: Railway_workerJacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/Railway_workerJacket.prefab
+    - CostumeObjectID: 298
+      CostumeItemID: 0
+      AssetName: Construction_constructionBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Construction/Construction_constructionBelt.prefab
+    - CostumeObjectID: 298
+      CostumeItemID: 1
+      AssetName: Railway_worker_pants_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/Railway_worker_pants_alt.prefab
+    - CostumeObjectID: 299
+      CostumeItemID: 0
+      AssetName: costume_Railway_hiVisVest
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/costume_Railway_hiVisVest.prefab
+    - CostumeObjectID: 299
+      CostumeItemID: 1
+      AssetName: Construction_constructionBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Construction/Construction_constructionBelt.prefab
+    - CostumeObjectID: 299
+      CostumeItemID: 2
+      AssetName: Railway_boilerSuit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/Railway_boilerSuit.prefab
+    - CostumeObjectID: 300
+      CostumeItemID: 0
+      AssetName: costume_Railway_hiVisVest
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/RailwayWorker/costume_Railway_hiVisVest.prefab
+    - CostumeObjectID: 301
+      CostumeItemID: 0
+      AssetName: 'Pink_hair '
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Rick and Morty/Pink_hair .prefab
+    - CostumeObjectID: 302
+      CostumeItemID: 0
+      AssetName: NutkinsMullet_black
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/NutkinsMullet/NutkinsMullet_black.prefab
+    - CostumeObjectID: 303
+      CostumeItemID: 0
+      AssetName: costume_80s_gym_outfit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/80s_gym_outfit/costume_80s_gym_outfit.prefab
+    - CostumeObjectID: 304
+      CostumeItemID: 0
+      AssetName: costume_shellsuit_top
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Shellsuit/costume_shellsuit_top.prefab
+    - CostumeObjectID: 305
+      CostumeItemID: 0
+      AssetName: costume_sports_vest
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SportsKit/costume_sports_vest.prefab
+    - CostumeObjectID: 306
+      CostumeItemID: 0
+      AssetName: costume_sports_skirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SportsKit/costume_sports_skirt.prefab
+    - CostumeObjectID: 307
+      CostumeItemID: 0
+      AssetName: costume_lumberjack_hat
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Lumberjack/costume_lumberjack_hat.prefab
+    - CostumeObjectID: 308
+      CostumeItemID: 0
+      AssetName: costume_lumberjack_rolledsleeved_shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Lumberjack/costume_lumberjack_rolledsleeved_shirt.prefab
+    - CostumeObjectID: 309
+      CostumeItemID: 0
+      AssetName: costume_turnedUp_jeans_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Lumberjack/costume_turnedUp_jeans_alt.prefab
+    - CostumeObjectID: 310
+      CostumeItemID: 0
+      AssetName: costume_visor
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Visor/costume_visor.prefab
+    - CostumeObjectID: 311
+      CostumeItemID: 0
+      AssetName: costume_gym_shirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SportsKit/costume_gym_shirt.prefab
+    - CostumeObjectID: 312
+      CostumeItemID: 0
+      AssetName: costume_short_shorts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/ShortShorts/costume_short_shorts.prefab
+    - CostumeObjectID: 313
+      CostumeItemID: 0
+      AssetName: costume_medical_scrubs_top
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/MedicalScrubs/costume_medical_scrubs_top.prefab
+    - CostumeObjectID: 314
+      CostumeItemID: 0
+      AssetName: costume_medical_scrubs_bottom
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/MedicalScrubs/costume_medical_scrubs_bottom.prefab
+    - CostumeObjectID: 315
+      CostumeItemID: 0
+      AssetName: costume_shellsuit_trousers
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Shellsuit/costume_shellsuit_trousers.prefab
+    - CostumeObjectID: 316
+      CostumeItemID: 0
+      AssetName: costume_sport_shorts
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/SportsKit/costume_sport_shorts.prefab
+    - CostumeObjectID: 317
+      CostumeItemID: 0
+      AssetName: costume_gunslinger_moustache
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/GunslingerMoustache/costume_gunslinger_moustache.prefab
+    - CostumeObjectID: 318
+      CostumeItemID: 0
+      AssetName: costume_pig_tails_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pigtails/costume_pig_tails_alt.prefab
+    - CostumeObjectID: 319
+      CostumeItemID: 0
+      AssetName: costume_ponytail
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Pony/costume_ponytail.prefab
+    - CostumeObjectID: 320
+      CostumeItemID: 0
+      AssetName: cycle_jacket
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cyclist/cycle_jacket.prefab
+    - CostumeObjectID: 321
+      CostumeItemID: 0
+      AssetName: cycle_shorts_alt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Cyclist/cycle_shorts_alt.prefab
+    - CostumeObjectID: 322
+      CostumeItemID: 0
+      AssetName: costume_Superhero_001_Mask
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_Mask.prefab
+    - CostumeObjectID: 323
+      CostumeItemID: 0
+      AssetName: costume_Superhero_001_Top
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_Top.prefab
+    - CostumeObjectID: 323
+      CostumeItemID: 1
+      AssetName: costume_Superhero_001_Gloves
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_Gloves.prefab
+    - CostumeObjectID: 324
+      CostumeItemID: 0
+      AssetName: costume_Superhero_001_LeggingPant
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_LeggingPant.prefab
+    - CostumeObjectID: 324
+      CostumeItemID: 1
+      AssetName: costume_Superhero_001_Boots
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_Boots.prefab
+    - CostumeObjectID: 325
+      CostumeItemID: 0
+      AssetName: costume_Superhero_001_SkirtBelt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_SkirtBelt.prefab
+    - CostumeObjectID: 325
+      CostumeItemID: 1
+      AssetName: costume_Superhero_001_LeggingPant
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_LeggingPant.prefab
+    - CostumeObjectID: 325
+      CostumeItemID: 2
+      AssetName: costume_Superhero_001_Boots
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_001_Boots.prefab
+    - CostumeObjectID: 326
+      CostumeItemID: 0
+      AssetName: costume_Superhero_002_Helmet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_002_Helmet.prefab
+    - CostumeObjectID: 327
+      CostumeItemID: 0
+      AssetName: costume_Superhero_002_Top
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_002_Top.prefab
+    - CostumeObjectID: 328
+      CostumeItemID: 0
+      AssetName: costume_Superhero_002_LeggingPant
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_002_LeggingPant.prefab
+    - CostumeObjectID: 329
+      CostumeItemID: 0
+      AssetName: costume_Superhero_003_Mask
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_003_Mask.prefab
+    - CostumeObjectID: 330
+      CostumeItemID: 0
+      AssetName: costume_Superhero_003_Pajamas
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_003_Pajamas.prefab
+    - CostumeObjectID: 331
+      CostumeItemID: 0
+      AssetName: costume_Superhero_004_Helmet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_004_Helmet.prefab
+    - CostumeObjectID: 332
+      CostumeItemID: 0
+      AssetName: costume_Superhero_004_MetalSuit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_004_MetalSuit.prefab
+    - CostumeObjectID: 333
+      CostumeItemID: 0
+      AssetName: costume_Superhero_005_Crown
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_005_Crown.prefab
+    - CostumeObjectID: 334
+      CostumeItemID: 0
+      AssetName: costume_Superhero_005_MuscleTop
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_005_MuscleTop.prefab
+    - CostumeObjectID: 335
+      CostumeItemID: 0
+      AssetName: costume_Superhero_005_Skirt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_005_Skirt.prefab
+    - CostumeObjectID: 336
+      CostumeItemID: 0
+      AssetName: costume_Superhero_007_Mask
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_007_Mask.prefab
+    - CostumeObjectID: 337
+      CostumeItemID: 0
+      AssetName: costume_Superhero_006_Top
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_006_Top.prefab
+    - CostumeObjectID: 338
+      CostumeItemID: 0
+      AssetName: costume_Superhero_006_Leggings
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_006_Leggings.prefab
+    - CostumeObjectID: 339
+      CostumeItemID: 0
+      AssetName: costume_Superhero_006_Leggings
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_006_Leggings.prefab
+    - CostumeObjectID: 339
+      CostumeItemID: 1
+      AssetName: costume_Superhero_006_Belt
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_006_Belt.prefab
+    - CostumeObjectID: 340
+      CostumeItemID: 0
+      AssetName: Costume_Superhero_007_Suit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/Costume_Superhero_007_Suit.prefab
+    - CostumeObjectID: 341
+      CostumeItemID: 0
+      AssetName: costume_Superhero_008_Helmet
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_008_Helmet.prefab
+    - CostumeObjectID: 342
+      CostumeItemID: 0
+      AssetName: costume_Superhero_008_Suit
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_008_Suit.prefab
+    - CostumeObjectID: 342
+      CostumeItemID: 1
+      AssetName: costume_Superhero_008_Wings_Thick
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_008_Wings_Thick.prefab
+    - CostumeObjectID: 343
+      CostumeItemID: 0
+      AssetName: costume_Superhero_008_Wings_Thick
+      AssetPath: Assets/Costumes/BundleAssets/CostumePrefabs/Superheroes/costume_Superhero_008_Wings_Thick.prefab

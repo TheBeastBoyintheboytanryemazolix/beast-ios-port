@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcfe2ef6b60eef39d2eb88c990a4375, type: 3}
+  m_Name: IceBreakAudioData
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: 8ff94802f9bfd5643819f1d16f63b78d, type: 3}
+  - {fileID: 8300000, guid: 5601cb117b642f8478da0ea8cce01174, type: 3}
+  - {fileID: 8300000, guid: 59f1e39fe6e4be74586e66ef4d017bab, type: 3}
+  minVolumeModifier: 0.4
+  maxVolumeModifier: 0.6
+  minPitchModifier: 0.8
+  maxPitchModifier: 1.2

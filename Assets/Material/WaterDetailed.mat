@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: WaterDetailed
+  m_Shader: {fileID: 4800000, guid: 867bec91612011c49a72d94ebf3c94c5, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ALPHABLEND_ON
+  - _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties:
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Vector1_f05daa4717064933875e012412e304c9: 1
+      Vector1_fb091cccaaef462ab9f60212cbad82cc: 0
+      _BumpScale: 1
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 0
+      _DstBlend: 10
+      _EdgeAlpha: 0.75
+      _FogFactor: 323.07693
+      _FresnelFactor: 10
+      _FrezFalloff: 3.8461537
+      _FrezPow: 0.6153846
+      _Gloss: 0.23076923
+      _GlossMapScale: 0.2
+      _Glossiness: 0.8
+      _GlossyReflections: 1
+      _Metalics: 0.26923078
+      _Metallic: 1
+      _Mode: 2
+      _OcclusionStrength: 1
+      _Opacity: 0.03
+      _Parallax: 0.08
+      _Reflection: 0.55769235
+      _Shininess: 0.50613505
+      _Smoothness: 0.8
+      _SmoothnessTextureChannel: 1
+      _SpecularHighlights: 1
+      _SrcBlend: 5
+      _UVSec: 0
+      _ZWrite: 0
+    m_Colors:
+      Vector2_0cc7e2872297450e88cdba7bec667802: {r: 1, g: 1, b: 0, a: 0}
+      Vector2_18e51e7998c24d968d7e9f790adad8d2: {r: 0, g: 0, b: 0, a: 0}
+      _BaseColor: {r: 0, g: 0.45625705, b: 0.6603774, a: 0.23529412}
+      _Color: {r: 0, g: 0.45625705, b: 0.6603774, a: 0.23529412}
+      _Emission: {r: 0, g: 0, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _ReflectColor: {r: 1, g: 1, b: 1, a: 0.753}
+      _SpecColor: {r: 0.9925373, g: 0.17036086, b: 0.17036086, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 0

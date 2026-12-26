@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcfe2ef6b60eef39d2eb88c990a4375, type: 3}
+  m_Name: BulbPopAudioData
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: 8625cc0c7183df74584ba508882f059c, type: 3}
+  - {fileID: 8300000, guid: 3eaa0fe69c36eff419905ee68b62dc4b, type: 3}
+  - {fileID: 8300000, guid: 74da5f4fad1d89540b3db7cb2a809176, type: 3}
+  - {fileID: 8300000, guid: f2026ecba0975844a8120d11bb36586f, type: 3}
+  - {fileID: 8300000, guid: a8a077451cffe5c4bb0c65f8f43f5b83, type: 3}
+  minVolumeModifier: 0.05
+  maxVolumeModifier: 0.08
+  minPitchModifier: 0.8
+  maxPitchModifier: 1

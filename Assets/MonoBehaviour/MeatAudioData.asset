@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MeatAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0.2
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 5da382f2720126741b2a56984c4029bd, type: 3}
+  - {fileID: 8300000, guid: 9dafeb992f2a3da4a94fbc001682bd2c, type: 3}
+  - {fileID: 8300000, guid: b79e46def36cdbd4d875413a35bb47a4, type: 3}
+  - {fileID: 8300000, guid: cba6bf0ecf16170419de7e3889ef3dbc, type: 3}
+  - {fileID: 8300000, guid: a1e1abdd805452741b60e1147f555a67, type: 3}
+  - {fileID: 8300000, guid: 684772b6302715d4eab965b26c944382, type: 3}
+  - {fileID: 8300000, guid: 4db5f407cdd46c24ebcb107f4dc4b462, type: 3}
+  - {fileID: 8300000, guid: b9d4d8cf01cd95e4d85c67b59a0a2302, type: 3}
+  - {fileID: 8300000, guid: af0629963f4e8cf49abbc8ca6419557b, type: 3}
+  - {fileID: 8300000, guid: 72391d88615d01442891634bda73a0e0, type: 3}
+  - {fileID: 8300000, guid: 782c6656a4a01f845923faf80fe88c8a, type: 3}
+  - {fileID: 8300000, guid: d7700736fac1c7c4682bed95424e965a, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 44184910398962a41a32b7cb6c437cf4, type: 3}
+  - {fileID: 8300000, guid: ee8a8fa2167a6bc4ebfcc91c913488e6, type: 3}
+  - {fileID: 8300000, guid: d5416e4ad9137124a95ac2b25865835c, type: 3}
+  - {fileID: 8300000, guid: e04668fd59269a34184a416ae659f626, type: 3}
+  - {fileID: 8300000, guid: b714503f5bf99004e87360e05b76ae29, type: 3}
+  - {fileID: 8300000, guid: 5cfe9937ae093fc42a49894fe3908c35, type: 3}

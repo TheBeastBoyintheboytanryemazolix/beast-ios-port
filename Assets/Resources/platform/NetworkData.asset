@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb53d4bee71025c6e97672aaf1eff52, type: 3}
+  m_Name: NetworkData
+  m_EditorClassIdentifier:
+  XboxNetwork:
+    SessionTemplateName: PartySession
+    ServerSessionTemplateName: PlayingWithSession
+    TCPTemplate:
+    UDPTemplate: PlatformUDP
+    TCPPort: -1
+    UDPPort: 6501
+    ChatTemplate: PlatformChat
+    ChatPort: 4323
