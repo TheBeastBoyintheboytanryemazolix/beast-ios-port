@@ -232,25 +232,42 @@ namespace Coatsink.Common
 		{
 			public Dictionary<string, object> members;
 
-			public object this[string name]
+			object IMemberSource.this[string name]
 			{
 				get
 				{
-					return null;
+					object value = null;
+					members?.TryGetValue(name, out value);
+					return value;
 				}
+			}
+
+			string IMemberSink.this[string name]
+			{
 				set
 				{
+					members ??= new Dictionary<string, object>();
+					members[name] = value;
 				}
 			}
 
 			public bool TryGet<T>(string name, ref T val)
 			{
+				if (members != null &&
+					members.TryGetValue(name, out object value) &&
+					value is T typedValue)
+				{
+					val = typedValue;
+					return true;
+				}
 				return false;
 			}
 
 			public T Get<T>(string name)
 			{
-				return default;
+				T val = default;
+				TryGet(name, ref val);
+				return val;
 			}
 		}
 
