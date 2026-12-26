@@ -10,20 +10,28 @@ jobs:
   unity-ios:
     name: Export iOS Xcode project
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
+      - name: Free runner disk space
+        shell: bash
+        run: |
+          echo "Disk space before cleanup:"
+          df -h /
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo rm -rf /usr/local/share/boost
+          sudo rm -rf /usr/local/share/powershell
+          sudo rm -rf /usr/share/swift
+          sudo apt-get clean
+          docker system prune -af || true
+          echo "Disk space after cleanup:"
+          df -h /
+
       - name: Check out project
         uses: actions/checkout@v4
         with:
           lfs: true
-
-      - name: Cache Unity Library
-        uses: actions/cache@v4
-        with:
-          path: Library
-          key: Library-iOS-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
-          restore-keys: |
-            Library-iOS-
 
       - name: Build iOS project with Unity
         uses: game-ci/unity-builder@v4
