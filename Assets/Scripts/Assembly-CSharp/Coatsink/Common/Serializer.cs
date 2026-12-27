@@ -232,6 +232,13 @@ namespace Coatsink.Common
 		{
 			public Dictionary<string, object> members;
 
+			string IMemberSink.this[string name]
+			{
+				set
+				{
+				}
+			}
+
 			public object this[string name]
 			{
 				get
