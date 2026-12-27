@@ -47,7 +47,6 @@ namespace GangBeasts.CI
                 PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
                 PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
 #pragma warning restore 0618
-                PlayerSettings.overrideDefaultApplicationIdentifier = true;
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
                 Debug.Log("[GangBeasts CI] iOS bundle identifier: " + PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS));
                 Debug.Log("[GangBeasts CI] iOS scripting backend: " +
