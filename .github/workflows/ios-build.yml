@@ -20,14 +20,9 @@ jobs:
         run: |
           echo "Disk space before cleanup:"
           df -h /
-          sudo rm -rf /usr/local/lib/android
-          sudo rm -rf /usr/share/dotnet
-          sudo rm -rf /opt/ghc
-          sudo rm -rf /usr/local/share/boost
-          sudo rm -rf /usr/local/share/powershell
-          sudo rm -rf /usr/share/swift
+          timeout 180s sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/share/powershell /usr/share/swift || echo "Large-directory cleanup timed out; continuing."
           sudo apt-get clean
-          docker system prune -af || true
+          timeout 60s docker system prune -af || echo "Docker prune timed out; continuing."
           echo "Disk space after cleanup:"
           df -h /
 
