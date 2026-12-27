@@ -2,6 +2,9 @@ name: Build Gang Beasts for iOS
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
