@@ -98,7 +98,7 @@ for path in ASSETS.rglob("*"):
 
     updated = script_pattern.sub(replace_legacy_script, original)
     updated, component_count = volume_component_pattern.subn(
-        lambda m: m.group(1) + "11500000" + m.group(3) + CURRENT_VOLUME_COMPONENT_GUID + m.group(4),
+        lambda m: m.group(1) + "11500000" + m.group(2) + CURRENT_VOLUME_COMPONENT_GUID + m.group(3),
         updated,
     )
     updated, profile_count = volume_profile_pattern.subn(
@@ -168,7 +168,6 @@ print(f"URP script references repaired: {sum(repaired.values())}")
 for file_id, count in sorted(repaired.items(), key=lambda item: int(item[0])):
     print(f"  fileID {file_id}: {count}")
 print(f"Legacy VolumeProfile references repaired: {volume_profile_repairs}")
-print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Grind Fog shader references repaired: {shader_repairs}")
 print(f"Changed files: {len(set(changed_files))}")
