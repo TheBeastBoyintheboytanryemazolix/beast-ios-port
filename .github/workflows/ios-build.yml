@@ -84,15 +84,15 @@ jobs:
           dependencies = manifest["dependencies"]
           dependencies["com.unity.render-pipelines.universal"] = "file:com.unity.render-pipelines.universal"
           dependencies["com.unity.shadergraph"] = "file:com.unity.shadergraph"
-          manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
           patches = {
               Path("Packages/com.unity.shadergraph/Editor/Generation/Targets/BuiltIn/Editor/AssetPostProcessors/MaterialPostprocessor.cs"):
-                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                var shaderID = GetShaderID(material.shader);",
-                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                if (material == null || material.shader == null)\\n                    continue;\\n                var shaderID = GetShaderID(material.shader);"),
+                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\n                var shaderID = GetShaderID(material.shader);",
+                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\n                if (material == null || material.shader == null)\n                    continue;\n                var shaderID = GetShaderID(material.shader);"),
               Path("Packages/com.unity.render-pipelines.universal/Editor/AssetPostProcessors/MaterialPostprocessor.cs"):
-                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                var shaderID = GetShaderID(material.shader);",
-                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                if (material == null || material.shader == null)\\n                    continue;\\n                var shaderID = GetShaderID(material.shader);"),
+                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\n                var shaderID = GetShaderID(material.shader);",
+                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\n                if (material == null || material.shader == null)\n                    continue;\n                var shaderID = GetShaderID(material.shader);"),
           }
           for path, (old, new) in patches.items():
               source = path.read_text(encoding="utf-8")
@@ -126,9 +126,9 @@ jobs:
           for dir in Library/Bee/PlayerScriptAssemblies Library/Bee/artifacts/iOS/Managed Library/Bee/artifacts/iOS/ManagedStripped; do
             echo "=== $dir ==="
             if [ -d "$dir" ]; then
-              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\\n' | sort -n | head -n 60
+              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\n' | sort -n | head -n 60
               echo "--- largest assemblies ---"
-              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\\n' | sort -n | tail -n 20
+              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\n' | sort -n | tail -n 20
             else
               echo "Directory not present."
             fi
