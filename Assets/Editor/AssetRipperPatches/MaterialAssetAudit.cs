@@ -15,11 +15,11 @@ namespace AssetRipperPatches.Editor
     public sealed class MaterialAssetAudit : IPreprocessBuildWithReport
     {
         private static readonly Regex ShaderGuidPattern = new Regex(
-            @"m_Shader:\\s*\\{fileID:\\s*[^,]+,\\s*guid:\\s*([0-9a-f]{32})",
+            @"m_Shader:\s*\{fileID:\s*[^,]+,\s*guid:\s*([0-9a-f]{32})",
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         private static readonly Regex GuidPattern = new Regex(
-            @"guid:\\s*([0-9a-f]{32})",
+            @"guid:\s*([0-9a-f]{32})",
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         private static readonly string[] UrpResourcePaths =
