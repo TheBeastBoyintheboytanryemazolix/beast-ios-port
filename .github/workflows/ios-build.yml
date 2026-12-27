@@ -33,6 +33,34 @@ jobs:
         with:
           lfs: true
 
+      - name: Repair recovered Unity folder metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          repaired = 0
+          for directory in [Path("Assets"), *Path("Assets").rglob("*")]:
+              if not directory.is_dir():
+                  continue
+              meta = Path(str(directory) + ".meta")
+              if not meta.is_file():
+                  continue
+              content = meta.read_text(encoding="utf-8", errors="replace")
+              if "folderAsset: yes" in content:
+                  continue
+              if not re.search(r"^guid:\\s*[0-9a-fA-F]{32}\\s*$", content, re.M):
+                  print(f"Skipping folder metadata without a valid GUID: {meta}")
+                  continue
+              content = re.sub(r"^(guid:\\s*[0-9a-fA-F]{32}\\s*)$", r"\\1\\nfolderAsset: yes", content, count=1, flags=re.M)
+              if "DefaultImporter:" not in content:
+                  content += "DefaultImporter:\\n  externalObjects: {}\\n  userData:\\n  assetBundleName:\\n  assetBundleVariant:\\n"
+              meta.write_text(content, encoding="utf-8")
+              repaired += 1
+          print(f"Repaired {repaired} Unity folder metadata files.")
+          PY
+
       - name: Prepare Unity log directory
         run: mkdir -p Logs
 
