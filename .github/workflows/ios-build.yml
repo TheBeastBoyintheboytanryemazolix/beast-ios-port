@@ -108,13 +108,13 @@ jobs:
           shader_build = Path("Packages/com.unity.render-pipelines.universal/Editor/ShaderBuildPreprocessor.cs")
           source = shader_build.read_text(encoding="utf-8")
           save_pattern = re.compile(
-              r"(?m)^([ ]*)urpAsset\\.UpdateShaderKeywordPrefiltering\\(ref spd\\);\\n\\n"
-              r"\\1if \\(!AssetDatabase\\.IsAssetImportWorkerProcess\\(\\)\\)\\n"
-              r"\\1\\{\\n"
-              r"\\1    // Save the asset before build\\n"
-              r"\\1    EditorUtility\\.SetDirty\\(urpAsset\\);\\n"
-              r"\\1    AssetDatabase\\.SaveAssetIfDirty\\(urpAsset\\);\\n"
-              r"\\1\\}"
+              r"(?m)^([ ]*)urpAsset\.UpdateShaderKeywordPrefiltering\(ref spd\);\n\n"
+              r"\1if \(!AssetDatabase\.IsAssetImportWorkerProcess\(\)\)\n"
+              r"\1\{\n"
+              r"\1    // Save the asset before build\n"
+              r"\1    EditorUtility\.SetDirty\(urpAsset\);\n"
+              r"\1    AssetDatabase\.SaveAssetIfDirty\(urpAsset\);\n"
+              r"\1\}"
           )
           source, replacements = save_pattern.subn(
               lambda match: match.group(1) + "UpdateShaderPrefilteringAndSaveIfChanged(urpAsset, ref spd);",
@@ -122,7 +122,7 @@ jobs:
           )
           if replacements != 2:
               raise SystemExit(f"Expected 2 URP prefilter saves to patch, found {replacements}")
-          helper_anchor = "        // Used when Strip Unused Variants is disabled in the Global Settings.\\n"
+          helper_anchor = "        // Used when Strip Unused Variants is disabled in the Global Settings.\n"
           helper = """        private static void UpdateShaderPrefilteringAndSaveIfChanged(UniversalRenderPipelineAsset urpAsset, ref ShaderPrefilteringData spd)
           {
               string before = EditorJsonUtility.ToJson(urpAsset);
