@@ -46,10 +46,19 @@ namespace GangBeasts.CI
                 PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, 1);
                 PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
                 PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
-                // Unity is emitting an empty IL2CPP entry assembly for this recovered project.
-                // Assembly-CSharp is the player script assembly compiled from Assets/Scripts.
-                PlayerSettings.SetAdditionalIl2CppArgs("--entry-assembly-name=Assembly-CSharp");
-                Debug.Log("[GangBeasts CI] Additional IL2CPP arguments: " + PlayerSettings.GetAdditionalIl2CppArgs());
+
+                // This recovered Android PlayerSettings file enabled Dedicated Server
+                // optimizations. That mode is not appropriate for the iOS client.
+                PlayerSettings.dedicatedServerOptimizations = false;
+
+                // Do not inject internal IL2CPP command-line switches here. Unity's
+                // SetAdditionalIl2CppArgs API is intended for C++ compiler arguments;
+                // overriding --entry-assembly-name bypasses Unity's assembly selection.
+                PlayerSettings.SetAdditionalIl2CppArgs(string.Empty);
+                Debug.Log("[GangBeasts CI] Dedicated Server optimizations: " +
+                          PlayerSettings.dedicatedServerOptimizations);
+                Debug.Log("[GangBeasts CI] Additional IL2CPP arguments cleared: " +
+                          string.IsNullOrEmpty(PlayerSettings.GetAdditionalIl2CppArgs()));
 #pragma warning restore 0618
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
                 Debug.Log("[GangBeasts CI] iOS bundle identifier: " + PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS));
