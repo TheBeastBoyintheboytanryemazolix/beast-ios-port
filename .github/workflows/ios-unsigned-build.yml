@@ -1,0 +1,115 @@
+name: Build unsigned iOS app
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Successful Unity Xcode-export run ID"
+        required: true
+        default: "52136852586"
+        type: string
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: gang-beasts-unsigned-ios
+  cancel-in-progress: false
+
+jobs:
+  build-unsigned-ios:
+    name: Compile unsigned iOS app
+    runs-on: macos-15
+    timeout-minutes: 120
+    steps:
+      - name: Show Xcode environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -version
+          xcodebuild -showsdks
+
+      - name: Download successful Unity Xcode export
+        uses: actions/download-artifact@v4
+        with:
+          name: GangBeasts-iOS-Xcode-Project
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: .ios-xcode-export
+
+      - name: Validate exported Xcode project
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT=".ios-xcode-export/Unity-iPhone.xcodeproj"
+          if [ ! -d "$PROJECT" ]; then
+            echo "Expected Unity-iPhone.xcodeproj was not found."
+            echo "Downloaded artifact contents:"
+            find .ios-xcode-export -maxdepth 3 -print | head -200
+            exit 1
+          fi
+          test -f "$PROJECT/project.pbxproj"
+          test -d ".ios-xcode-export/Unity-iPhone"
+          echo "Validated Unity-iPhone Xcode project."
+          xcodebuild -list -project "$PROJECT"
+
+      - name: Compile unsigned iOS app
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="$GITHUB_WORKSPACE/.ios-xcode-export/Unity-iPhone.xcodeproj"
+          DERIVED_DATA="$RUNNER_TEMP/GangBeastsDerivedData"
+          PRODUCT_DIR="$DERIVED_DATA/Build/Products/Release-iphoneos"
+          mkdir -p "$RUNNER_TEMP/GangBeastsBuild"
+
+          set -o pipefail
+          xcodebuild \
+            -project "$PROJECT" \
+            -scheme Unity-iPhone \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$DERIVED_DATA" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee "$RUNNER_TEMP/GangBeastsBuild/xcodebuild.log"
+
+          APP_PATH="$(find "$PRODUCT_DIR" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          if [ -z "$APP_PATH" ] || [ ! -f "$APP_PATH/Info.plist" ]; then
+            echo "Xcode reported success but no built iOS .app bundle was found."
+            find "$DERIVED_DATA/Build/Products" -maxdepth 3 -print | head -200
+            exit 1
+          fi
+
+          APP_NAME="$(basename "$APP_PATH")"
+          mkdir -p "$RUNNER_TEMP/GangBeastsPackage/Payload"
+          ditto "$APP_PATH" "$RUNNER_TEMP/GangBeastsPackage/Payload/$APP_NAME"
+          ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/GangBeastsPackage/Payload" "$GITHUB_WORKSPACE/GangBeasts-unsigned.ipa"
+          ditto -c -k --sequesterRsrc "$APP_PATH" "$GITHUB_WORKSPACE/GangBeasts-unsigned.app.zip"
+
+          echo "Built app bundle: $APP_PATH"
+          echo "Created unsigned IPA and standalone app bundle archive."
+          ls -lh "$GITHUB_WORKSPACE/GangBeasts-unsigned.ipa" "$GITHUB_WORKSPACE/GangBeasts-unsigned.app.zip"
+
+      - name: Upload unsigned iOS build
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-iOS-Unsigned
+          path: |
+            GangBeasts-unsigned.ipa
+            GangBeasts-unsigned.app.zip
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload Xcode build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-iOS-Xcode-Build-Log
+          path: ${{ runner.temp }}/GangBeastsBuild/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
