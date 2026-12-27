@@ -6,68 +6,74 @@ using Object = UnityEngine.Object;
 
 namespace AssetRipperPatches.Editor
 {
-	/// <summary>
-	/// This script is AssetRipper's patch for exported audio effects to recover effect parameter names when Unity imports each audio mixer.
-	/// Unity does not serialize the parameter names in a release asset, so it is impossible to recover them by AssetRipper.
-	/// Fortunately, there is an internal function <c>AudioMixerEffectController.PreallocateGUIDs</c> in UnityEditor.dll, which can help us.
-	/// This function is used by Unity Editor when creating a new audio effect. It collects a list of runtime audio effects,
-	/// retrieves parameter definitions for each, and updates the parameter names and GUIDs in the caller AudioMixerEffectController.
-	/// Moreover, this function won't update the GUID for a parameter if it already has a non-empty GUID,
-	/// which is the case in exported audio effects, perfectly matching our needs.
-	/// </summary>
-	public class AudioMixerPostprocessor : AssetPostprocessor
-	{
-		private static readonly Type AudioMixerEffectControllerType;
-		private static readonly MethodInfo PreallocateGUIDsMethod;
-		private static readonly MethodInfo GetAudioEffectNamesMethod;
+    /// <summary>
+    /// Recovers audio effect parameter names in AssetRipper-exported mixer assets.
+    /// Only marks an effect controller dirty when PreallocateGUIDs actually changes
+    /// its serialized data. SessionState prevents repeat processing across domain reloads.
+    /// </summary>
+    public class AudioMixerPostprocessor : AssetPostprocessor
+    {
+        private static readonly Type AudioMixerEffectControllerType;
+        private static readonly MethodInfo PreallocateGUIDsMethod;
+        private const string SessionKeyPrefix = "AssetRipperPatches.AudioMixerPostprocessor.Processed:";
 
-		static AudioMixerPostprocessor()
-		{
-			Assembly editorAssembly = typeof(AssetPostprocessor).Assembly;
-			AudioMixerEffectControllerType = editorAssembly.GetType("UnityEditor.Audio.AudioMixerEffectController", true);
-			PreallocateGUIDsMethod = AudioMixerEffectControllerType.GetMethod("PreallocateGUIDs", BindingFlags.Public | BindingFlags.Instance);
-			if (PreallocateGUIDsMethod == null)
-			{
-				Debug.LogError("AudioMixerEffectController.PreallocateGUIDs() method is missing in this version of Unity. Audio effect parameter values will be reset to default.");
-			}
+        static AudioMixerPostprocessor()
+        {
+            Assembly editorAssembly = typeof(AssetPostprocessor).Assembly;
+            AudioMixerEffectControllerType = editorAssembly.GetType(
+                "UnityEditor.Audio.AudioMixerEffectController", true);
+            PreallocateGUIDsMethod = AudioMixerEffectControllerType.GetMethod(
+                "PreallocateGUIDs", BindingFlags.Public | BindingFlags.Instance);
 
-			Type mixerEffectDefinitionsType = editorAssembly.GetType("UnityEditor.Audio.MixerEffectDefinitions", true);
-			GetAudioEffectNamesMethod = mixerEffectDefinitionsType.GetMethod("GetAudioEffectNames", BindingFlags.Public | BindingFlags.Static);
-		}
+            if (PreallocateGUIDsMethod == null)
+            {
+                Debug.LogError(
+                    "AudioMixerEffectController.PreallocateGUIDs() is missing in this Unity version. " +
+                    "Audio effect parameter values may use defaults.");
+            }
+        }
 
-		// AssetPostprocessor callbacks can run repeatedly during one import cycle. The
-		// GUID recovery is a one-time operation per mixer; re-running it and marking
-		// the same mixer dirty causes Unity's asset pipeline to re-import forever.
-		private static readonly System.Collections.Generic.HashSet<string> ProcessedMixers =
-			new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        static void OnPostprocessAllAssets(
+            string[] importedAssets,
+            string[] deletedAssets,
+            string[] movedAssets,
+            string[] movedFromAssetPaths)
+        {
+            if (PreallocateGUIDsMethod == null || importedAssets == null)
+                return;
 
-		static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
-		{
-			if (PreallocateGUIDsMethod == null || importedAssets == null) return;
+            foreach (string importedAsset in importedAssets)
+            {
+                if (string.IsNullOrEmpty(importedAsset) ||
+                    !importedAsset.EndsWith(".mixer", StringComparison.OrdinalIgnoreCase))
+                    continue;
 
-			bool printEffectNames = GetAudioEffectNamesMethod != null;
+                string sessionKey = SessionKeyPrefix + importedAsset;
+                if (SessionState.GetBool(sessionKey, false))
+                    continue;
 
-			foreach (string importedAsset in importedAssets)
-			{
-				if (importedAsset.EndsWith(".mixer", StringComparison.OrdinalIgnoreCase) && ProcessedMixers.Add(importedAsset))
-				{
-					foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(importedAsset))
-					{
-						if (asset != null && asset.GetType() == AudioMixerEffectControllerType)
-						{
-							if (printEffectNames)
-							{
-								printEffectNames = false;
-								string[] effectNames = (string[])GetAudioEffectNamesMethod.Invoke(null, new object[0]);
-								Debug.LogFormat("MixerEffectDefinitions.GetAudioEffectNames returns [{0}]", String.Join(", ", effectNames));
-							}
-							PreallocateGUIDsMethod.Invoke(asset, new object[0]);
-							Debug.LogFormat("AudioMixerEffectController.PreallocateGUIDs has been called on {0}", asset);
-							EditorUtility.SetDirty(asset);
-						}
-					}
-				}
-			}
-		}
-	}
+                Object[] assets = AssetDatabase.LoadAllAssetsAtPath(importedAsset);
+                if (assets != null)
+                {
+                    foreach (Object asset in assets)
+                    {
+                        if (asset == null || asset.GetType() != AudioMixerEffectControllerType)
+                            continue;
+
+                        string before = EditorJsonUtility.ToJson(asset);
+                        PreallocateGUIDsMethod.Invoke(asset, null);
+                        string after = EditorJsonUtility.ToJson(asset);
+
+                        if (!string.Equals(before, after, StringComparison.Ordinal))
+                            EditorUtility.SetDirty(asset);
+                    }
+                }
+
+                // Persist through assembly/domain reloads for this Editor session.
+                // If the editor restarts, the serialized before/after comparison makes
+                // the operation idempotent and avoids marking unchanged mixers dirty.
+                SessionState.SetBool(sessionKey, true);
+            }
+        }
+    }
 }

@@ -63,9 +63,6 @@ jobs:
         shell: bash
         run: python3 Tools/repair_recovered_unity_assets.py
 
-      - name: Prepare Unity log directory
-        run: mkdir -p Logs
-
       - name: Build iOS project with Unity
         uses: game-ci/unity-builder@v4
         env:
@@ -77,39 +74,7 @@ jobs:
           unityVersion: auto
           targetPlatform: iOS
           allowDirtyBuild: true
-          customParameters: -logfile /github/workspace/Logs/Editor.log
 
-      - name: Collect Unity Editor log
-        if: always()
-        shell: bash
-        run: |
-          mkdir -p Logs
-          if [ ! -s Logs/Editor.log ]; then
-            for candidate in \
-              "$RUNNER_TEMP/_github_home/.config/unity3d/Editor.log" \
-              "$RUNNER_TEMP/_github_home/Library/Logs/Unity/Editor.log" \
-              "Library/Logs/Unity/Editor.log"; do
-              if [ -s "$candidate" ]; then
-                cp "$candidate" Logs/Editor.log
-                break
-              fi
-            done
-          fi
-          if [ -s Logs/Editor.log ]; then
-            echo "Unity Editor log captured ($(wc -l < Logs/Editor.log) lines)."
-          else
-            echo "Unity Editor log file not found; searching likely locations."
-            find "$GITHUB_WORKSPACE" "$RUNNER_TEMP/_github_home" -type f -name Editor.log -print 2>/dev/null | head -50 || true
-          fi
-
-      - name: Upload Unity Editor log
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: Unity-Editor-Log
-          path: Logs/Editor.log
-          if-no-files-found: warn
-          retention-days: 7
 
       - name: Upload generated Xcode project
         if: success()
