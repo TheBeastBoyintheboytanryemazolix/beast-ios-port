@@ -59,9 +59,6 @@ namespace GangBeasts.CI
                     throw new InvalidOperationException("No enabled scenes are configured in EditorBuildSettings.asset.");
 
                 PlayerSettings.productName = "Gang Beasts";
-                PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-                PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal);
-                PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.iOS, Il2CppCodeGeneration.OptimizeSize);
 
                 var outputPath = Path.GetFullPath(Path.Combine("build", "iOS"));
                 Directory.CreateDirectory(outputPath);
