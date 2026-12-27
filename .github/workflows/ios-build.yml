@@ -270,9 +270,6 @@ jobs:
           GAME_CI_UNITY_SETTINGS: |
             EditorUserSettings.desiredImportWorkerCount = 1
             EditorUserSettings.standbyImportWorkerCount = 1
-            PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal)
-            PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP)
-            PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.iOS, Il2CppCodeGeneration.OptimizeSize)
         with:
           projectPath: .
           unityVersion: auto
