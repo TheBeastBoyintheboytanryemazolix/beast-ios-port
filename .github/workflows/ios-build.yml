@@ -70,11 +70,13 @@ jobs:
           GRAPHICS_COMMIT=557f6ac22b948284f57ffae6a789751fd1f63620
           git clone --filter=blob:none --no-checkout https://github.com/Unity-Technologies/Graphics.git "$RUNNER_TEMP/UnityGraphics"
           git -C "$RUNNER_TEMP/UnityGraphics" sparse-checkout init --cone
-          git -C "$RUNNER_TEMP/UnityGraphics" sparse-checkout set Packages/com.unity.shadergraph Packages/com.unity.render-pipelines.universal
+          git -C "$RUNNER_TEMP/UnityGraphics" sparse-checkout set Packages/com.unity.render-pipelines.core Packages/com.unity.render-pipelines.universal Packages/com.unity.render-pipelines.universal-config Packages/com.unity.shadergraph
           git -C "$RUNNER_TEMP/UnityGraphics" fetch --depth=1 origin "$GRAPHICS_COMMIT"
           git -C "$RUNNER_TEMP/UnityGraphics" checkout --detach FETCH_HEAD
-          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.shadergraph" Packages/
+          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.render-pipelines.core" Packages/
           cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.render-pipelines.universal" Packages/
+          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.render-pipelines.universal-config" Packages/
+          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.shadergraph" Packages/
           python3 - <<'PY'
           import json
           from pathlib import Path
@@ -82,7 +84,9 @@ jobs:
           manifest_path = Path("Packages/manifest.json")
           manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
           dependencies = manifest["dependencies"]
+          dependencies["com.unity.render-pipelines.core"] = "file:com.unity.render-pipelines.core"
           dependencies["com.unity.render-pipelines.universal"] = "file:com.unity.render-pipelines.universal"
+          dependencies["com.unity.render-pipelines.universal-config"] = "file:com.unity.render-pipelines.universal-config"
           dependencies["com.unity.shadergraph"] = "file:com.unity.shadergraph"
           manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
