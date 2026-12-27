@@ -14,42 +14,19 @@ namespace GangBeasts.CI
     /// </summary>
     public static class IOSBuild
     {
-        private static readonly string[] RequiredUrpResources =
-        {
-            "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat",
-            "Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png",
-            "Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png",
-            "Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute",
-            "Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute"
-        };
-
         public static void Build()
         {
             try
             {
-                Debug.Log("[GangBeasts CI] Starting synchronous Asset Database repair before iOS build.");
-
+                // Unity has already completed the initial project import before GameCI
+                // invokes this method. Do not force a second refresh or reimport URP
+                // package assets here: failed package resource loads can invalidate
+                // AssetDatabase artifact versions and create repeated import attempts.
                 EditorUserSettings.desiredImportWorkerCount = 1;
                 EditorUserSettings.standbyImportWorkerCount = 1;
 
-                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
-
-                foreach (var path in RequiredUrpResources)
-                {
-                    if (!File.Exists(path))
-                        throw new FileNotFoundException("Required URP package resource is missing.", path);
-
-                    AssetDatabase.ImportAsset(
-                        path,
-                        ImportAssetOptions.ForceSynchronousImport | ImportAssetOptions.ForceUpdate);
-
-                    if (AssetDatabase.LoadMainAssetAtPath(path) == null)
-                        throw new InvalidOperationException(
-                            "Unity still cannot load a required URP package resource after synchronous import: " + path);
-
-                    Debug.Log("[GangBeasts CI] Verified URP resource: " + path);
-                }
-
+                Debug.Log("[GangBeasts CI] Using the completed GameCI project import; starting iOS build.");
+                
                 var scenes = EditorBuildSettings.scenes
                     .Where(scene => scene.enabled)
                     .Select(scene => scene.path)
