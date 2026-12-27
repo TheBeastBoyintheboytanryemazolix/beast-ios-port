@@ -146,7 +146,7 @@ for path in ASSETS.rglob("*"):
     )
     for old_guid, new_guid in URP_RESOURCE_GUIDS.items():
         updated, resource_count = re.subn(
-            r"(?i)(guid:\\s*)" + old_guid + r"(?=\\s*,)",
+            r"(?i)(guid:\s*)" + old_guid + r"(?=\s*,)",
             lambda match, guid=new_guid: match.group(1) + guid,
             updated,
         )
