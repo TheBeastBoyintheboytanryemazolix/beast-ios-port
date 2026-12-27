@@ -3,6 +3,8 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
+using UnityEditor.Compilation;
+using System.Reflection;
 using UnityEngine;
 
 namespace GangBeasts.CI
@@ -59,6 +61,56 @@ namespace GangBeasts.CI
                           PlayerSettings.dedicatedServerOptimizations);
                 Debug.Log("[GangBeasts CI] Additional IL2CPP arguments cleared: " +
                           string.IsNullOrEmpty(PlayerSettings.GetAdditionalIl2CppArgs()));
+                Debug.Log("[GangBeasts CI] PlayerSettings additional IL2CPP args: " +
+                          (PlayerSettings.GetAdditionalIl2CppArgs() ?? "<null>"));
+                Debug.Log("[GangBeasts CI] IL2CPP_ADDITIONAL_ARGS environment: " +
+                          (Environment.GetEnvironmentVariable("IL2CPP_ADDITIONAL_ARGS") ?? "<unset>"));
+                try
+                {
+                    var getSwitch = typeof(Debug).GetMethod("GetDiagnosticSwitch",
+                        BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+                    var diagnosticSwitch = getSwitch == null ? null : getSwitch.Invoke(null, new object[] { "VMIl2CppAdditionalArgs" });
+                    object diagnosticValue = null;
+                    if (diagnosticSwitch != null)
+                    {
+                        var switchType = diagnosticSwitch.GetType();
+                        var valueProperty = switchType.GetProperty("value", BindingFlags.Public | BindingFlags.Instance);
+                        var valueField = switchType.GetField("value", BindingFlags.Public | BindingFlags.Instance);
+                        diagnosticValue = valueProperty != null ? valueProperty.GetValue(diagnosticSwitch) :
+                            valueField != null ? valueField.GetValue(diagnosticSwitch) : diagnosticSwitch;
+                    }
+                    Debug.Log("[GangBeasts CI] VMIl2CppAdditionalArgs diagnostic switch: " +
+                              (diagnosticValue == null ? "<unavailable>" : diagnosticValue.ToString()));
+                }
+                catch (Exception diagnosticException)
+                {
+                    Debug.LogWarning("[GangBeasts CI] Could not read VMIl2CppAdditionalArgs diagnostic switch: " +
+                                     diagnosticException.GetType().Name + ": " + diagnosticException.Message);
+                }
+
+                var playerAssemblies = CompilationPipeline.GetAssemblies(AssembliesType.Player);
+                Debug.Log("[GangBeasts CI] CompilationPipeline player assemblies: " + playerAssemblies.Length);
+                foreach (var assembly in playerAssemblies.OrderBy(item => item.name))
+                {
+                    Debug.Log("[GangBeasts CI] Player assembly: " + assembly.name +
+                              "; output=" + assembly.outputPath +
+                              "; flags=" + assembly.flags +
+                              "; source files=" + assembly.sourceFiles.Length);
+                    if (File.Exists(assembly.outputPath))
+                    {
+                        try
+                        {
+                            var identity = System.Reflection.AssemblyName.GetAssemblyName(assembly.outputPath);
+                            Debug.Log("[GangBeasts CI] Managed identity: " + identity.FullName +
+                                      "; file=" + assembly.outputPath);
+                        }
+                        catch (Exception identityException)
+                        {
+                            Debug.LogWarning("[GangBeasts CI] Could not read managed identity for " +
+                                             assembly.outputPath + ": " + identityException.Message);
+                        }
+                    }
+                }
 #pragma warning restore 0618
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
                 Debug.Log("[GangBeasts CI] iOS bundle identifier: " + PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS));
