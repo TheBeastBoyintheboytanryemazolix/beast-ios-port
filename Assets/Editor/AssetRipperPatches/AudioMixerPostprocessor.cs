@@ -53,7 +53,7 @@ namespace AssetRipperPatches.Editor
 				{
 					foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(importedAsset))
 					{
-						if (asset.GetType() == AudioMixerEffectControllerType)
+						if (asset != null && asset.GetType() == AudioMixerEffectControllerType)
 						{
 							if (printEffectNames)
 							{
