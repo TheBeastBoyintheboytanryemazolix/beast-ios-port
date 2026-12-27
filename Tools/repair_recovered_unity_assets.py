@@ -44,6 +44,45 @@ URP_SCRIPT_GUIDS = {
     "-1094021734": "221518ef91623a7438a71fef23660601",  # WhiteBalance
 }
 
+# Asset GUIDs embedded in the recovered Android build's URP Global Settings
+# belong to its original package revision. Remap them to Unity 6000.3 / URP 17.3.
+URP_RESOURCE_GUIDS = {
+    "8ccab956af0bc9a41a83c15c938acdb6": "f6783ab646d374f94b199774402a5144",  # TerrainDetailLit
+    "b613e088ae655e8448e062fdd17d30cf": "29868e73b638e48ca99a19ea58c48d90",  # WavingGrassBillboard
+    "85c3af6fa93bb1e4597418397284d429": "e507fdfead5ca47e8b9a768b51c291a1",  # WavingGrass
+    "a02b323b267d26a449ffb08d8a953e4f": "e6e9a19c3678ded42a3bc431ebef7dbd",  # FallbackError
+    "31e4a143abd75e44f920c7cb23d2072f": "a89bee29cffa951418fc1e2da94d1959",  # BlitHDROverlay
+    "1532593e82fa90e4399037d68dcd14de": "93446b5c5339d4f00b85c159e1159b7c",  # CoreBlit
+    "2f7a50e27fba9f342822859283a8bea8": "d104b2fc1ca6445babb8e90b0758136b",  # CoreBlitColorAndDepth
+    "baf6a97b4f49690408febdf4072d81f4": "04c410c9937594faa893a11dceb85f7e",  # Sampling
+    "798af37e458cf534a9c27eb70578c0b0": "e3d24661c1e055f45a7560c033dbb837",  # BlueNoise64
+    "c4224c569a228f4408393e9cb501a49a": "f9ee4ed84c1d10c49aabb9b210b0fc44",  # BayerMatrix
+    "ebf0761138bab154399fa36191e0f34d": "26a413214480ef144b2915d6ff4d0beb",  # DebugFont
+    "499d92bda11381a4f9d02935ac6b22c5": "cf852408f2e174538bcd9b7fda1c5ae7",  # DebugReplacement
+    "282ebdca69834914bae776556856b2db": "573620ae32aec764abd4d728906d2587",  # HDRDebugView
+    "2ec07c02f5738d344bd40bc9c28d2ace": "53626a513ea68ce47b59dc1299fe3959",  # ProbeVolumeSamplingDebug
+    "ed41c670a7ff7c147a23b9419421032b": "0849e84e3d62649e8882e9d6f056a017",  # SSAO shader
+    "c7a66e1cf1ece4545a20dfaec222e117": "4431b1f1f743fbf4eb310a967890cbea",  # XROcclusionMesh
+    "e3dfef8e9ce5b7549858ceebe0889b57": "d5a307c014552314b9f560906d708772",  # XRMirrorView
+    "b8f57fd64a7e64c4381e5116e34380fe": "f89aac1e4f84468418fe30e611dff395",  # XRMotionVector
+    "758c1b3d867f21f428be4b8fe6f57650": "d6dae50ee9e1bfa4db75f19f99355220",  # CopyDepth
+    "6c6f96d2181c61e4fa1b35bec2b09ed2": "c56b7e0d4c7cb484e959caeeedae9bbf",  # CameraMotionVectors
+    "4bbf91b2c060a444aa0f2b5d78273eee": "e9155b26e1bc55942a41e518703fe304",  # StencilDeferred
+    "631018986cb03eb47aae74178951e898": "222cce62363a44a380c36bf03b392608",  # ClusterDeferred
+    "0f64aaf810ae9864fbbfb1fe60ce3367": "8c3ee818f2efa514c889881ccb2e95a2",  # StencilDitherMaskSeed
+    "44d026d2ea448874bb0af26871b42b1e": "f056d8bd2a1c7e44e9729144b4c70395",  # DBufferClear
+    "92613ae521faf9c4c92d260bf0593ebd": "36f118343fc974119bee3d09e2111500",  # SSAO BlueNoise 0
+    "9acc195243247af42bdf5e83f5748c8c": "4b7b083e6b6734e8bb2838b0b50a0bc8",  # SSAO BlueNoise 1
+    "850242e2bd26eb742b47b19f15708d32": "c06cc21c692f94f5fb5206247191eeee",  # SSAO BlueNoise 2
+    "a8a5819410f22a047b73e79c9a4687d1": "cb76dd40fa7654f9587f6a344f125c9a",  # SSAO BlueNoise 3
+    "493efb6836edc2d409554748108c5364": "e32226222ff144b24bf3a5a451de54bc",  # SSAO BlueNoise 4
+    "efaa1cf256629464bbc340b3970cdf7f": "3302065f671a8450b82c9ddf07426f3a",  # SSAO BlueNoise 5
+    "c73c584b1553e1a4aad24f2c0b6d9e33": "56a77a3e8d64f47b6afe9e3c95cb57d5",  # SSAO BlueNoise 6
+    "d7a70959f4e03dd4799de210c9f0202b": "cacb30de6c40c7444bbc78cb0a81fd2a",  # VRS texture compute
+    "10c9905b7ed25b845baf208172161dec": "620b55b8040a88d468e94abe55bed5ba",  # VRS visualization
+    "b9c4e5ef42d40b6408b7ed005e7bdb75": "12dc59547ea167a4ab435097dd0f9add",  # CoreCopy
+}
+
 TEXT_EXTENSIONS = {
     ".asset", ".unity", ".prefab", ".mat", ".controller",
     ".overridecontroller", ".anim", ".mixer", ".playable",
@@ -78,6 +117,7 @@ changed_files = []
 volume_profile_repairs = 0
 volume_component_repairs = 0
 shader_repairs = 0
+resource_guid_repairs = 0
 
 for path in ASSETS.rglob("*"):
     if not path.is_file() or path.suffix.lower() not in TEXT_EXTENSIONS:
@@ -104,6 +144,13 @@ for path in ASSETS.rglob("*"):
     updated, profile_count = volume_profile_pattern.subn(
         lambda m: m.group(1) + CURRENT_VOLUME_PROFILE_GUID + m.group(2), updated
     )
+    for old_guid, new_guid in URP_RESOURCE_GUIDS.items():
+        updated, resource_count = re.subn(
+            r"(?i)(guid:\\s*)" + old_guid + r"(?=\\s*,)",
+            lambda match, guid=new_guid: match.group(1) + guid,
+            updated,
+        )
+        resource_guid_repairs += resource_count
     updated, shader_count = shader_pattern.subn(
         lambda m: m.group(1) + GRIND_FOG_SHADER_GUID + m.group(2), updated
     )
@@ -170,6 +217,7 @@ for file_id, count in sorted(repaired.items(), key=lambda item: int(item[0])):
 print(f"Legacy VolumeProfile references repaired: {volume_profile_repairs}")
 print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Grind Fog shader references repaired: {shader_repairs}")
+print(f"URP resource GUID references repaired: {resource_guid_repairs}")
 print(f"Changed files: {len(set(changed_files))}")
 if unknown:
     print("Unmapped legacy MonoScript fileIDs (left untouched):")
