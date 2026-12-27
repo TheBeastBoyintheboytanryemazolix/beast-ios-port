@@ -48,4 +48,12 @@ namespace Coatsink.Multiplay.Client.Xsts
         void GetXstsToken(string method, string url, Action<XstsResult> onComplete);
     }
 }
+
+namespace Coatsink.Multiplay.Client
+{
+    // Global.cs only stores this SDK component as a serialized MonoBehaviour
+    // reference; recovered methods do not invoke its API.
+    public class MatchmakingClientMonobehaviour : UnityEngine.MonoBehaviour { }
+}
+
 #endif
