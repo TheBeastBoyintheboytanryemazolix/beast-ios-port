@@ -199,7 +199,7 @@ jobs:
               )
           print(f"::add-mask::{serial}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
-              output.write(f"unity_serial={serial}\\n")
+              output.write(f"unity_serial={serial}\n")
           print("Extracted the Unity Personal serial from the .ulf (masked); CI will use serial activation.")
           PY
 
