@@ -164,49 +164,49 @@ jobs:
           # can actually be loaded. The iOS build method also forces a sync import.
           global_settings_postprocessor = Path("Packages/com.unity.render-pipelines.universal/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs")
           source = global_settings_postprocessor.read_text(encoding="utf-8-sig")
-          old = (
-              "        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)\\n"
-              "        {\\n"
-              "            if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))\\n"
-              "                UniversalRenderPipelineGlobalSettings.Ensure();\\n"
+          old = "\\n".join([
+              "        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)",
+              "        {",
+              "            if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))",
+              "                UniversalRenderPipelineGlobalSettings.Ensure();",
               "        }"
-          )
-          new = (
-              "        static int s_EnsureAttempts;\\n"
-              "        static readonly string[] k_RequiredResources =\\n"
-              "        {\\n"
-              "            \\"Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat\\",\\n"
-              "            \\"Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png\\",\\n"
-              "            \\"Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png\\",\\n"
-              "            \\"Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute\\",\\n"
-              "            \\"Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute\\"\\n"
-              "        };\\n"
-              "        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)\\n"
-              "        {\\n"
-              "            if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))\\n"
-              "                UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;\\n"
-              "        }\\n"
-              "        static void EnsureWhenUrpResourcesAreReady()\\n"
-              "        {\\n"
-              "            if (UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())\\n"
-              "                return;\\n"
-              "            if (UnityEditor.EditorApplication.isUpdating || UnityEditor.EditorApplication.isCompiling)\\n"
-              "            {\\n"
-              "                UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;\\n"
-              "                return;\\n"
-              "            }\\n"
-              "            if (k_RequiredResources.Any(path => UnityEditor.AssetDatabase.LoadMainAssetAtPath(path) == null))\\n"
-              "            {\\n"
-              "                if (++s_EnsureAttempts < 3600)\\n"
-              "                    UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;\\n"
-              "                else\\n"
-              "                    UnityEngine.Debug.LogWarning(\\"URP global settings initialization was deferred because package resources were not ready. The CI build method will force-import them before BuildPlayer.\\");\\n"
-              "                return;\\n"
-              "            }\\n"
-              "            s_EnsureAttempts = 0;\\n"
-              "            UniversalRenderPipelineGlobalSettings.Ensure();\\n"
+          ])
+          new = "\\n".join([
+              "        static int s_EnsureAttempts;",
+              "        static readonly string[] k_RequiredResources =",
+              "        {",
+              '            "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat",',
+              '            "Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png",',
+              '            "Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png",',
+              '            "Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute",',
+              '            "Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute"',
+              "        };",
+              "        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)",
+              "        {",
+              "            if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))",
+              "                UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;",
+              "        }",
+              "        static void EnsureWhenUrpResourcesAreReady()",
+              "        {",
+              "            if (UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())",
+              "                return;",
+              "            if (UnityEditor.EditorApplication.isUpdating || UnityEditor.EditorApplication.isCompiling)",
+              "            {",
+              "                UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;",
+              "                return;",
+              "            }",
+              "            if (k_RequiredResources.Any(path => UnityEditor.AssetDatabase.LoadMainAssetAtPath(path) == null))",
+              "            {",
+              "                if (++s_EnsureAttempts < 3600)",
+              "                    UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;",
+              "                else",
+              '                    UnityEngine.Debug.LogWarning("URP global settings initialization was deferred because package resources were not ready. The CI build method will force-import them before BuildPlayer.");',
+              "                return;",
+              "            }",
+              "            s_EnsureAttempts = 0;",
+              "            UniversalRenderPipelineGlobalSettings.Ensure();",
               "        }"
-          )
+          ])
           if old not in source:
               raise SystemExit("Could not locate URP global-settings postprocessor callback")
           global_settings_postprocessor.write_text(source.replace(old, new, 1), encoding="utf-8")
