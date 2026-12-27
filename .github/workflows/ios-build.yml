@@ -155,6 +155,64 @@ jobs:
           source = source.replace(helper_anchor, helper + helper_anchor, 1)
           shader_build.write_text(source, encoding="utf-8")
           print("Patched URP shader preprocessor to avoid no-op asset saves.")
+
+          # URP's global-settings postprocessor currently calls Ensure during
+          # the middle of package import. Recovered projects can reference URP
+          # resource assets that have not been imported yet, causing null-field
+          # reload exceptions and cascading AssetDatabase version errors.
+          # Defer Ensure until all resource assets used by the global settings
+          # can actually be loaded. The iOS build method also forces a sync import.
+          global_settings_postprocessor = Path("Packages/com.unity.render-pipelines.universal/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs")
+          source = global_settings_postprocessor.read_text(encoding="utf-8-sig")
+          old = """        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)
+          {
+              if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))
+                  UniversalRenderPipelineGlobalSettings.Ensure();
+          }"""
+          new = """        static int s_EnsureAttempts;
+          static readonly string[] k_RequiredResources =
+          {
+              "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat",
+              "Packages/com.unity.render-pipelines.universal/Textures/BlueNoise64/L/LDR_LLL1_0.png",
+              "Packages/com.unity.render-pipelines.universal/Textures/BayerMatrix.png",
+              "Packages/com.unity.render-pipelines.universal/Shaders/Debug/ProbeVolumeSamplingDebugPositionNormal.compute",
+              "Packages/com.unity.render-pipelines.core/Runtime/Vrs/Shaders/VrsTexture.compute"
+          };
+
+          static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)
+          {
+              if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))
+                  UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;
+          }
+
+          static void EnsureWhenUrpResourcesAreReady()
+          {
+              if (UnityEditor.AssetDatabase.IsAssetImportWorkerProcess())
+                  return;
+
+              if (UnityEditor.EditorApplication.isUpdating || UnityEditor.EditorApplication.isCompiling)
+              {
+                  UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;
+                  return;
+              }
+
+              if (k_RequiredResources.Any(path => UnityEditor.AssetDatabase.LoadMainAssetAtPath(path) == null))
+              {
+                  if (++s_EnsureAttempts < 3600)
+                      UnityEditor.EditorApplication.delayCall += EnsureWhenUrpResourcesAreReady;
+                  else
+                      UnityEngine.Debug.LogWarning("URP global settings initialization was deferred because package resources were not ready. The CI build method will force-import them before BuildPlayer.");
+                  return;
+              }
+
+              s_EnsureAttempts = 0;
+              UniversalRenderPipelineGlobalSettings.Ensure();
+          }"""
+          if old not in source:
+              raise SystemExit("Could not locate URP global-settings postprocessor callback")
+          global_settings_postprocessor.write_text(source.replace(old, new, 1), encoding="utf-8")
+          print("Patched URP global-settings postprocessor to wait for required package resources.")
+
           PY
 
       - name: Repair recovered Unity assets and URP references
@@ -220,6 +278,7 @@ jobs:
           projectPath: .
           unityVersion: auto
           targetPlatform: iOS
+          buildMethod: GangBeasts.CI.IOSBuild.Build
           customParameters: -job-worker-count 2
           allowDirtyBuild: true
 
