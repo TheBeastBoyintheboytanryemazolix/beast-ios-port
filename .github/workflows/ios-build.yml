@@ -46,6 +46,7 @@ jobs:
           source = path.read_text(encoding="utf-8")
           replacements = {
               r"(?m)^  applicationIdentifier:.*$": "  applicationIdentifier:\n    iPhone: com.coatsink.gangbeasts",
+              r"(?m)^  dedicatedServerOptimizations:.*$": "  dedicatedServerOptimizations: 0",
           }
           for pattern, value in replacements.items():
               source, count = re.subn(pattern, value, source, count=1)
