@@ -74,7 +74,7 @@ jobs:
               if len(data) < 256 or data[:2] != b"MZ":
                   raise SystemExit(f"Not a valid PE image: {path}")
               pe = struct.unpack_from("<I", data, 0x3c)[0]
-              if pe + 24 > len(data) or data[pe:pe+4] != b"PE\\0\\0":
+              if pe + 24 > len(data) or data[pe:pe+4] != bytes((0x50, 0x45, 0, 0)):
                   raise SystemExit(f"Invalid PE signature: {path}")
               characteristics = struct.unpack_from("<H", data, pe + 22)[0]
               optional_size = struct.unpack_from("<H", data, pe + 20)[0]
