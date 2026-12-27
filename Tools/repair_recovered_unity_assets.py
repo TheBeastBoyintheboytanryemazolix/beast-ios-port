@@ -165,6 +165,10 @@ volume_profile_pattern = re.compile(
     + LEGACY_VOLUME_PROFILE_GUID
     + r"(,\s*type:\s*3\s*\})"
 )
+resource_guid_pattern = re.compile(
+    r"(?i)(guid:\s*)([0-9a-f]{32})(?=\s*,)"
+)
+
 shader_pattern = re.compile(
     r"(m_Shader:\s*\{fileID:\s*4800000,\s*guid:\s*)"
     + BROKEN_GRIND_FOG_SHADER_GUID
@@ -204,13 +208,16 @@ for path in ASSETS.rglob("*"):
     updated, profile_count = volume_profile_pattern.subn(
         lambda m: m.group(1) + CURRENT_VOLUME_PROFILE_GUID + m.group(2), updated
     )
-    for old_guid, new_guid in URP_RESOURCE_GUIDS.items():
-        updated, resource_count = re.subn(
-            r"(?i)(guid:\s*)" + old_guid + r"(?=\s*,)",
-            lambda match, guid=new_guid: match.group(1) + guid,
-            updated,
-        )
-        resource_guid_repairs += resource_count
+    def replace_resource_guid(match):
+        new_guid = URP_RESOURCE_GUIDS.get(match.group(2).lower())
+        if new_guid is None:
+            return match.group(0)
+        return match.group(1) + new_guid
+
+    updated, resource_guid_repairs_for_file = resource_guid_pattern.subn(
+        replace_resource_guid, updated
+    )
+    resource_guid_repairs += resource_guid_repairs_for_file
     updated, shader_count = shader_pattern.subn(
         lambda m: m.group(1) + GRIND_FOG_SHADER_GUID + m.group(2), updated
     )
