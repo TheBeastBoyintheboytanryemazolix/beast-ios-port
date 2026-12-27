@@ -209,16 +209,19 @@ jobs:
           UNITY_SERIAL: ${{ steps.unity-license.outputs.unity_serial }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          GAME_CI_UNITY_SETTINGS_STRICT: 'true'
           GAME_CI_UNITY_SETTINGS: |
             EditorUserSettings.desiredImportWorkerCount = 1
+            EditorUserSettings.standbyImportWorkerCount = 1
             PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal)
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP)
+            PlayerSettings.SetIl2CppCodeGeneration(NamedBuildTarget.iOS, Il2CppCodeGeneration.OptimizeSize)
         with:
           projectPath: .
           unityVersion: auto
           targetPlatform: iOS
+          customParameters: -job-worker-count 2
           allowDirtyBuild: true
-          unitySettingsStrict: true
 
 
       - name: Inspect Unity linker inputs
