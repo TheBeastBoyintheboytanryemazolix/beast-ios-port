@@ -55,6 +55,72 @@ jobs:
           print("Seeded explicit iOS bundle identifier in recovered PlayerSettings.")
           PY
 
+      - name: Validate and repair recovered managed plugin PE headers
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import struct
+
+          root = Path("Assets/Plugins")
+          files = sorted(root.rglob("*.dll"))
+          if not files:
+              raise SystemExit("No managed plugin DLLs found under Assets/Plugins.")
+
+          patched = []
+          for path in files:
+              data = bytearray(path.read_bytes())
+              if len(data) < 256 or data[:2] != b"MZ":
+                  raise SystemExit(f"Not a valid PE image: {path}")
+              pe = struct.unpack_from("<I", data, 0x3c)[0]
+              if pe + 24 > len(data) or data[pe:pe+4] != b"PE\\0\\0":
+                  raise SystemExit(f"Invalid PE signature: {path}")
+              characteristics = struct.unpack_from("<H", data, pe + 22)[0]
+              optional_size = struct.unpack_from("<H", data, pe + 20)[0]
+              optional = pe + 24
+              magic = struct.unpack_from("<H", data, optional)[0]
+              if magic == 0x10b:
+                  cli_dir = optional + 96 + 14 * 8
+              elif magic == 0x20b:
+                  cli_dir = optional + 112 + 14 * 8
+              else:
+                  raise SystemExit(f"Unsupported PE optional-header magic 0x{magic:x}: {path}")
+              if cli_dir + 8 > optional + optional_size:
+                  raise SystemExit(f"No CLI data-directory slot: {path}")
+              cli_rva, cli_size = struct.unpack_from("<II", data, cli_dir)
+              if not cli_rva or cli_size < 20:
+                  raise SystemExit(f"Not a managed .NET assembly: {path}")
+              sections = struct.unpack_from("<H", data, pe + 6)[0]
+              section_table = optional + optional_size
+              cli_offset = None
+              for index in range(sections):
+                  off = section_table + index * 40
+                  virtual_size, virtual_address, raw_size, raw_ptr = struct.unpack_from("<IIII", data, off + 8)
+                  span = max(virtual_size, raw_size)
+                  if virtual_address <= cli_rva < virtual_address + span:
+                      cli_offset = raw_ptr + (cli_rva - virtual_address)
+                      break
+              if cli_offset is None or cli_offset + 20 > len(data):
+                  raise SystemExit(f"Could not map CLR header RVA: {path}")
+              cb, major, minor, metadata_rva, metadata_size, flags, entry_token = struct.unpack_from("<IHHIIII", data, cli_offset)
+              if cb < 20 or not (flags & 0x1) or entry_token != 0:
+                  raise SystemExit(
+                      f"Refusing to modify non-library/unexpected CLR image {path}: "
+                      f"CLR flags=0x{flags:x}, entry token=0x{entry_token:x}"
+                  )
+              old = characteristics
+              new = old | 0x2000  # IMAGE_FILE_DLL
+              if new != old:
+                  struct.pack_into("<H", data, pe + 22, new)
+                  path.write_bytes(data)
+              patched.append((str(path), old, new, bool(old & 0x2000)))
+
+          for path, old, new, was_dll in patched:
+              print(f"{'already-DLL' if was_dll else 'set IMAGE_FILE_DLL'}: {path} COFF 0x{old:04x} -> 0x{new:04x}")
+          print(f"Validated {len(patched)} managed plugin DLLs; corrected PE DLL characteristic where missing.")
+          PY
+
       - name: Repair recovered Unity folder metadata
         shell: bash
         run: |
