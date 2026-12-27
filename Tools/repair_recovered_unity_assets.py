@@ -59,7 +59,7 @@ script_pattern = re.compile(
 volume_component_pattern = re.compile(
     r"(m_Script:\s*\{fileID:\s*)" + LEGACY_VOLUME_COMPONENT_FILE_ID
     + r"(,\s*guid:\s*)" + LEGACY_VOLUME_PROFILE_GUID
-    + r"(,\s*type:\s*3\s*\\})"
+    + r"(,\s*type:\s*3\s*\})"
 )
 volume_profile_pattern = re.compile(
     r"(m_Script:\s*\{fileID:\s*250344640,\s*guid:\s*)"
@@ -108,6 +108,7 @@ for path in ASSETS.rglob("*"):
         lambda m: m.group(1) + GRIND_FOG_SHADER_GUID + m.group(2), updated
     )
     volume_profile_repairs += profile_count
+    volume_component_repairs += component_count
     shader_repairs += shader_count
 
     if updated != original:
@@ -167,6 +168,7 @@ print(f"URP script references repaired: {sum(repaired.values())}")
 for file_id, count in sorted(repaired.items(), key=lambda item: int(item[0])):
     print(f"  fileID {file_id}: {count}")
 print(f"Legacy VolumeProfile references repaired: {volume_profile_repairs}")
+print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Grind Fog shader references repaired: {shader_repairs}")
 print(f"Changed files: {len(set(changed_files))}")
