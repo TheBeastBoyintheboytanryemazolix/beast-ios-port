@@ -63,6 +63,45 @@ jobs:
           print(f"Repaired {repaired} Unity folder metadata files.")
           PY
 
+      - name: Prepare patched Unity 6.3 SRP packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          GRAPHICS_COMMIT=557f6ac22b948284f57ffae6a789751fd1f63620
+          git clone --filter=blob:none --no-checkout https://github.com/Unity-Technologies/Graphics.git "$RUNNER_TEMP/UnityGraphics"
+          git -C "$RUNNER_TEMP/UnityGraphics" sparse-checkout init --cone
+          git -C "$RUNNER_TEMP/UnityGraphics" sparse-checkout set Packages/com.unity.shadergraph Packages/com.unity.render-pipelines.universal
+          git -C "$RUNNER_TEMP/UnityGraphics" fetch --depth=1 origin "$GRAPHICS_COMMIT"
+          git -C "$RUNNER_TEMP/UnityGraphics" checkout --detach FETCH_HEAD
+          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.shadergraph" Packages/
+          cp -a "$RUNNER_TEMP/UnityGraphics/Packages/com.unity.render-pipelines.universal" Packages/
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifest_path = Path("Packages/manifest.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          dependencies = manifest["dependencies"]
+          dependencies["com.unity.render-pipelines.universal"] = "file:com.unity.render-pipelines.universal"
+          dependencies["com.unity.shadergraph"] = "file:com.unity.shadergraph"
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+
+          patches = {
+              Path("Packages/com.unity.shadergraph/Editor/Generation/Targets/BuiltIn/Editor/AssetPostProcessors/MaterialPostprocessor.cs"):
+                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                var shaderID = GetShaderID(material.shader);",
+                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                if (material == null || material.shader == null)\\n                    continue;\\n                var shaderID = GetShaderID(material.shader);"),
+              Path("Packages/com.unity.render-pipelines.universal/Editor/AssetPostProcessors/MaterialPostprocessor.cs"):
+                  ("var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                var shaderID = GetShaderID(material.shader);",
+                   "var material = (Material)AssetDatabase.LoadAssetAtPath(asset, typeof(Material));\\n                if (material == null || material.shader == null)\\n                    continue;\\n                var shaderID = GetShaderID(material.shader);"),
+          }
+          for path, (old, new) in patches.items():
+              source = path.read_text(encoding="utf-8")
+              if old not in source:
+                  raise SystemExit(f"Expected null-unsafe material importer code not found: {path}")
+              path.write_text(source.replace(old, new, 1), encoding="utf-8")
+              print(f"Patched null-safe material postprocessor: {path}")
+          PY
+
       - name: Repair recovered Unity assets and URP references
         shell: bash
         run: python3 Tools/repair_recovered_unity_assets.py
