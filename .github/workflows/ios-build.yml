@@ -6,6 +6,10 @@ on:
     branches:
       - main
 
+concurrency:
+  group: gang-beasts-ios-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -75,6 +79,24 @@ jobs:
           targetPlatform: iOS
           allowDirtyBuild: true
 
+
+      - name: Inspect Unity linker inputs
+        if: always()
+        shell: bash
+        run: |
+          for dir in Library/Bee/PlayerScriptAssemblies Library/Bee/artifacts/iOS/Managed Library/Bee/artifacts/iOS/ManagedStripped; do
+            echo "=== $dir ==="
+            if [ -d "$dir" ]; then
+              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\\n' | sort -n | head -n 60
+              echo "--- largest assemblies ---"
+              find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\\n' | sort -n | tail -n 20
+            else
+              echo "Directory not present."
+            fi
+          done
+          for f in Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll Library/Bee/PlayerScriptAssemblies/Assembly-CSharp-firstpass.dll Library/Bee/PlayerScriptAssemblies/Cinemachine.dll Library/Bee/PlayerScriptAssemblies/UnityMatchmaker.dll Assets/Plugins/Cinemachine.dll Assets/Plugins/UnityMatchmaker.dll; do
+            if [ -f "$f" ]; then file "$f"; fi
+          done
 
       - name: Upload generated Xcode project
         if: success()
