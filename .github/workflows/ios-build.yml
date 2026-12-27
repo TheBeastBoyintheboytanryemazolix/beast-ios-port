@@ -101,6 +101,20 @@ jobs:
               path.write_text(source.replace(old, new, 1), encoding="utf-8")
               print(f"Patched null-safe material postprocessor: {path}")
 
+          # Unity 6.3.24f1 does not expose Graphics.backBufferHasDepthStencil
+          # to the URP package assembly. This project's PlayerSettings explicitly
+          # keep depth/stencil buffers enabled (disableDepthAndStencilBuffers: 0).
+          # The affected code belongs only to URP's optional 2D renderer; the game
+          # uses the 3D URP renderer. Preserve the project's enabled-depth setting.
+          renderer2d = Path("Packages/com.unity.render-pipelines.universal/Runtime/2D/Rendergraph/Renderer2DRendergraph.cs")
+          source = renderer2d.read_text(encoding="utf-8")
+          occurrences = source.count("Graphics.backBufferHasDepthStencil")
+          if occurrences != 2:
+              raise SystemExit(f"Expected 2 Unity 6.3-incompatible back-buffer depth API references, found {occurrences}")
+          source = source.replace("Graphics.backBufferHasDepthStencil", "true")
+          renderer2d.write_text(source, encoding="utf-8")
+          print("Patched URP 2D renderer depth check for this project's enabled depth/stencil configuration.")
+
           # URP 17.3 saves the pipeline asset on every shader-preprocessor pass,
           # even when prefiltering data is unchanged. That reimports the whole
           # recovered project repeatedly. Save only when serialized data changes.
