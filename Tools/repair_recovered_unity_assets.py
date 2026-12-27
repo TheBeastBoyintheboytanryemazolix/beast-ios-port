@@ -57,9 +57,9 @@ script_pattern = re.compile(
 # AssetRipper reused the legacy VolumeProfile script GUID for the Volume component;
 # the fileID distinguishes Volume (1520420858) from VolumeProfile (250344640).
 volume_component_pattern = re.compile(
-    r"(m_Script:\\s*\\{fileID:\\s*)" + LEGACY_VOLUME_COMPONENT_FILE_ID
-    + r"(,\\s*guid:\\s*)" + LEGACY_VOLUME_PROFILE_GUID
-    + r"(,\\s*type:\\s*3\\s*\\})"
+    r"(m_Script:\s*\{fileID:\s*)" + LEGACY_VOLUME_COMPONENT_FILE_ID
+    + r"(,\s*guid:\s*)" + LEGACY_VOLUME_PROFILE_GUID
+    + r"(,\s*type:\s*3\s*\\})"
 )
 volume_profile_pattern = re.compile(
     r"(m_Script:\s*\{fileID:\s*250344640,\s*guid:\s*)"
