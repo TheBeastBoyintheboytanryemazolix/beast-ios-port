@@ -135,22 +135,18 @@ jobs:
               r"\1\}"
           )
           source, replacements = save_pattern.subn(
-              lambda match: match.group(1) + "UpdateShaderPrefilteringAndSaveIfChanged(urpAsset, ref spd);",
+              lambda match: match.group(1) + "UpdateShaderPrefilteringWithoutSaving(urpAsset, ref spd);",
               source,
           )
           if replacements != 2:
               raise SystemExit(f"Expected 2 URP prefilter saves to patch, found {replacements}")
           helper_anchor = "        // Used when Strip Unused Variants is disabled in the Global Settings.\n"
-          helper = """        private static void UpdateShaderPrefilteringAndSaveIfChanged(UniversalRenderPipelineAsset urpAsset, ref ShaderPrefilteringData spd)
+          helper = """        private static void UpdateShaderPrefilteringWithoutSaving(UniversalRenderPipelineAsset urpAsset, ref ShaderPrefilteringData spd)
           {
-              string before = EditorJsonUtility.ToJson(urpAsset);
+              // Keep build-time shader prefiltering in memory. Saving the URP asset
+              // during BuildPlayer invalidates the Asset Database while imports are
+              // running and causes Unity 6.3 asset-version errors/import loops.
               urpAsset.UpdateShaderKeywordPrefiltering(ref spd);
-              if (!AssetDatabase.IsAssetImportWorkerProcess() &&
-                  before != EditorJsonUtility.ToJson(urpAsset))
-              {
-                  EditorUtility.SetDirty(urpAsset);
-                  AssetDatabase.SaveAssetIfDirty(urpAsset);
-              }
           }
 
           """
@@ -166,11 +162,15 @@ jobs:
         run: python3 Tools/repair_recovered_unity_assets.py
 
       - name: Build iOS project with Unity
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          GAME_CI_UNITY_SETTINGS: |
+            EditorSettings.desiredImportWorkerCount = 1
+            PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal)
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP)
         with:
           projectPath: .
           unityVersion: auto
