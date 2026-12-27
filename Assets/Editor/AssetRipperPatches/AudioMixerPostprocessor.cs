@@ -35,15 +35,21 @@ namespace AssetRipperPatches.Editor
 			GetAudioEffectNamesMethod = mixerEffectDefinitionsType.GetMethod("GetAudioEffectNames", BindingFlags.Public | BindingFlags.Static);
 		}
 
+		// AssetPostprocessor callbacks can run repeatedly during one import cycle. The
+		// GUID recovery is a one-time operation per mixer; re-running it and marking
+		// the same mixer dirty causes Unity's asset pipeline to re-import forever.
+		private static readonly System.Collections.Generic.HashSet<string> ProcessedMixers =
+			new System.Collections.Generic.HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
 		static void OnPostprocessAllAssets(string[] importedAssets, string[] deletedAssets, string[] movedAssets, string[] movedFromAssetPaths)
 		{
-			if (PreallocateGUIDsMethod == null) return;
+			if (PreallocateGUIDsMethod == null || importedAssets == null) return;
 
 			bool printEffectNames = GetAudioEffectNamesMethod != null;
 
 			foreach (string importedAsset in importedAssets)
 			{
-				if (importedAsset.EndsWith(".mixer"))
+				if (importedAsset.EndsWith(".mixer", StringComparison.OrdinalIgnoreCase) && ProcessedMixers.Add(importedAsset))
 				{
 					foreach (Object asset in AssetDatabase.LoadAllAssetsAtPath(importedAsset))
 					{
