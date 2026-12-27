@@ -37,6 +37,22 @@ namespace GangBeasts.CI
 
                 PlayerSettings.productName = "Gang Beasts";
 
+                // The recovered Android project has empty per-platform PlayerSettings
+                // maps (scriptingBackend/platformArchitecture). Explicitly configure
+                // iOS before BuildPlayer so IL2CPP receives a valid target backend
+                // and architecture instead of emitting an empty entry-assembly option.
+#pragma warning disable 0618
+                PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, (int)iOSArchitecture.ARM64);
+                PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
+                PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
+#pragma warning restore 0618
+                PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
+                Debug.Log("[GangBeasts CI] iOS scripting backend: " +
+                          PlayerSettings.GetScriptingBackend(BuildTargetGroup.iOS) +
+                          "; architecture: " + PlayerSettings.GetArchitecture(BuildTargetGroup.iOS) +
+                          "; API: " + PlayerSettings.GetApiCompatibilityLevel(BuildTargetGroup.iOS));
+
                 var outputPath = Path.GetFullPath(Path.Combine("build", "iOS"));
                 Directory.CreateDirectory(outputPath);
 
