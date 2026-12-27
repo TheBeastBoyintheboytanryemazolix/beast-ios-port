@@ -164,14 +164,14 @@ jobs:
           # can actually be loaded. The iOS build method also forces a sync import.
           global_settings_postprocessor = Path("Packages/com.unity.render-pipelines.universal/Editor/AssetPostProcessors/UniversalRenderPipelineGlobalSettingsPostprocessor.cs")
           source = global_settings_postprocessor.read_text(encoding="utf-8-sig")
-          old = "\\n".join([
+          old = "\n".join([
               "        static void OnPostprocessAllAssets(string[] importedAssets , string[] __, string[] ___, string[] ____, bool didDomainReload)",
               "        {",
               "            if (didDomainReload || importedAssets.Contains(k_GraphicsSettingsPath))",
               "                UniversalRenderPipelineGlobalSettings.Ensure();",
               "        }"
           ])
-          new = "\\n".join([
+          new = "\n".join([
               "        static int s_EnsureAttempts;",
               "        static readonly string[] k_RequiredResources =",
               "        {",
