@@ -9,6 +9,8 @@ ASSETS = ROOT / "Assets"
 LEGACY_URP_GUID = "c88ab7b37c4f350242674d2efd621c19"
 LEGACY_VOLUME_PROFILE_GUID = "57c9a3e5193e26c4b968cc86e528416d"
 CURRENT_VOLUME_PROFILE_GUID = "d7fd9488000d3734a9e00ee676215985"
+LEGACY_VOLUME_COMPONENT_FILE_ID = "1520420858"
+CURRENT_VOLUME_COMPONENT_GUID = "172515602e62fb746b5d573b38a5fe58"
 BROKEN_GRIND_FOG_SHADER_GUID = "a6f7844f9ec79614b95322826882c681"
 GRIND_FOG_SHADER_GUID = "38449af477a45394792aed80de83000c"
 
@@ -52,6 +54,13 @@ script_pattern = re.compile(
     + LEGACY_URP_GUID
     + r"(,\s*type:\s*3\s*\})"
 )
+# AssetRipper reused the legacy VolumeProfile script GUID for the Volume component;
+# the fileID distinguishes Volume (1520420858) from VolumeProfile (250344640).
+volume_component_pattern = re.compile(
+    r"(m_Script:\\s*\\{fileID:\\s*)" + LEGACY_VOLUME_COMPONENT_FILE_ID
+    + r"(,\\s*guid:\\s*)" + LEGACY_VOLUME_PROFILE_GUID
+    + r"(,\\s*type:\\s*3\\s*\\})"
+)
 volume_profile_pattern = re.compile(
     r"(m_Script:\s*\{fileID:\s*250344640,\s*guid:\s*)"
     + LEGACY_VOLUME_PROFILE_GUID
@@ -67,6 +76,7 @@ repaired = Counter()
 unknown = defaultdict(list)
 changed_files = []
 volume_profile_repairs = 0
+volume_component_repairs = 0
 shader_repairs = 0
 
 for path in ASSETS.rglob("*"):
@@ -87,6 +97,10 @@ for path in ASSETS.rglob("*"):
         return match.group(1) + "11500000" + match.group(3) + new_guid + match.group(4)
 
     updated = script_pattern.sub(replace_legacy_script, original)
+    updated, component_count = volume_component_pattern.subn(
+        lambda m: m.group(1) + "11500000" + m.group(3) + CURRENT_VOLUME_COMPONENT_GUID + m.group(4),
+        updated,
+    )
     updated, profile_count = volume_profile_pattern.subn(
         lambda m: m.group(1) + CURRENT_VOLUME_PROFILE_GUID + m.group(2), updated
     )
@@ -153,6 +167,7 @@ print(f"URP script references repaired: {sum(repaired.values())}")
 for file_id, count in sorted(repaired.items(), key=lambda item: int(item[0])):
     print(f"  fileID {file_id}: {count}")
 print(f"Legacy VolumeProfile references repaired: {volume_profile_repairs}")
+print(f"Legacy Volume component references repaired: {volume_component_repairs}")
 print(f"Grind Fog shader references repaired: {shader_repairs}")
 print(f"Changed files: {len(set(changed_files))}")
 if unknown:
