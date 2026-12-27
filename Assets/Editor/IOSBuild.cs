@@ -51,14 +51,15 @@ namespace GangBeasts.CI
                 // optimizations. That mode is not appropriate for the iOS client.
                 PlayerSettings.dedicatedServerOptimizations = false;
 
-                // Do not inject internal IL2CPP command-line switches here. Unity's
-                // SetAdditionalIl2CppArgs API is intended for C++ compiler arguments;
-                // overriding --entry-assembly-name bypasses Unity's assembly selection.
-                PlayerSettings.SetAdditionalIl2CppArgs(string.Empty);
+                // Recovered projects can lose the player assembly name that Unity
+                // passes to IL2CPP. Assembly-CSharp is the script assembly produced
+                // for Assets/Scripts, and it is present in the iOS player assembly list.
+                // Select it explicitly when exporting the iOS Xcode project.
+                PlayerSettings.SetAdditionalIl2CppArgs("--entry-assembly-name=Assembly-CSharp");
                 Debug.Log("[GangBeasts CI] Dedicated Server optimizations: " +
                           PlayerSettings.dedicatedServerOptimizations);
-                Debug.Log("[GangBeasts CI] Additional IL2CPP arguments cleared: " +
-                          string.IsNullOrEmpty(PlayerSettings.GetAdditionalIl2CppArgs()));
+                Debug.Log("[GangBeasts CI] Additional IL2CPP arguments: " +
+                          PlayerSettings.GetAdditionalIl2CppArgs());
 #pragma warning restore 0618
                 PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
                 Debug.Log("[GangBeasts CI] iOS bundle identifier: " + PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS));
