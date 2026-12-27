@@ -11,6 +11,10 @@ namespace Coatsink.Matchmaker.Data
 {
     public class MatchmakingEncryptionModel { }
     public class MatchmakingGameData { }
+
+    // Generic ticket model referenced by recovered matchmaking utility signatures.
+    // Placeholder only: the original SDK implementation is unavailable.
+    public class MatchmakingTicketModel<TGameData, TPlayerData> { }
 }
 
 namespace Coatsink.Matchmaker.Client.Data
