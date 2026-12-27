@@ -35,6 +35,26 @@ jobs:
         with:
           lfs: true
 
+      - name: Seed recovered iOS PlayerSettings
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("ProjectSettings/ProjectSettings.asset")
+          source = path.read_text(encoding="utf-8")
+          replacements = {
+              r"(?m)^  applicationIdentifier:.*$": "  applicationIdentifier:\n    iPhone: com.coatsink.gangbeasts",
+          }
+          for pattern, value in replacements.items():
+              source, count = re.subn(pattern, value, source, count=1)
+              if count != 1:
+                  raise SystemExit(f"Could not seed PlayerSettings field: {pattern}")
+          path.write_text(source, encoding="utf-8")
+          print("Seeded explicit iOS bundle identifier in recovered PlayerSettings.")
+          PY
+
       - name: Repair recovered Unity folder metadata
         shell: bash
         run: |
