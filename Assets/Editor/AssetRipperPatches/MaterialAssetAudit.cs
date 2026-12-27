@@ -53,7 +53,7 @@ namespace AssetRipperPatches.Editor
                 if (material == null)
                 {
                     nullMaterialCount++;
-                    Debug.LogError(
+                    Debug.LogWarning(
                         "GB_MATERIAL_LOAD_NULL|" + assetPath +
                         "|shaderGuid=" + shaderGuid +
                         "|assetGuid=" + AssetDatabase.AssetPathToGUID(assetPath));
@@ -66,7 +66,7 @@ namespace AssetRipperPatches.Editor
                     string shaderPath = string.IsNullOrEmpty(shaderGuid)
                         ? string.Empty
                         : AssetDatabase.GUIDToAssetPath(shaderGuid);
-                    Debug.LogError(
+                    Debug.LogWarning(
                         "GB_MATERIAL_SHADER_NULL|" + assetPath +
                         "|shaderGuid=" + shaderGuid +
                         "|shaderPath=" + shaderPath);
@@ -82,7 +82,7 @@ namespace AssetRipperPatches.Editor
             {
                 UnityEngine.Object resource = AssetDatabase.LoadMainAssetAtPath(resourcePath);
                 if (resource == null)
-                    Debug.LogError("GB_URP_RESOURCE_LOAD_NULL|" + resourcePath);
+                    Debug.LogWarning("GB_URP_RESOURCE_LOAD_NULL|" + resourcePath);
                 else
                     Debug.Log("GB_URP_RESOURCE_OK|" + resourcePath +
                         "|" + resource.GetType().FullName);
@@ -115,7 +115,7 @@ namespace AssetRipperPatches.Editor
 
             if (!File.Exists(fullPath))
             {
-                Debug.LogError("GB_URP_GLOBAL_SETTINGS_MISSING|" + settingsPath);
+                Debug.LogWarning("GB_URP_GLOBAL_SETTINGS_MISSING|" + settingsPath);
                 return;
             }
 
@@ -132,7 +132,7 @@ namespace AssetRipperPatches.Editor
             }
 
             foreach (string guid in unresolved)
-                Debug.LogError("GB_URP_GLOBAL_GUID_UNRESOLVED|" + guid);
+                Debug.LogWarning("GB_URP_GLOBAL_GUID_UNRESOLVED|" + guid);
 
             Debug.Log("GB_URP_GLOBAL_GUID_AUDIT|unresolved=" + unresolved.Count);
         }
