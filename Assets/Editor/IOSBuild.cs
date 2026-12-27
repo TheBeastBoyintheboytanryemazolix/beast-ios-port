@@ -43,7 +43,7 @@ namespace GangBeasts.CI
                 // and architecture instead of emitting an empty entry-assembly option.
 #pragma warning disable 0618
                 PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
-                PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, (int)iOSArchitecture.ARM64);
+                PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, 1 // iOS architecture enum value for ARM64);
                 PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
                 PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
 #pragma warning restore 0618
