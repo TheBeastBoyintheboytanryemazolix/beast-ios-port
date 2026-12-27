@@ -161,10 +161,52 @@ jobs:
         shell: bash
         run: python3 Tools/repair_recovered_unity_assets.py
 
+      - name: Extract Unity Personal serial for CI activation
+        id: unity-license
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import os
+          import re
+
+          license_text = os.environ.get("UNITY_LICENSE", "")
+          start = '<DeveloperData Value="'
+          end = '"/>'
+          start_index = license_text.find(start)
+          if start_index < 0:
+              raise SystemExit(
+                  "UNITY_LICENSE does not contain the DeveloperData field expected in a raw Unity .ulf file. "
+                  "Store the complete .ulf contents in the secret; do not use an .alf request file or base64-wrap the entire file."
+              )
+          start_index += len(start)
+          end_index = license_text.find(end, start_index)
+          if end_index < 0:
+              raise SystemExit("UNITY_LICENSE has an incomplete DeveloperData field; the .ulf secret appears truncated.")
+          encoded = license_text[start_index:end_index]
+          try:
+              decoded = base64.b64decode(encoded, validate=True)
+              serial = decoded[4:].decode("ascii")
+          except Exception as exc:
+              raise SystemExit(f"Could not decode the Personal serial from UNITY_LICENSE ({type(exc).__name__}).")
+          if len(serial) != 27 or not serial.startswith("F"):
+              raise SystemExit(
+                  f"Extracted Unity Personal serial has unexpected format (length={len(serial)}, prefix={serial[:1]!r}); "
+                  "the secret may not be the complete Unity Personal .ulf."
+              )
+          print(f"::add-mask::{serial}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write(f"unity_serial={serial}\\n")
+          print("Extracted the Unity Personal serial from the .ulf (masked); CI will use serial activation.")
+          PY
+
       - name: Build iOS project with Unity
         uses: game-ci/unity-builder@v6
         env:
-          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+          UNITY_SERIAL: ${{ steps.unity-license.outputs.unity_serial }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
           UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
           GAME_CI_UNITY_SETTINGS: |
