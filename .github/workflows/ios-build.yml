@@ -77,6 +77,7 @@ jobs:
           projectPath: .
           unityVersion: auto
           targetPlatform: iOS
+          allowDirtyBuild: true
           customParameters: -logFile /github/workspace/Logs/Editor.log
 
       - name: Upload Unity Editor log
