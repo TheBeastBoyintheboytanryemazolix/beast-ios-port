@@ -15,6 +15,12 @@ classes = [
     "GlobalSceneLoader",
     "GlobalSceneLoader.<>c",
     "GlobalSceneLoader.<Start>d__55",
+    "GlobalSceneLoader._003CStart_003Ed__55",
+    "GlobalSceneLoader._003CLoadGlobal_003Ed__48",
+    "GlobalSceneLoader._003CLoadAsyncResources_003Ed__49",
+    "GlobalSceneLoader._003CLoadMenu_003Ed__50",
+    "GlobalSceneLoader._003CFadeLoading_003Ed__51",
+    "GlobalSceneLoader._003CDisplaySplashScreen_003Ed__52",
     "GlobalSceneLoader.<LoadGlobal>d__48",
     "GlobalSceneLoader.<LoadAsyncResources>d__49",
     "GlobalSceneLoader.<LoadMenu>d__50",
@@ -23,6 +29,7 @@ classes = [
     "StartupLoader",
     "StartupLoader.StringEvent",
     "StartupLoader._003CReadyChecker_003Ed__13",
+    "StartupLoader._003CReadyChecker_003Ed__14",
     "StartupLoader.<ReadyChecker>d__14",
     "GlobalManager",
     "GlobalManager._003CLoadAudioLevelsRoutine_003Ed__27",
@@ -51,6 +58,8 @@ classes = [
     "AssetsDownloader",
     "AssetsDownloader.<Download>d__16",
     "AssetsDownloader.<StartDownload>d__17",
+    "AssetsDownloader._003CDownload_003Ed__16",
+    "AssetsDownloader._003CStartDownload_003Ed__17",
     "GBConfigLoader",
     "GBConfigResourceLoader",
     "AudioLoader",
@@ -74,6 +83,8 @@ classes = [
     "CostumePool.<LoadCostumeAssets>d__35",
     "CostumePool._003CLoadCostumeAssets_003Ed__32",
     "CostumePool.<LoadPlayerDataStepped>d__39",
+    "CostumePool._003CLoadCostumeAssets_003Ed__32",
+    "CostumePool._003CLoadPlayerDataStepped_003Ed__36",
     "CostumePool._003CLoadPlayerDataStepped_003Ed__36",
     "CostumesAssetBundleLoader._003CLoadCostumeDatabases_003Ed__17",
     "CostumesAssetBundleLoader.<LoadCostumeDatabases>d__18",
@@ -98,9 +109,11 @@ classes = [
 ]
 
 def class_body(name):
+    # Nested generated types are declared by their local identifier in dump.cs.
+    local_name = name.rsplit(".", 1)[-1]
     header = re.compile(
         r"(?m)^[ \t]*(?:(?:public|private|protected|internal|static|sealed|abstract|partial)\s+)*class\s+"
-        + re.escape(name) + r"(?=[\s:<])"
+        + re.escape(local_name) + r"(?=[\s:<])"
     )
     match = header.search(dump)
     if not match:
