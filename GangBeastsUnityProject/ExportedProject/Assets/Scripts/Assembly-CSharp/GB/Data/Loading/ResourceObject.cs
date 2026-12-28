@@ -1,4 +1,5 @@
 using System;
+using GB.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -27,11 +28,8 @@ namespace GB.Data.Loading
 		private bool _loading;
 
 		public AssetReference AssetsCache => _assetsCache;
-
 		public AsyncOperationStatus Status { get; private set; }
-
 		public object Data => _data;
-
 		public bool Loaded => _data != null;
 
 		private void OnLoaded(AsyncOperationStatus status, AssetReference item, object data)
@@ -40,25 +38,16 @@ namespace GB.Data.Loading
 			_data = status == AsyncOperationStatus.Succeeded ? data : null;
 			_loading = false;
 
-			if (status != AsyncOperationStatus.Succeeded)
-			{
-				Debug.LogError("ResourceObject failed to load '" + Key + "': " +
-					(item != null ? item.RuntimeKey.ToString() : "<null>"));
-			}
-
 			Action callback = OnLoadedFinished;
 			OnLoadedFinished = null;
-			if (callback != null)
-			{
-				callback();
-			}
+			if (callback != null) callback();
 		}
 
 		public void Release()
 		{
 			if (_assetsCache != null)
 			{
-				_assetsCache.ReleaseAsset();
+				Resources.Release(_assetsCache);
 			}
 
 			_data = null;
@@ -98,36 +87,44 @@ namespace GB.Data.Loading
 
 			OnLoadedFinished = OnComplete;
 			_loading = true;
+			object data;
+			ICompleteTracker progress;
 
-			try
+			switch (_loadType)
 			{
-				AsyncOperationHandle handle;
-				switch (_loadType)
-				{
-					case ResourceLoadType.ScriptableObject:
-						handle = _assetsCache.LoadAssetAsync<ScriptableObject>();
-						break;
-					case ResourceLoadType.GameObject:
-						handle = _assetsCache.LoadAssetAsync<GameObject>();
-						break;
-					default:
-						_loading = false;
-						Status = AsyncOperationStatus.Failed;
-						OnLoadedFinished = null;
-						Debug.LogError("ResourceObject '" + Key + "' has unsupported load type " + _loadType + ".");
-						if (OnComplete != null) OnComplete();
-						return;
-				}
-
-				handle.Completed += operation => OnLoaded(operation.Status, _assetsCache, operation.Result);
+				case ResourceLoadType.ScriptableObject:
+					progress = Resources.Load<ScriptableObject>(_assetsCache, Key, out data, OnLoaded);
+					break;
+				case ResourceLoadType.GameObject:
+					progress = Resources.Load<GameObject>(_assetsCache, Key, out data, OnLoaded);
+					break;
+				default:
+					_loading = false;
+					Status = AsyncOperationStatus.Failed;
+					OnLoadedFinished = null;
+					Debug.LogError("ResourceObject '" + Key + "' has unsupported load type " + _loadType + ".");
+					if (OnComplete != null) OnComplete();
+					return;
 			}
-			catch (Exception exception)
+
+			_data = data;
+			if (progress == null)
 			{
 				_loading = false;
 				Status = AsyncOperationStatus.Failed;
+				Debug.LogError("ResourceObject '" + Key + "' could not create a shared load operation.");
+				Action callback = OnLoadedFinished;
 				OnLoadedFinished = null;
-				Debug.LogException(exception);
-				if (OnComplete != null) OnComplete();
+				if (callback != null) callback();
+			}
+			else if (progress.IsDone && Status == AsyncOperationStatus.None)
+			{
+				Status = progress.Status;
+				_loading = false;
+				if (progress.Status != AsyncOperationStatus.Succeeded) _data = null;
+				Action callback = OnLoadedFinished;
+				OnLoadedFinished = null;
+				if (callback != null) callback();
 			}
 		}
 
