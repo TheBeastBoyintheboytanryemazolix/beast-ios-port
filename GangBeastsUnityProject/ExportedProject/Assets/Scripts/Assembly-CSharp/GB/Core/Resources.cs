@@ -19,7 +19,7 @@ namespace GB.Core
 			public AssetReference Reference;
 			public OnLoaded itemLoaded;
 			public object Result;
-			protected AsyncOperationStatus _finishedLoading;
+			internal AsyncOperationStatus _finishedLoading;
 			protected AsyncOperationHandle _loadHandle;
 			internal Action<LoadItem> completed;
 
