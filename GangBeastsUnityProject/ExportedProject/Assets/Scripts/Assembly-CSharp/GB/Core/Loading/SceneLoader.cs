@@ -219,11 +219,57 @@ namespace GB.Core.Loading
 
 		public SceneLoadTask LoadScene(string key, LoadSceneMode loadMode = LoadSceneMode.Single, bool activateOnLoad = true, int priority = 100)
 		{
-			return null;
+			if (_sceneList == null || string.IsNullOrEmpty(key))
+			{
+				Debug.LogError("SceneLoader cannot resolve scene key '" + key + "' because the scene list is not ready.");
+				return null;
+			}
+
+			AssetReference sceneDataRef = _sceneList[key];
+			if (sceneDataRef == null)
+			{
+				Debug.LogError("SceneLoader scene key was not found: " + key);
+				return null;
+			}
+
+			_currentKey = key;
+			_currentScene = sceneDataRef.RuntimeKey.ToString();
+
+			SceneLoadTask task = new SceneLoadTask(OnSceneLoaded, loadMode, activateOnLoad, priority);
+			SceneData cachedSceneData = _sceneList.GetData<SceneData>(key);
+			if (cachedSceneData != null)
+			{
+				_sceneData = cachedSceneData;
+				task.LoadScene(cachedSceneData.SceneRef, key);
+			}
+			else
+			{
+				task.LoadSceneWithData(sceneDataRef, key);
+			}
+
+			return task;
 		}
 
 		private void OnSceneLoaded(SceneLoadTask task)
 		{
+			if (task == null)
+			{
+				return;
+			}
+
+			if (task.Status == AsyncOperationStatus.Succeeded)
+			{
+				_sceneData = task.SceneData;
+				if (_sceneData != null && _sceneData.SceneRef != null)
+				{
+					_currentScene = _sceneData.SceneRef.RuntimeKey.ToString();
+				}
+				m_OnSceneDataLoaded?.Invoke();
+			}
+			else
+			{
+				Debug.LogError("SceneLoader failed to load scene '" + _currentKey + "'.");
+			}
 		}
 
 		[IteratorStateMachine(typeof(_003CDownloadScenes_003Ed__49))]
