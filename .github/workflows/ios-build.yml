@@ -356,7 +356,7 @@ jobs:
           unityVersion: 2021.3.45f2
           targetPlatform: iOS
           buildMethod: GangBeasts.CI.IOSBuild.Build
-          customParameters: -job-worker-count 2
+          customParameters: -job-worker-count 2 -disable-assembly-updater Unity.InputSystem.dll
           allowDirtyBuild: true
 
 
