@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Bootstrap;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace GB.Core.Bootstrappers
 {
@@ -135,85 +136,73 @@ namespace GB.Core.Bootstrappers
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			MATCHMAKER_PROXY_ADDRESS = null;
+			IsDedicatedServer = false;
+			IsOfficialServer = false;
 		}
 
 		public void Update()
 		{
+			if (AutoRunServer && !_autoLaunched)
+			{
+				_autoLaunched = true;
+				StartCoroutine(DelayClientBoot(0.1f));
+			}
 		}
 
 		protected override void Bootstrap()
 		{
+			IsDedicatedServer = DedicatedServerBuild;
+			IsOfficialServer = OfficialServer;
+			if (DedicatedServerBuild)
+			{
+				BootstrapServerPreLoad();
+				BootstrapServer();
+			}
+			else
+			{
+				BootstrapClient();
+				BootstrapLocalClient();
+			}
 		}
 
-		private void OnClientStarted()
-		{
-		}
+		private void OnClientStarted() { BootstrapClient(); }
 
-		private void OnClientStopped()
-		{
-		}
+		private void OnClientStopped() { Unbootstrap<Bootstrapper>(gameObject); }
 
-		private void OnServerStarted()
-		{
-		}
+		private void OnServerStarted() { BootstrapServer(); }
 
-		private void OnServerStopped()
-		{
-		}
+		private void OnServerStopped() { Unbootstrap<Bootstrapper>(gameObject); }
 
-		private void OnHostStarted()
-		{
-		}
+		private void OnHostStarted() { BootstrapHost(); }
 
-		private void OnHostStopped()
-		{
-		}
+		private void OnHostStopped() { Unbootstrap<Bootstrapper>(gameObject); }
 
-		private void OnLocalClientStarted()
-		{
-		}
+		private void OnLocalClientStarted() { BootstrapLocalClient(); }
 
-		private void OnLocalClientStopped()
-		{
-		}
+		private void OnLocalClientStopped() { Unbootstrap<Bootstrapper>(gameObject); }
 
-		private void OnNetModelResetBegan()
-		{
-		}
+		private void OnNetModelResetBegan() { Unbootstrap<Bootstrapper>(gameObject); }
 
-		private void OnNetModelResetComplete()
-		{
-		}
+		private void OnNetModelResetComplete() { BootstrapClient(); BootstrapLocalClient(); }
 
-		private void OnServerPreLoad()
-		{
-		}
+		private void OnServerPreLoad() { BootstrapServerPreLoad(); }
 
-		private void BootstrapClient(bool reverse = false)
-		{
-		}
+		private void BootstrapClient(bool reverse = false) { Bootstrap<Bootstrapper>(gameObject, reverse); }
 
-		private void BootstrapLocalClient(bool reverse = false)
-		{
-		}
+		private void BootstrapLocalClient(bool reverse = false) { Bootstrap<Bootstrapper>(gameObject, reverse); }
 
-		private void BootstrapServerPreLoad(bool reverse = false)
-		{
-		}
+		private void BootstrapServerPreLoad(bool reverse = false) { }
 
-		private void BootstrapServer(bool reverse = false)
-		{
-		}
+		private void BootstrapServer(bool reverse = false) { Bootstrap<Bootstrapper>(gameObject, reverse); }
 
-		private void BootstrapHost(bool reverse = false)
-		{
-		}
+		private void BootstrapHost(bool reverse = false) { Bootstrap<Bootstrapper>(gameObject, reverse); }
 
-		[IteratorStateMachine(typeof(_003CDelayClientBoot_003Ed__25))]
-		[IteratorStateMachine(typeof(_003CDelayClientBoot_003Ed__26))]
 		private IEnumerator DelayClientBoot(float seconds)
 		{
-			return null;
+			yield return new WaitForSeconds(seconds);
+			BootstrapClient();
+			BootstrapLocalClient();
 		}
 	}
 }
