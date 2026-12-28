@@ -366,7 +366,7 @@ jobs:
           unityVersion: 2021.3.45f2
           targetPlatform: iOS
           buildMethod: GangBeasts.CI.IOSBuild.Build
-          customParameters: -job-worker-count 2 -disable-assembly-updater Unity.InputSystem.dll
+          customParameters: -job-worker-count 2 -disable-assembly-updater Unity.InputSystem.dll -logFile /github/workspace/GangBeastsUnityProject/ExportedProject/UnityEditor.log -stackTraceLogType Full
           allowDirtyBuild: true
 
 
@@ -387,6 +387,16 @@ jobs:
           for f in GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp-firstpass.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Cinemachine.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/UnityMatchmaker.dll GangBeastsUnityProject/ExportedProject/Assets/Plugins/Cinemachine.dll GangBeastsUnityProject/ExportedProject/Assets/Plugins/UnityMatchmaker.dll; do
             if [ -f "$f" ]; then file "$f"; fi
           done
+
+
+      - name: Upload Unity Editor diagnostic log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-Unity-Editor-Log
+          path: GangBeastsUnityProject/ExportedProject/UnityEditor.log
+          if-no-files-found: warn
+          retention-days: 7
 
       - name: Upload generated Xcode project
         if: success()
