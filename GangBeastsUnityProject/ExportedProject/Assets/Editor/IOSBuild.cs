@@ -138,7 +138,7 @@ namespace GangBeasts.CI
                 }
 
                 Debug.Log("[GangBeasts CI] Loading linker Cecil: " + cecilPath);
-                var cecilAssembly = Assembly.LoadFrom(cecilPath);
+                var cecilAssembly = System.Reflection.Assembly.LoadFrom(cecilPath);
                 var assemblyDefinitionType = cecilAssembly.GetType("Mono.Cecil.AssemblyDefinition", true);
                 var readAssembly = assemblyDefinitionType.GetMethod(
                     "ReadAssembly", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
