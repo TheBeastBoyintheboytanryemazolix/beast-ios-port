@@ -101,3 +101,10 @@ Native `ResourceCache.LoadData` prevents duplicate requests, starts loading its 
 - Both `GetData` overloads delegate to the configured resource cache.
 
 This is a narrow reconstruction, not a startup fix by itself: `ResourceCache`, `AddressableDataCache`, and the global startup chain still need their implementations. The change is isolated on this branch and has not yet been Unity-compiled or device-tested.
+
+
+`GB/Setup/GlobalSceneLoader.cs` now also restores two directly verified accessors:
+- `StartResourcesLoaded` returns the backing `_startResourcesLoaded` field.
+- `IsWaitingOnAsyncResourceLoading` iterates the registered async loaders and returns true if any loader has not finished.
+
+Both behaviors are directly supported by the Android native method bodies. The remaining coroutine and startup lifecycle methods are still stubs; these small restorations do not yet make the game boot.
