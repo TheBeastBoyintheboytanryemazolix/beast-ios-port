@@ -90,36 +90,6 @@ def normalized_key(value: str) -> str:
     return value.rstrip("/").split("/")[-1]
 
 
-def resolve_candidate(cache_name: str, key: str, cache_bundle: str, index):
-    stem = ALIASES.get(cache_name, {}).get(key, normalized_key(key))
-    candidates = list(index.get((stem.casefold(), CACHE_EXTENSIONS[cache_name]), []))
-    if not candidates:
-        return None, "no asset with matching key/name"
-
-    with_bundle = []
-    for candidate in candidates:
-        _, bundle = read_meta(candidate)
-        if cache_bundle and bundle == cache_bundle:
-            with_bundle.append(candidate)
-    if len(with_bundle) == 1:
-        return with_bundle[0], "matched cache assetBundleName"
-    if len(with_bundle) > 1:
-        candidates = with_bundle
-
-    if len(candidates) == 1:
-        return candidates[0], "unique filename match"
-
-    # Scene keys generally match the containing stage directory; use that as
-    # a deterministic tie-breaker only when it leaves exactly one candidate.
-    stage_named = [
-        p for p in candidates
-        if p.parent.name.casefold() == stem.casefold()
-    ]
-    if len(stage_named) == 1:
-        return stage_named[0], "matching stage-folder name"
-    return None, "ambiguous candidates: " + ", ".join(str(p) for p in candidates)
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--project", required=True, help="Path to GangBeastsUnityProject/ExportedProject")
@@ -136,13 +106,7 @@ def main():
     for asset in assets.rglob("*"):
         if not asset.is_file() or asset.suffix not in TEXT_ASSET_EXTENSIONS:
             continue
-        index[(asset.stem.casefold(), frozenset({asset.suffix}))].append(asset)
-
-    # Convert the index to the set-based extension key used by the resolver.
-    normalized_index = collections.defaultdict(list)
-    for (stem, extension_set), paths in index.items():
-        extension = next(iter(extension_set))
-        normalized_index[(stem, frozenset({extension}))].extend(paths)
+        index[(asset.stem.casefold(), asset.suffix)].append(asset)
 
     guid_map = {}
     mapping_reasons = {}
@@ -185,10 +149,8 @@ def main():
             # bundle that contains the AddressableDataCache itself.
             stem = ALIASES.get(cache_name, {}).get(key, normalized_key(key))
             candidates = []
-            allowed = CACHE_EXTENSIONS[cache_name]
-            for (candidate_stem, extension_set), paths in normalized_index.items():
-                if candidate_stem == stem.casefold() and next(iter(extension_set)) in allowed:
-                    candidates.extend(paths)
+            for extension in CACHE_EXTENSIONS[cache_name]:
+                candidates.extend(index.get((stem.casefold(), extension), []))
             if not candidates:
                 unresolved.append((old_guid, key, cache_name + ": no matching exported asset"))
                 continue
