@@ -35,10 +35,14 @@ namespace Costumes
 
 		public void Init(ushort uid = 0)
 		{
+			_uid = uid;
+			if (Tags == null) Tags = new List<string>();
 		}
 
 		public CostumeObject(ushort uid)
 		{
+			_uid = uid;
+			Tags = new List<string>();
 		}
 	}
 }
