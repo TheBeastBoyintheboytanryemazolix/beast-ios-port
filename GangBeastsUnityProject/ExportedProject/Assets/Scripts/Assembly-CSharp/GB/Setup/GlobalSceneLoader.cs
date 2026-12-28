@@ -463,6 +463,10 @@ namespace GB.Setup
 
 		public static Action OnStoppedBeforeMenu;
 
+		private static List<IDeferredActivator> s_PendingDeferredActivators;
+		private static List<IAsyncResourceLoader> s_PendingAsyncResourceLoaders;
+		private static List<IPostAsyncLoadingActivator> s_PendingPostAsyncLoadingActivators;
+
 		public static bool FastLoadMode => false;
 
 		public bool StartResourcesLoaded => _startResourcesLoaded;
@@ -471,6 +475,9 @@ namespace GB.Setup
 		private static void ResetStatics()
 		{
 			Instance = null;
+			s_PendingDeferredActivators = null;
+			s_PendingAsyncResourceLoaders = null;
+			s_PendingPostAsyncLoadingActivators = null;
 		}
 
 		private void RegisterDeferredActivatorInternal(IDeferredActivator activator)
@@ -511,32 +518,53 @@ namespace GB.Setup
 
 		public static void RegisterDeferredActivator(IDeferredActivator activator)
 		{
+			if (activator == null) return;
 			if (Instance != null) Instance.RegisterDeferredActivatorInternal(activator);
+			else
+			{
+				if (s_PendingDeferredActivators == null) s_PendingDeferredActivators = new List<IDeferredActivator>();
+				s_PendingDeferredActivators.Add(activator);
+			}
 		}
 
 		public static void RegisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
+			if (loader == null) return;
 			if (Instance != null) Instance.RegisterAsyncResourceLoaderInternal(loader);
+			else
+			{
+				if (s_PendingAsyncResourceLoaders == null) s_PendingAsyncResourceLoaders = new List<IAsyncResourceLoader>();
+				s_PendingAsyncResourceLoaders.Add(loader);
+			}
 		}
 
 		public static void RegisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
+			if (activator == null) return;
 			if (Instance != null) Instance.RegisterPostAsyncLoadingActivatorInternal(activator);
+			else
+			{
+				if (s_PendingPostAsyncLoadingActivators == null) s_PendingPostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
+				s_PendingPostAsyncLoadingActivators.Add(activator);
+			}
 		}
 
 		public static void UnregisterDeferredActivator(IDeferredActivator activator)
 		{
 			if (Instance != null) Instance.UnregisterDeferredActivatorInternal(activator);
+			if (s_PendingDeferredActivators != null && activator != null) s_PendingDeferredActivators.Remove(activator);
 		}
 
 		public static void UnregisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
 			if (Instance != null) Instance.UnregisterAsyncResourceLoaderInternal(loader);
+			if (s_PendingAsyncResourceLoaders != null && loader != null) s_PendingAsyncResourceLoaders.Remove(loader);
 		}
 
 		public static void UnregisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
 			if (Instance != null) Instance.UnregisterPostAsyncLoadingActivatorInternal(activator);
+			if (s_PendingPostAsyncLoadingActivators != null && activator != null) s_PendingPostAsyncLoadingActivators.Remove(activator);
 		}
 
 		private IEnumerator LoadGlobal()
@@ -867,6 +895,21 @@ namespace GB.Setup
 			if (m_PostAsyncLoadingActivators == null)
 			{
 				m_PostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
+			}
+			if (s_PendingDeferredActivators != null)
+			{
+				m_DefferedActivators.AddRange(s_PendingDeferredActivators);
+				s_PendingDeferredActivators.Clear();
+			}
+			if (s_PendingAsyncResourceLoaders != null)
+			{
+				m_AsyncResourceLoaders.AddRange(s_PendingAsyncResourceLoaders);
+				s_PendingAsyncResourceLoaders.Clear();
+			}
+			if (s_PendingPostAsyncLoadingActivators != null)
+			{
+				m_PostAsyncLoadingActivators.AddRange(s_PendingPostAsyncLoadingActivators);
+				s_PendingPostAsyncLoadingActivators.Clear();
 			}
 		}
 
