@@ -92,7 +92,14 @@ namespace GB.Data.Loading
 			{
 				if (_process.IsValid())
 				{
-					Addressables.Release(_process);
+					if (Asset != null)
+					{
+						Asset.ReleaseAsset();
+					}
+					else
+					{
+						Addressables.Release(_process);
+					}
 				}
 
 				_process = default(AsyncOperationHandle);
