@@ -54,8 +54,9 @@ namespace GB.Game.Data
 
 		public GameObject GetSpawnObject(int type)
 		{
-			if (beastTypePref == null || type < 0 || type >= beastTypePref.Count) return null;
-			return beastTypePref[type];
+			if (beastTypePref == null || beastTypePref.Count == 0) return null;
+			if (type >= 0 && type < beastTypePref.Count) return beastTypePref[type];
+			return beastTypePref[0];
 		}
 
 		public void Register()
