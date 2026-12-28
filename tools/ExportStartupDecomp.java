@@ -19,7 +19,10 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
     private boolean wanted(String name) {
         String[] keys = {
             "GlobalSceneLoader.", "StartupLoader.", "GlobalManager.",
-            "Resources.", "ResourceCache.", "ResourceObject.", "AssetsDownloader.",
+            "Resources.", "ResourceCache.", "ResourceObject.", "ResourceLoader.",
+            "StringResourceCache.", "AddressableDataCache.", "AssetsDownloader.",
+            "AudioResourceLoader.", "AudioLoader.", "SceneLoader.",
+            "LocalizationLoader.", "StringLoader.",
             "GBConfigResourceLoader.", "GBConfigLoader.",
             "PlatformBootstrapper.", "NetworkBootstrapper.",
             "DeviceBootstrapper.", "CameraBootstrapper.",
