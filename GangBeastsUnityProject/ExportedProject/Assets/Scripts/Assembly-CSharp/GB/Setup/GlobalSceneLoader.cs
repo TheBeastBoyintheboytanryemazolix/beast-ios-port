@@ -456,6 +456,9 @@ namespace GB.Setup
 
 		private bool _needsToReload;
 
+		private bool _postActivatorsStarted;
+		private bool _deferredActivatorsStarted;
+
 		public static bool StopBeforeMenu;
 
 		public static Action OnStoppedBeforeMenu;
@@ -650,6 +653,9 @@ namespace GB.Setup
 
 		private IEnumerator LoadAsyncResources()
 		{
+			_postActivatorsStarted = false;
+			_deferredActivatorsStarted = false;
+
 			if (_downloader == null)
 			{
 				_downloader = ScriptableObject.CreateInstance<AssetsDownloader>();
@@ -717,6 +723,7 @@ namespace GB.Setup
 			}
 			while (waitingOnLoaders || IsBlocked());
 
+			_postActivatorsStarted = true;
 			if (m_PostAsyncLoadingActivators != null)
 			{
 				for (int i = 0; i < m_PostAsyncLoadingActivators.Count; i++)
@@ -743,6 +750,7 @@ namespace GB.Setup
 				while (waiting);
 			}
 
+			_deferredActivatorsStarted = true;
 			if (m_DefferedActivators != null)
 			{
 				for (int i = 0; i < m_DefferedActivators.Count; i++)
@@ -820,7 +828,7 @@ namespace GB.Setup
 
 		private bool IsBlocked()
 		{
-			if (m_DefferedActivators != null)
+			if (_deferredActivatorsStarted && m_DefferedActivators != null)
 			{
 				for (int i = 0; i < m_DefferedActivators.Count; i++)
 				{
@@ -832,7 +840,7 @@ namespace GB.Setup
 				}
 			}
 
-			if (m_PostAsyncLoadingActivators != null)
+			if (_postActivatorsStarted && m_PostAsyncLoadingActivators != null)
 			{
 				for (int i = 0; i < m_PostAsyncLoadingActivators.Count; i++)
 				{
