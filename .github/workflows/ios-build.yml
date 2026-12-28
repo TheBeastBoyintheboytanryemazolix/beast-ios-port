@@ -238,6 +238,59 @@ jobs:
           print(f"Repaired {repaired} Unity folder metadata files.")
           PY
 
+      - name: Restore all recovered game scenes to Build Settings
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          project = Path("GangBeastsUnityProject/ExportedProject")
+          assets = project / "Assets"
+          scenes = sorted(assets.rglob("*.unity"))
+          if not scenes:
+              raise SystemExit("No recovered Unity scenes were found.")
+
+          def order(path):
+              rel = path.relative_to(assets).as_posix()
+              if rel == "Stages/_Setup/_bootScene.unity":
+                  return (0, rel)
+              if rel == "Stages/_Menu/Menu Alley/Menu.unity":
+                  return (1, rel)
+              return (2, rel)
+
+          entries = []
+          for scene in sorted(scenes, key=order):
+              meta = Path(str(scene) + ".meta")
+              if not meta.is_file():
+                  raise SystemExit(f"Scene is missing its Unity .meta file: {scene}")
+              match = re.search(r"(?m)^guid:\\s*([0-9a-fA-F]{32})\\s*$", meta.read_text(encoding="utf-8"))
+              if not match:
+                  raise SystemExit(f"Scene metadata has no valid GUID: {meta}")
+              rel = "Assets/" + scene.relative_to(assets).as_posix()
+              entries.extend([
+                  "  - enabled: 1",
+                  f"    path: {rel}",
+                  f"    guid: {match.group(1)}",
+              ])
+
+          content = (
+              "%YAML 1.1\\n"
+              "%TAG !u! tag:unity3d.com,2011:\\n"
+              "--- !u!1045 &1\\n"
+              "EditorBuildSettings:\\n"
+              "  serializedVersion: 2\\n"
+              "  m_ObjectHideFlags: 0\\n"
+              "  m_Scenes:\\n"
+              + "\\n".join(entries) + "\\n"
+              "  m_configObjects: {}\\n"
+          )
+          output = project / "ProjectSettings/EditorBuildSettings.asset"
+          output.write_text(content, encoding="utf-8")
+          print(f"Enabled {len(scenes)} recovered scenes; boot scene is first and menu scene is second.")
+          PY
+
       - name: Extract Unity Personal serial for CI activation
         id: unity-license
         shell: bash
