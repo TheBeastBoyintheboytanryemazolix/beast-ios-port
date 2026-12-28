@@ -34,6 +34,8 @@ classes = [
     "GraphicsManager",
     "PersistantButtonController",
     "SceneLoader",
+    "SceneData",
+    "SpawnList",
     "LoadScreenSystem",
     "AudioResourceLoader",
     "LocalizationLoader",
