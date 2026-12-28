@@ -44,48 +44,21 @@ namespace CS.CorePlatform
 
 		public PlatformKeys Key => PlatformKeys.None;
 
-		public static BasePlatformManager Instance
-		{
-			get
-			{
-				return null;
-			}
-			protected set
-			{
-			}
-		}
+		public static BasePlatformManager Instance { get { return _Instance; } protected set { _Instance = value; } }
 
-		public static bool Initialized
-		{
-			get
-			{
-				return false;
-			}
-			protected set
-			{
-			}
-		}
+		public static bool Initialized { get { return _Initialized; } protected set { _Initialized = value; } }
 
-		public static bool GameSetup => false;
+		public static bool GameSetup => _gameSetup;
 
-		public static bool IsRunning2D
-		{
-			get
-			{
-				return false;
-			}
-			set
-			{
-			}
-		}
+		public static bool IsRunning2D { get { return _running2D; } set { _running2D = value; } }
 
-		public bool IsLoadBlocked => false;
+		public bool IsLoadBlocked => _blockers != null && _blockers.Count > 0;
 
 		public virtual int MainUserID => 0;
 
-		public static bool EntitlementChecked => false;
+		public static bool EntitlementChecked => _entitlementChecked;
 
-		public static bool HasEntitlement => false;
+		public static bool HasEntitlement => _userIsEntitled;
 
 		public virtual bool StorageDisabled
 		{
@@ -201,37 +174,23 @@ namespace CS.CorePlatform
 			}
 		}
 
-		public void AddToNextUpdate(Action doThisNextUpdate)
-		{
-		}
+		public void AddToNextUpdate(Action doThisNextUpdate) { if (doThisNextUpdate != null) m__CallNextUpdate += doThisNextUpdate; }
 
-		public static void StartGame()
-		{
-		}
+		public static void StartGame() { _gameSetup = true; if (_Instance != null) _Instance.m_OnPreGameStart?.Invoke(); }
 
-		public static void StopGame()
-		{
-		}
+		public static void StopGame() { _gameSetup = false; }
 
-		public void AddBlocker(string key)
-		{
-		}
+		public void AddBlocker(string key) { if (string.IsNullOrEmpty(key)) return; if (_blockers == null) _blockers = new List<string>(); if (!_blockers.Contains(key)) _blockers.Add(key); }
 
-		public void RemoveBlocker(string key)
-		{
-		}
+		public void RemoveBlocker(string key) { if (_blockers == null || string.IsNullOrEmpty(key)) return; _blockers.Remove(key); if (_blockers.Count == 0) RecheckBlockComplete(); }
 
-		private void RecheckBlockComplete()
-		{
-		}
+		private void RecheckBlockComplete() { if (_blockers == null || _blockers.Count == 0) { Action callback = _blockerFreeCall; _blockerFreeCall = null; callback?.Invoke(); } }
 
 		public abstract PlatformKeys GetKey();
 
 		public abstract BaseUserInfo GetUserBaseInfo();
 
-		public BasePlatformManager()
-		{
-		}
+		public BasePlatformManager() { _lockSend = new object(); _entitlementLock = new object(); _blockers = new List<string>(); }
 
 		public virtual void Shutdown()
 		{
@@ -241,9 +200,7 @@ namespace CS.CorePlatform
 		{
 		}
 
-		private void OnDestroy()
-		{
-		}
+		private void OnDestroy() { if (_Instance == this) _Instance = null; _Initialized = false; }
 
 		public virtual void PlatformUpdate()
 		{
@@ -253,13 +210,9 @@ namespace CS.CorePlatform
 		{
 		}
 
-		public void FailEntitlement()
-		{
-		}
+		public void FailEntitlement() { lock (_entitlementLock ?? (_entitlementLock = new object())) { _entitlementChecked = true; _userIsEntitled = false; } }
 
-		public void PassEntitlement()
-		{
-		}
+		public void PassEntitlement() { lock (_entitlementLock ?? (_entitlementLock = new object())) { _entitlementChecked = true; _userIsEntitled = true; } }
 
 		public virtual string[] Loaded()
 		{
