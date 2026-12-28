@@ -8,6 +8,7 @@ using GB.Data.Loading;
 using GB.Networking.Objects;
 using GB.Setup;
 using UnityEngine;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Costumes
 {
