@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using GB.Data.Loading;
 using GB.Networking.Utils.Spawn;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -36,30 +37,46 @@ namespace GB.Game.Data
 
 		public int GetRandomColour()
 		{
-			return 0;
+			if (fallbackColourIndex == null || fallbackColourIndex.Count == 0) return 0;
+			return fallbackColourIndex[UnityEngine.Random.Range(0, fallbackColourIndex.Count)];
 		}
 
 		public int GetRandomSpawn()
 		{
-			return 0;
+			if (fallbackSpawnLocations == null || fallbackSpawnLocations.Count == 0) return 0;
+			return (int)fallbackSpawnLocations[UnityEngine.Random.Range(0, fallbackSpawnLocations.Count)];
 		}
 
 		public string GetRandomCostume()
 		{
-			return null;
+			if (fallbackCostumes == null || fallbackCostumes.Count == 0) return null;
+			return fallbackCostumes[UnityEngine.Random.Range(0, fallbackCostumes.Count)];
 		}
 
 		public GameObject GetSpawnObject(int type)
 		{
-			return null;
+			if (beastTypePref == null || type < 0 || type >= beastTypePref.Count) return null;
+			return beastTypePref[type];
 		}
 
 		public void Register()
 		{
+			if (beastTypePref == null) return;
+			for (int i = 0; i < beastTypePref.Count; i++)
+			{
+				GameObject prefab = beastTypePref[i];
+				if (prefab != null) ClientScene.RegisterPrefab(prefab);
+			}
 		}
 
 		public void Unregister()
 		{
+			if (beastTypePref == null) return;
+			for (int i = 0; i < beastTypePref.Count; i++)
+			{
+				GameObject prefab = beastTypePref[i];
+				if (prefab != null) ClientScene.UnregisterPrefab(prefab);
+			}
 		}
 	}
 }

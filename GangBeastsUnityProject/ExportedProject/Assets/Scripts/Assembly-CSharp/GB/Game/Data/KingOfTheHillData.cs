@@ -1,5 +1,6 @@
 using GB.Data.Loading;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -9,14 +10,16 @@ namespace GB.Game.Data
 		[SerializeField]
 		private GameObject _hillObject;
 
-		public GameObject Hill => null;
+		public GameObject Hill => _hillObject;
 
 		public void Register()
 		{
+			if (_hillObject != null) ClientScene.RegisterPrefab(_hillObject);
 		}
 
 		public void Unregister()
 		{
+			if (_hillObject != null) ClientScene.UnregisterPrefab(_hillObject);
 		}
 	}
 }

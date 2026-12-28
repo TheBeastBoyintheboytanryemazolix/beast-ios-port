@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Networking;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace GB.Data.Loading
@@ -41,15 +42,27 @@ namespace GB.Data.Loading
 
 		public void LoadData(Action OnComplete = null)
 		{
-			if (OnComplete != null) OnComplete();
+			// Native implementation is intentionally synchronous and empty.
 		}
 
 		public void Register()
 		{
+			if (_spawnables == null) return;
+			for (int i = 0; i < _spawnables.Length; i++)
+			{
+				GameObject prefab = _spawnables[i].Item;
+				if (prefab != null) ClientScene.RegisterPrefab(prefab);
+			}
 		}
 
 		public void Unregister()
 		{
+			if (_spawnables == null) return;
+			for (int i = 0; i < _spawnables.Length; i++)
+			{
+				GameObject prefab = _spawnables[i].Item;
+				if (prefab != null) ClientScene.UnregisterPrefab(prefab);
+			}
 		}
 
 		public bool Loading()

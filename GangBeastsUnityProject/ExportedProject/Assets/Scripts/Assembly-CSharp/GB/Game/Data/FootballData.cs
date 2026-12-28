@@ -1,5 +1,6 @@
 using GB.Data.Loading;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -9,14 +10,16 @@ namespace GB.Game.Data
 		[SerializeField]
 		private GameObject _footballObject;
 
-		public GameObject Football => null;
+		public GameObject Football => _footballObject;
 
 		public void Register()
 		{
+			if (_footballObject != null) ClientScene.RegisterPrefab(_footballObject);
 		}
 
 		public void Unregister()
 		{
+			if (_footballObject != null) ClientScene.UnregisterPrefab(_footballObject);
 		}
 	}
 }

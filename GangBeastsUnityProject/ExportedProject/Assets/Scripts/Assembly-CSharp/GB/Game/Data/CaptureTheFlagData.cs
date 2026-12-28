@@ -1,5 +1,6 @@
 using GB.Data.Loading;
 using UnityEngine;
+using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -12,16 +13,18 @@ namespace GB.Game.Data
 		[SerializeField]
 		private int _flagCount;
 
-		public GameObject Flag => null;
+		public GameObject Flag => _flagObject;
 
-		public int FlagCount => 0;
+		public int FlagCount => _flagCount;
 
 		public void Register()
 		{
+			if (_flagObject != null) ClientScene.RegisterPrefab(_flagObject);
 		}
 
 		public void Unregister()
 		{
+			if (_flagObject != null) ClientScene.UnregisterPrefab(_flagObject);
 		}
 	}
 }
