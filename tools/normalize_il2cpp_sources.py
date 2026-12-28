@@ -214,6 +214,92 @@ def normalize_source(source):
 
     return "".join(output), stats
 
+def remove_named_duplicate_fields(source, names):
+    lines = source.splitlines(keepends=True)
+    output = []
+    seen = set()
+    removed = 0
+    for line in lines:
+        if FIELD_RE.match(line):
+            match = re.search(r"(@?\w+)\s*(?:=\s*[^;]*)?;\s*$", line)
+            name = match.group(1) if match else None
+            if name in names:
+                if name in seen:
+                    remove_trailing_attributes(output)
+                    removed += 1
+                    continue
+                seen.add(name)
+        output.append(line)
+    return "".join(output), removed
+
+def remove_duplicate_burst_methods(source):
+    names = {
+        "VectorSin_0024BurstManaged",
+        "VectorCos_0024BurstManaged",
+        "GerstnerOffset4_0024BurstManaged",
+        "GetWavePosition_0024BurstManaged",
+    }
+    lines = source.splitlines(keepends=True)
+    output = []
+    seen = set()
+    removed = 0
+    i = 0
+    header = re.compile(
+        r"^\s*(?:(?:public|private|protected|internal|static|virtual|override|abstract|sealed|extern|unsafe|new|async|partial)\s+)*"
+        r"(?:[\w@.<>,?\[\]]+\s+)+(@?\w+)\s*\("
+    )
+    while i < len(lines):
+        line = lines[i]
+        match = header.match(line)
+        name = match.group(1) if match else None
+        if name in names and name in seen:
+            remove_trailing_attributes(output)
+            removed += 1
+            depth = 0
+            started = False
+            state = "code"
+            while i < len(lines):
+                delta, state = brace_delta(lines[i], state)
+                if "{" in lines[i]:
+                    started = True
+                depth += delta
+                i += 1
+                if started and depth <= 0:
+                    break
+            continue
+        if name in names:
+            seen.add(name)
+        output.append(line)
+        i += 1
+    return "".join(output), removed
+
+def repair_serializer_indexer_interfaces(source):
+    old = """\t\t\tpublic object this[string name]
+\t\t\t{
+\t\t\t\tget
+\t\t\t\t{
+\t\t\t\t\treturn null;
+\t\t\t\t}
+\t\t\t\tset
+\t\t\t\t{
+\t\t\t\t}
+\t\t\t}"""
+    new = """\t\t\tstring IMemberSink.this[string name]
+\t\t\t{
+\t\t\t\tset
+\t\t\t\t{
+\t\t\t\t}
+\t\t\t}
+
+\t\t\tobject IMemberSource.this[string name]
+\t\t\t{
+\t\t\t\tget
+\t\t\t\t{
+\t\t\t\t\treturn null;
+\t\t\t\t}
+\t\t\t}"""
+    return source.replace(old, new, 1) if old in source else source
+
 def main():
     if not ROOT.is_dir():
         raise SystemExit(f"Selected Unity script directory does not exist: {ROOT}")
@@ -223,6 +309,29 @@ def main():
     for path in sorted(ROOT.rglob("*.cs")):
         original = path.read_text(encoding="utf-8", errors="replace")
         normalized, stats = normalize_source(original)
+
+        if path.name == "LobbyPlayerManager.cs":
+            # The stale Action<int> field conflicts with the Action event below.
+            normalized = re.sub(
+                r"(?m)^\s*\[CompilerGenerated\]\s*\n\s*private static Action<int> m_OnMeJoined;\s*\n",
+                "",
+                normalized,
+                count=1,
+            )
+            normalized, removed = remove_named_duplicate_fields(
+                normalized,
+                {"m_OnMeJoined", "m_OnAllawanceChange", "m_OnPlayerJoined",
+                 "m_OnPlayerAllowed", "m_OnPlayerLeft", "m_OnNoRoomForMe"},
+            )
+            stats["fields"] += removed
+
+        if path.name == "GertsnerHelpers.cs":
+            normalized, removed = remove_duplicate_burst_methods(normalized)
+            stats["methods"] += removed
+
+        if path.name == "Serializer.cs":
+            normalized = repair_serializer_indexer_interfaces(normalized)
+
         if normalized != original:
             path.write_text(normalized, encoding="utf-8")
             changed_files += 1
