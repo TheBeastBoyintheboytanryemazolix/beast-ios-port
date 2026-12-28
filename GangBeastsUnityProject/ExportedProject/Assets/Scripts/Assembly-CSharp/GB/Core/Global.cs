@@ -117,27 +117,27 @@ namespace GB.Core
 		[Tooltip("Ensure these objects are spawnable from the network manager")]
 		public GameObject[] SpawnableObjects;
 
-		public NetModel Model => null;
+		public NetModel Model => _Model;
 
-		public UIDirector UIDirector => null;
+		public UIDirector UIDirector => _UIDirector;
 
-		public LocalizationLoader LocalizationLoader => null;
+		public LocalizationLoader LocalizationLoader => _localizationLoader;
 
-		public SceneLoader SceneLoader => null;
+		public SceneLoader SceneLoader => _sceneLoader;
 
-		public ResourceLoader Resources => null;
+		public ResourceLoader Resources => _resourceLoader;
 
-		public NetworkManager UNetManager => null;
+		public NetworkManager UNetManager => _UNetManager;
 
 		public static float TimeSinceStartup { get; private set; }
 
-		public InputUserDataStorage InputStorage => null;
+		public InputUserDataStorage InputStorage => _inputStorage;
 
-		public GlobalCamera GlobalCam => null;
+		public GlobalCamera GlobalCam => _GlobalCam;
 
-		public PlatformManager Platform => null;
+		public PlatformManager Platform => _Platform;
 
-		public DebugHandler Debug => null;
+		public DebugHandler Debug => _Debug;
 
 		public event Handler OnResetNetworkManager
 		{
@@ -194,7 +194,9 @@ namespace GB.Core
 
 		public bool HasFinishedDeferredActivation()
 		{
-			return false;
+			// Native Global.HasFinishedDeferredActivation returns true; Global
+			// has no additional deferred work after the prefab is instantiated.
+			return true;
 		}
 
 		private void SceneManager_activeSceneChanged(Scene arg0, Scene arg1)
