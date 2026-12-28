@@ -149,8 +149,12 @@ def main():
             # bundle that contains the AddressableDataCache itself.
             stem = ALIASES.get(cache_name, {}).get(key, normalized_key(key))
             candidates = []
-            for extension in CACHE_EXTENSIONS[cache_name]:
-                candidates.extend(index.get((stem.casefold(), extension), []))
+            folded_stem = stem.casefold()
+            for (candidate_stem, extension), paths in index.items():
+                if extension in CACHE_EXTENSIONS[cache_name] and (
+                    candidate_stem == folded_stem or candidate_stem.startswith(folded_stem + "_")
+                ):
+                    candidates.extend(paths)
             if not candidates:
                 unresolved.append((old_guid, key, cache_name + ": no matching exported asset"))
                 continue
