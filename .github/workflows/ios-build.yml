@@ -55,50 +55,23 @@ jobs:
           test -d "$PROJECT/Assets/Plugins"
           echo "Verified Unity 2021.3.45f2 project at $PROJECT"
 
-      - name: Assemble recovered game scripts into the selected Unity project
+      - name: Validate Android-matched Unity scripts and plugins without mixing exports
         shell: bash
         run: |
           set -euo pipefail
           PROJECT="GangBeastsUnityProject/ExportedProject"
-          test -d Assets/Scripts/Assembly-CSharp
-          mkdir -p "$PROJECT/Assets/Scripts"
-          cp -an Assets/Scripts/. "$PROJECT/Assets/Scripts/"
-          python3 - <<'PY'
-          from pathlib import Path
-          import shutil
-
-          source = Path("Assets/Plugins")
-          destination = Path("GangBeastsUnityProject/ExportedProject/Assets/Plugins")
-          copied = 0
-          skipped_engine_modules = []
-          for item in source.rglob("*"):
-              relative = item.relative_to(source)
-              target = destination / relative
-              if item.is_dir():
-                  target.mkdir(parents=True, exist_ok=True)
-                  continue
-              base_name = relative.name[:-5] if relative.name.endswith(".meta") else relative.name
-              if base_name.startswith("UnityEngine.") and base_name.endswith(".dll"):
-                  skipped_engine_modules.append(relative.as_posix())
-                  continue
-              if not target.exists():
-                  target.parent.mkdir(parents=True, exist_ok=True)
-                  shutil.copy2(item, target)
-                  copied += 1
-          print(f"Copied {copied} missing recovered plugin files.")
-          print(f"Skipped {len(skipped_engine_modules)} UnityEngine module files already supplied by the selected Unity editor.")
-          PY
           SCRIPT_COUNT="$(find "$PROJECT/Assets/Scripts" -type f -name '*.cs' | wc -l)"
           PLUGIN_COUNT="$(find "$PROJECT/Assets/Plugins" -type f -name '*.dll' | wc -l)"
           if [ "$SCRIPT_COUNT" -lt 1000 ]; then
-            echo "Expected recovered Gang Beasts scripts; found only $SCRIPT_COUNT C# files."
+            echo "Expected the Android-matched recovered game scripts; found only $SCRIPT_COUNT C# files."
             exit 1
           fi
           if [ "$PLUGIN_COUNT" -lt 40 ]; then
-            echo "Expected recovered managed plugins; found only $PLUGIN_COUNT DLLs."
+            echo "Expected the Android-matched managed plugins; found only $PLUGIN_COUNT DLLs."
             exit 1
           fi
-          echo "Merged $SCRIPT_COUNT recovered C# scripts and $PLUGIN_COUNT managed plugin DLLs into $PROJECT."
+          echo "Using only the Android-matched Unity export: $SCRIPT_COUNT C# scripts and $PLUGIN_COUNT managed plugin DLLs."
+          echo "No files from the older top-level Assets/Scripts or Assets/Plugins export will be merged."
 
       - name: Validate recovered IL2CPP analysis inputs
         shell: bash
