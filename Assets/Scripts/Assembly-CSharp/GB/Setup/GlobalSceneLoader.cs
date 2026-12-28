@@ -534,6 +534,13 @@ namespace GB.Setup
 			return null;
 		}
 
+		private void OnDestroy()
+		{
+			if (Instance == this) Instance = null;
+			globalLoader = null;
+			menuLoader = null;
+		}
+
 		private bool IsBlocked()
 		{
 			return false;
