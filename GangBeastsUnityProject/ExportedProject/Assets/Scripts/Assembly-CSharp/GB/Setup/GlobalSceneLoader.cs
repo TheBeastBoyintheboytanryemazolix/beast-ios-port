@@ -536,10 +536,116 @@ namespace GB.Setup
 			if (Instance != null) Instance.UnregisterPostAsyncLoadingActivatorInternal(activator);
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadGlobal_003Ed__48))]
 		private IEnumerator LoadGlobal()
 		{
-			return null;
+			_needsToReload = false;
+
+			if (_downloader == null)
+			{
+				_downloader = ScriptableObject.CreateInstance<AssetsDownloader>();
+			}
+			_downloader.LoadingBar = _loadBar;
+			_downloader.Reset();
+
+			// Collect the top-level Addressables keys before starting downloads.
+			if (_resourceList != null)
+			{
+				for (int i = 0; i < _resourceList.Count; i++)
+				{
+					ResourceCache cache = _resourceList[i];
+					if (cache != null && cache.AssetsCache != null)
+					{
+						_downloader.Assets.Add(cache.AssetsCache);
+					}
+				}
+			}
+
+			if (_resourceItemsList != null)
+			{
+				for (int i = 0; i < _resourceItemsList.Count; i++)
+				{
+					ResourceObject item = _resourceItemsList[i];
+					if (item != null && item.AssetsCache != null)
+					{
+						_downloader.Assets.Add(item.AssetsCache);
+					}
+				}
+			}
+
+			if (_loadBar != null) _loadBar.UpdateLoad(0);
+			yield return _downloader.Download(0, 50);
+
+			int total = (_resourceList != null ? _resourceList.Count : 0) +
+				(_resourceItemsList != null ? _resourceItemsList.Count : 0);
+			int completed = 0;
+
+			Action markComplete = () =>
+			{
+				completed++;
+				if (_loadBar != null && total > 0)
+				{
+					_loadBar.UpdateLoad(50 + Mathf.Min(50, completed * 50 / total));
+				}
+			};
+
+			if (_resourceList != null)
+			{
+				for (int i = 0; i < _resourceList.Count; i++)
+				{
+					ResourceCache cache = _resourceList[i];
+					if (cache == null)
+					{
+						markComplete();
+						continue;
+					}
+					cache.LoadData(markComplete);
+				}
+			}
+
+			if (_resourceItemsList != null)
+			{
+				for (int i = 0; i < _resourceItemsList.Count; i++)
+				{
+					ResourceObject item = _resourceItemsList[i];
+					if (item == null)
+					{
+						markComplete();
+						continue;
+					}
+					item.LoadData(markComplete);
+				}
+			}
+
+			while (completed < total || GB.Core.Resources.Loading())
+			{
+				yield return null;
+			}
+
+			if (_resourceList != null)
+			{
+				for (int i = 0; i < _resourceList.Count; i++)
+				{
+					ResourceCache cache = _resourceList[i];
+					if (cache != null && cache.Status != AsyncOperationStatus.Succeeded)
+					{
+						_needsToReload = true;
+					}
+				}
+			}
+
+			if (_resourceItemsList != null)
+			{
+				for (int i = 0; i < _resourceItemsList.Count; i++)
+				{
+					ResourceObject item = _resourceItemsList[i];
+					if (item != null && item.Status != AsyncOperationStatus.Succeeded)
+					{
+						_needsToReload = true;
+					}
+				}
+			}
+
+			if (_loadBar != null) _loadBar.UpdateLoad(100);
 		}
 
 		[IteratorStateMachine(typeof(_003CLoadAsyncResources_003Ed__49))]
