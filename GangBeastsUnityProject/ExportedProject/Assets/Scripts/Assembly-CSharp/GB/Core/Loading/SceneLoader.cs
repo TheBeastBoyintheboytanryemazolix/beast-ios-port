@@ -240,7 +240,7 @@ namespace GB.Core.Loading
 			if (cachedSceneData != null)
 			{
 				_sceneData = cachedSceneData;
-				task.LoadScene(cachedSceneData.SceneRef, key);
+				task.LoadScene(cachedSceneData, key);
 			}
 			else
 			{
