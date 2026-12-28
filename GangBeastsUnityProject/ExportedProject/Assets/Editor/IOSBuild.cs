@@ -1,0 +1,154 @@
+using System;
+using System.IO;
+using System.Linq;
+using UnityEditor;
+using UnityEditor.Build.Reporting;
+using UnityEditor.Compilation;
+using System.Reflection;
+using UnityEngine;
+
+namespace GangBeasts.CI
+{
+    /// <summary>
+    /// Builds the iOS Xcode project after URP package resources have been
+    /// imported synchronously. AssetRipper-recovered projects can trigger
+    /// URP's global-settings postprocessor before package assets are ready.
+    /// </summary>
+    public static class IOSBuild
+    {
+        public static void Build()
+        {
+            try
+            {
+                // Unity has already completed the initial project import before GameCI
+                // invokes this method. Do not force a second refresh or reimport URP
+                // package assets here: failed package resource loads can invalidate
+                // AssetDatabase artifact versions and create repeated import attempts.
+                EditorUserSettings.desiredImportWorkerCount = 1;
+                EditorUserSettings.standbyImportWorkerCount = 1;
+
+                Debug.Log("[GangBeasts CI] Using the completed GameCI project import; starting iOS build.");
+                
+                var scenes = EditorBuildSettings.scenes
+                    .Where(scene => scene.enabled)
+                    .Select(scene => scene.path)
+                    .ToArray();
+
+                if (scenes.Length == 0)
+                    throw new InvalidOperationException("No enabled scenes are configured in EditorBuildSettings.asset.");
+
+                PlayerSettings.productName = "Gang Beasts";
+
+                // The recovered Android project has empty per-platform PlayerSettings
+                // maps (scriptingBackend/platformArchitecture). Explicitly configure
+                // iOS before BuildPlayer so IL2CPP receives a valid target backend
+                // and architecture instead of emitting an empty entry-assembly option.
+#pragma warning disable 0618
+                PlayerSettings.SetScriptingBackend(BuildTargetGroup.iOS, ScriptingImplementation.IL2CPP);
+                PlayerSettings.SetArchitecture(BuildTargetGroup.iOS, 1);
+                PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
+                PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
+
+                // This recovered Android PlayerSettings file enabled Dedicated Server
+                // optimizations. That mode is not appropriate for the iOS client.
+                PlayerSettings.dedicatedServerOptimizations = false;
+
+                // Do not inject internal IL2CPP command-line switches here. Unity's
+                // SetAdditionalIl2CppArgs API is intended for C++ compiler arguments;
+                // overriding --entry-assembly-name bypasses Unity's assembly selection.
+                PlayerSettings.SetAdditionalIl2CppArgs(string.Empty);
+                Debug.Log("[GangBeasts CI] Dedicated Server optimizations: " +
+                          PlayerSettings.dedicatedServerOptimizations);
+                Debug.Log("[GangBeasts CI] Additional IL2CPP arguments cleared: " +
+                          string.IsNullOrEmpty(PlayerSettings.GetAdditionalIl2CppArgs()));
+                Debug.Log("[GangBeasts CI] PlayerSettings additional IL2CPP args: " +
+                          (PlayerSettings.GetAdditionalIl2CppArgs() ?? "<null>"));
+                Debug.Log("[GangBeasts CI] IL2CPP_ADDITIONAL_ARGS environment: " +
+                          (Environment.GetEnvironmentVariable("IL2CPP_ADDITIONAL_ARGS") ?? "<unset>"));
+                try
+                {
+                    var getSwitch = typeof(Debug).GetMethod("GetDiagnosticSwitch",
+                        BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+                    var diagnosticSwitch = getSwitch == null ? null : getSwitch.Invoke(null, new object[] { "VMIl2CppAdditionalArgs" });
+                    object diagnosticValue = null;
+                    if (diagnosticSwitch != null)
+                    {
+                        var switchType = diagnosticSwitch.GetType();
+                        var valueProperty = switchType.GetProperty("value", BindingFlags.Public | BindingFlags.Instance);
+                        var valueField = switchType.GetField("value", BindingFlags.Public | BindingFlags.Instance);
+                        diagnosticValue = valueProperty != null ? valueProperty.GetValue(diagnosticSwitch) :
+                            valueField != null ? valueField.GetValue(diagnosticSwitch) : diagnosticSwitch;
+                    }
+                    Debug.Log("[GangBeasts CI] VMIl2CppAdditionalArgs diagnostic switch: " +
+                              (diagnosticValue == null ? "<unavailable>" : diagnosticValue.ToString()));
+                }
+                catch (Exception diagnosticException)
+                {
+                    Debug.LogWarning("[GangBeasts CI] Could not read VMIl2CppAdditionalArgs diagnostic switch: " +
+                                     diagnosticException.GetType().Name + ": " + diagnosticException.Message);
+                }
+
+                var playerAssemblies = CompilationPipeline.GetAssemblies(AssembliesType.Player);
+                Debug.Log("[GangBeasts CI] CompilationPipeline player assemblies: " + playerAssemblies.Length);
+                foreach (var assembly in playerAssemblies.OrderBy(item => item.name))
+                {
+                    Debug.Log("[GangBeasts CI] Player assembly: " + assembly.name +
+                              "; output=" + assembly.outputPath +
+                              "; flags=" + assembly.flags +
+                              "; source files=" + assembly.sourceFiles.Length);
+                    if (File.Exists(assembly.outputPath))
+                    {
+                        try
+                        {
+                            var identity = System.Reflection.AssemblyName.GetAssemblyName(assembly.outputPath);
+                            Debug.Log("[GangBeasts CI] Managed identity: " + identity.FullName +
+                                      "; file=" + assembly.outputPath);
+                        }
+                        catch (Exception identityException)
+                        {
+                            Debug.LogWarning("[GangBeasts CI] Could not read managed identity for " +
+                                             assembly.outputPath + ": " + identityException.Message);
+                        }
+                    }
+                }
+#pragma warning restore 0618
+                PlayerSettings.SetApplicationIdentifier(BuildTargetGroup.iOS, "com.coatsink.gangbeasts");
+                Debug.Log("[GangBeasts CI] iOS bundle identifier: " + PlayerSettings.GetApplicationIdentifier(BuildTargetGroup.iOS));
+                Debug.Log("[GangBeasts CI] iOS scripting backend: " +
+                          PlayerSettings.GetScriptingBackend(BuildTargetGroup.iOS) +
+                          "; architecture: " + PlayerSettings.GetArchitecture(BuildTargetGroup.iOS) +
+                          "; API: " + PlayerSettings.GetApiCompatibilityLevel(BuildTargetGroup.iOS));
+
+                var outputPath = Path.GetFullPath(Path.Combine("build", "iOS"));
+                Directory.CreateDirectory(outputPath);
+
+                Debug.Log("[GangBeasts CI] Building " + scenes.Length + " enabled scenes to " + outputPath);
+
+                var options = new BuildPlayerOptions
+                {
+                    scenes = scenes,
+                    locationPathName = outputPath,
+                    target = BuildTarget.iOS,
+                    options = BuildOptions.None
+                };
+
+                BuildReport report = BuildPipeline.BuildPlayer(options);
+                if (report == null || report.summary.result != BuildResult.Succeeded)
+                {
+                    var result = report == null ? "no BuildReport returned" : report.summary.result.ToString();
+                    throw new InvalidOperationException("Unity iOS Xcode export failed: " + result);
+                }
+
+                Debug.Log("[GangBeasts CI] iOS Xcode project exported successfully. Size: " +
+                          report.summary.totalSize + " bytes; duration: " + report.summary.totalTime);
+
+                EditorApplication.Exit(0);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception);
+                EditorApplication.Exit(1);
+            }
+        }
+    }
+}
