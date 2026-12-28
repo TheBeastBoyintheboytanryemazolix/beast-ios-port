@@ -3,7 +3,11 @@ import ghidra.app.decompiler.DecompInterface;
 import ghidra.app.decompiler.DecompileResults;
 import ghidra.app.decompiler.DecompileOptions;
 import ghidra.program.model.address.Address;
+import ghidra.program.model.address.AddressSet;
 import ghidra.program.model.listing.Function;
+import ghidra.program.model.listing.FunctionIterator;
+import ghidra.program.model.listing.FunctionManager;
+import ghidra.program.model.symbol.SourceType;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
@@ -55,7 +59,7 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
             return;
         }
 
-        Pattern row = Pattern.compile("^0x([0-9A-Fa-f]+)\\s+(.+)$");
+        Pattern row = Pattern.compile("^0x([0-9A-Fa-f]+)\\s+0x([0-9A-Fa-f]+)\\s+(.+)$");
         int attempted = 0;
         int succeeded = 0;
         int failed = 0;
@@ -65,28 +69,47 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
             out.println("Gang Beasts Android IL2CPP startup-path decompilation");
             out.println("Program: " + currentProgram.getName());
             out.println("Generated from exact Il2CppDumper method RVAs.");
+            out.println("Ghidra image base: " + currentProgram.getImageBase());
             out.println();
 
             String line;
             while ((line = in.readLine()) != null) {
                 Matcher match = row.matcher(line.trim());
                 if (!match.matches()) continue;
-                String name = match.group(2);
-                if (!wanted(name)) continue;
-
                 long offset;
+                long stop;
                 try {
                     offset = Long.parseUnsignedLong(match.group(1), 16);
+                    stop = Long.parseUnsignedLong(match.group(2), 16);
                 } catch (NumberFormatException ex) {
                     continue;
                 }
-
-                Address entry = toAddr(offset);
-                Function function = getFunctionAt(entry);
-                if (function == null) {
-                    disassemble(entry);
-                    function = createFunction(entry, safeName(name));
+                String name = match.group(3);
+                if (!wanted(name)) continue;
+                if (stop <= offset) {
+                    printerr("Invalid method range for " + name);
+                    failed++;
+                    continue;
                 }
+
+                Address entry = currentProgram.getImageBase().add(offset);
+                Address end = entry.add(stop - offset - 1);
+                AddressSet body = new AddressSet(entry, end);
+                FunctionManager manager = currentProgram.getFunctionManager();
+
+                // Replace overlapping auto-analysis functions with the exact
+                // method extent reported by Il2CppDumper.
+                java.util.List<Address> overlapping = new java.util.ArrayList<>();
+                FunctionIterator functions = manager.getFunctions(true);
+                while (functions.hasNext()) {
+                    Function existing = functions.next();
+                    if (body.contains(existing.getEntryPoint()) || existing.getBody().intersects(body))
+                        overlapping.add(existing.getEntryPoint());
+                }
+                for (Address address : overlapping) manager.removeFunction(address);
+                disassemble(entry);
+                Function function = manager.createFunction(
+                    safeName(name), currentProgram.getGlobalNamespace(), entry, body, SourceType.USER_DEFINED);
 
                 attempted++;
                 out.println();
