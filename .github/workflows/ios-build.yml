@@ -9,9 +9,7 @@ on:
       - '.github/workflows/ios-build.yml'
       - 'GangBeastsUnityProject/ExportedProject/**'
       - 'GangBeastsUnityProject/AuxiliaryFiles/**'
-      - 'Assets/Scripts/**'
-      - 'Assets/Plugins/**'
-      - 'Assets/Editor/**'
+      - 'tools/normalize_il2cpp_sources.py'
 
 concurrency:
   group: gang-beasts-ios-${{ github.ref }}
@@ -54,6 +52,12 @@ jobs:
           test -f "$PROJECT/ProjectSettings/EditorBuildSettings.asset"
           test -d "$PROJECT/Assets/Plugins"
           echo "Verified Unity 2021.3.45f2 project at $PROJECT"
+
+      - name: Normalize duplicate IL2CPP-exported C# declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/normalize_il2cpp_sources.py GangBeastsUnityProject/ExportedProject
 
       - name: Validate Android-matched Unity scripts and plugins without mixing exports
         shell: bash
