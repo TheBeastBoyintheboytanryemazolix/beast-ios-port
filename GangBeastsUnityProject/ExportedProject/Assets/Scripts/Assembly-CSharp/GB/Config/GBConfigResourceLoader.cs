@@ -57,23 +57,19 @@ namespace GB.Config
 
 		private static void LoadData()
 		{
-			if (_configData != null)
-			{
-				return;
-			}
+			if (_configData != null) return;
 
-			object data;
-			ICompleteTracker tracker = GB.Core.Resources.Load<GBConfigData>(CONFIG_TAG, out data, OnConfigLoaded);
-			_configData = data as GBConfigData;
+			// GBConfig is an entry in the shared Core-Data AddressableDataCache,
+			// not a top-level Addressables address. The native loader reads the
+			// already-loaded cache through Global.Resources.
+			Global global = Global.Instance;
+			if (global == null || global.Resources == null) return;
+			if (global.Resources.Loading || global.Resources.Status == AsyncOperationStatus.None) return;
 
-			if (tracker == null)
+			_configData = global.Resources.GetData<GBConfigData>(CONFIG_TAG);
+			if (_configData == null)
 			{
-				Debug.LogError("Error: Couldn't load GBConfig resource");
-			}
-			else if (tracker.IsDone && tracker.Status != AsyncOperationStatus.Succeeded)
-			{
-				_configData = null;
-				Debug.LogError("Error: Couldn't load GBConfig resource");
+				Debug.LogError("Error: Couldn't load GBConfig resource from Core-Data.");
 			}
 		}
 
