@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Repair duplicate declarations emitted by the recovered IL2CPP C# exporter.
 
-Only source files under the selected Unity project's Assets/Scripts/Assembly-CSharp
-are touched. Assets, packages, project settings, metadata GUIDs, and scenes are
-left intact.
+Only the selected Unity project's Assembly-CSharp source files are modified.
+Unity assets, .meta GUIDs, scenes, Packages and ProjectSettings are untouched.
 """
 from pathlib import Path
 import re
@@ -65,14 +64,11 @@ def remove_trailing_attributes(output):
     while output and (
         not output[-1].strip()
         or output[-1].lstrip().startswith("[")
-        or output[-1].lstrip().startswith("//")
     ):
         output.pop()
 
-def normalize_source(text):
-    lines = text.splitlines(keepends=True)
-    # IteratorStateMachineAttribute is not AllowMultiple. Some dump versions
-    # emit two generated state-machine names for one method; keep the first.
+def normalize_source(source):
+    lines = source.splitlines(keepends=True)
     deduped = []
     iterator_attribute_seen = False
     for line in lines:
@@ -90,6 +86,7 @@ def normalize_source(text):
     depth = 0
     lexical_state = "code"
     skip_until_depth = None
+    pending_type = None
     stats = {"fields": 0, "methods": 0, "nested_types": 0, "iterator_attributes": len(lines) - len(deduped)}
 
     for line in deduped:
@@ -107,30 +104,49 @@ def normalize_source(text):
             scopes.pop()
 
         type_match = TYPE_RE.match(line)
-        if type_match and "{" in line:
-            type_name = type_match.group(1)
+        if type_match and pending_type is None:
+            pending_type = {
+                "name": type_match.group(1),
+                "start": len(output),
+                "header_depth": before,
+            }
+
+        # ILSpy usually puts a class opening brace on the following line.
+        # Keep the pending header, then open the scope when its brace appears.
+        if pending_type is not None and before == pending_type["header_depth"] and "{" in line:
+            name = pending_type["name"]
+            start = pending_type["start"]
             parent = scopes[-1] if scopes and before == scopes[-1]["body_depth"] else None
-            if parent and type_name in parent["nested_types"]:
-                remove_trailing_attributes(output)
+            if parent and name in parent["nested_types"]:
+                del output[start:]
                 depth += delta
                 lexical_state = next_state
                 if depth > before:
                     skip_until_depth = before
                 stats["nested_types"] += 1
+                pending_type = None
                 continue
+
             if parent:
-                parent["nested_types"].add(type_name)
+                parent["nested_types"].add(name)
             output.append(line)
             depth += delta
             lexical_state = next_state
             if depth > before:
                 scopes.append({
-                    "name": type_name,
+                    "name": name,
                     "body_depth": depth,
                     "fields": set(),
                     "methods": set(),
                     "nested_types": set(),
                 })
+            pending_type = None
+            continue
+
+        if pending_type is not None:
+            output.append(line)
+            depth += delta
+            lexical_state = next_state
             continue
 
         if scopes and before == scopes[-1]["body_depth"]:
@@ -177,8 +193,6 @@ def main():
         for key, value in stats.items():
             totals[key] += value
 
-    # This exporter emitted the same global Burst initializer into two files.
-    # Keep the first file and preserve the duplicate source as a disabled file.
     duplicate_initializer = ROOT / "-BurstDirectCallInitializer.cs"
     if duplicate_initializer.is_file():
         source = duplicate_initializer.read_text(encoding="utf-8", errors="replace")
@@ -186,8 +200,6 @@ def main():
             duplicate_initializer.write_text("#if false\n" + source + "\n#endif\n", encoding="utf-8")
             changed_files += 1
 
-    # These attributes are private implementation details of Burst/DOTS and
-    # inaccessible to this recovered game's Assembly-CSharp compilation.
     assembly_info = ROOT / "Properties/AssemblyInfo.cs"
     if assembly_info.is_file():
         source = assembly_info.read_text(encoding="utf-8", errors="replace")
