@@ -1,0 +1,92 @@
+name: Validate reconstructed Gang Beasts startup code
+
+on:
+  push:
+    branches:
+      - reverse-engineering/addressable-cache
+    paths:
+      - 'GangBeastsUnityProject/ExportedProject/Assets/Scripts/**'
+      - '.github/workflows/validate-reconstruction.yml'
+      - 'tools/normalize_il2cpp_sources.py'
+  workflow_dispatch:
+
+concurrency:
+  group: gang-beasts-reconstruction-validation
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  unity-ios-compile:
+    name: Unity 2021.3.45f2 iOS compile validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out selected project
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Normalize recovered IL2CPP C# declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/normalize_il2cpp_sources.py GangBeastsUnityProject/ExportedProject
+
+      - name: Verify Unity project and managed plugin inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="GangBeastsUnityProject/ExportedProject"
+          grep -Fxq 'm_EditorVersion: 2021.3.45f2' "$PROJECT/ProjectSettings/ProjectVersion.txt"
+          test -f "$PROJECT/Assets/Plugins/Unity.Addressables.dll"
+          test -f "$PROJECT/Assets/Plugins/Unity.ResourceManager.dll"
+          test -f "$PROJECT/Assets/Scripts/Assembly-CSharp/GB/Data/Loading/AddressableDataCache.cs"
+          test -f "$PROJECT/Assets/Scripts/Assembly-CSharp/GB/Data/Loading/ResourceCache.cs"
+          echo "Selected export and reconstructed cache sources verified."
+
+      - name: Extract Unity Personal serial
+        id: unity-license
+        shell: bash
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, os
+          license_text = os.environ.get("UNITY_LICENSE", "")
+          start = '<DeveloperData Value="'
+          end = '"/>'
+          i = license_text.find(start)
+          if i < 0:
+              raise SystemExit("UNITY_LICENSE is not a complete raw Unity Personal .ulf file.")
+          i += len(start)
+          j = license_text.find(end, i)
+          if j < 0:
+              raise SystemExit("UNITY_LICENSE DeveloperData field is truncated.")
+          serial = base64.b64decode(license_text[i:j], validate=True)[4:].decode("ascii")
+          if len(serial) != 27 or not serial.startswith("F"):
+              raise SystemExit("Unity Personal serial has an unexpected format.")
+          print(f"::add-mask::{serial}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"unity_serial={serial}\n")
+          PY
+
+      - name: Compile and export iOS player
+        uses: game-ci/unity-builder@v6
+        env:
+          UNITY_SERIAL: ${{ steps.unity-license.outputs.unity_serial }}
+          UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+          UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+          GAME_CI_UNITY_SETTINGS_STRICT: 'true'
+          GAME_CI_UNITY_SETTINGS: |
+            EditorUserSettings.desiredImportWorkerCount = 1
+            EditorUserSettings.standbyImportWorkerCount = 1
+        with:
+          projectPath: ./GangBeastsUnityProject/ExportedProject
+          unityVersion: 2021.3.45f2
+          targetPlatform: iOS
+          buildMethod: GangBeasts.CI.IOSBuild.Build
+          customParameters: -job-worker-count 2 -disable-assembly-updater Unity.InputSystem.dll
+          allowDirtyBuild: true
