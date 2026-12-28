@@ -301,30 +301,34 @@ namespace GB.Core.Loading
 
 		public void BeginAsyncLoading()
 		{
+			// Native SceneLoader starts the scene-list and default-scene requests
+			// during the same BeginAsyncLoading call. GlobalSceneLoader invokes
+			// each async loader once, then polls both completion flags.
 			if (_sceneList == null && !_isSceneListLoading && !_sceneListFailed && _sceneDataRef != null)
 			{
 				_isSceneListLoading = true;
-				object data;
-				ICompleteTracker tracker = GB.Core.Resources.LoadLoadedAsset(
-					_sceneDataRef, _sceneDataRef.RuntimeKey.ToString(), out data, OnSceneListComplete);
-				_sceneList = data as IDataCache;
-				if (tracker == null)
+				object sceneListData;
+				ICompleteTracker sceneListTracker = GB.Core.Resources.LoadLoadedAsset(
+					_sceneDataRef, _sceneDataRef.RuntimeKey.ToString(), out sceneListData, OnSceneListComplete);
+				_sceneList = sceneListData as IDataCache;
+				if (sceneListTracker == null)
 				{
 					_isSceneListLoading = false;
+					_sceneListFailed = _sceneList == null;
 				}
-				return;
 			}
 
-			if (_sceneList != null && _defaultSceneData == null && !_isDefaultSceneLoading && !_defaultSceneFailed && _defaultSceneRef != null)
+			if (_defaultSceneData == null && !_isDefaultSceneLoading && !_defaultSceneFailed && _defaultSceneRef != null)
 			{
 				_isDefaultSceneLoading = true;
-				object data;
-				ICompleteTracker tracker = GB.Core.Resources.LoadLoadedAsset(
-					_defaultSceneRef, _defaultSceneRef.RuntimeKey.ToString(), out data, OnDefaultSceneComplete);
-				_defaultSceneData = data as SceneData;
-				if (tracker == null)
+				object defaultSceneData;
+				ICompleteTracker defaultSceneTracker = GB.Core.Resources.LoadLoadedAsset(
+					_defaultSceneRef, _defaultSceneRef.RuntimeKey.ToString(), out defaultSceneData, OnDefaultSceneComplete);
+				_defaultSceneData = defaultSceneData as SceneData;
+				if (defaultSceneTracker == null)
 				{
 					_isDefaultSceneLoading = false;
+					_defaultSceneFailed = _defaultSceneData == null;
 				}
 			}
 		}
