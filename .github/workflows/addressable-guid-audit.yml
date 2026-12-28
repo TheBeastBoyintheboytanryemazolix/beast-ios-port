@@ -54,7 +54,7 @@ jobs:
             echo "No GUID changes to commit."
           else
             git commit -m "Repair AssetRipper Addressables GUID references"
-            git push origin HEAD:main
+            git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
 
       - name: Upload GUID audit report
