@@ -11,6 +11,10 @@ namespace GB.Data.Loading
 
 		public IDataCache Cache => _resource != null ? _resource.Cache : null;
 
+		public bool Loading => _resource != null && _resource.Loading();
+
+		public AsyncOperationStatus Status => _resource != null ? _resource.Status : AsyncOperationStatus.Failed;
+
 		public AssetReference this[int index] => _resource != null ? _resource[index] : null;
 
 		public AssetReference this[string key] => _resource != null ? _resource[key] : null;
