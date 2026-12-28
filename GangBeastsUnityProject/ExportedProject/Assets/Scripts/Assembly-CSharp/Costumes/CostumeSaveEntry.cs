@@ -122,7 +122,7 @@ namespace Costumes
 			if (B == null) return false;
 			if (A.Version != B.Version || !string.Equals(A.Name, B.Name, StringComparison.Ordinal) ||
 				!string.Equals(A.Voice, B.Voice, StringComparison.Ordinal) ||
-				!CostumeSaveEntryStruct.CostumeCloudDataStruct.Equal(A.CloudData, B.CloudData)) return false;
+				!CostumeSaveEntryStruct.CostumeCloudDataStruct.Equal(A.CloudData, new CostumeSaveEntryStruct.CostumeCloudDataStruct(B.CloudData))) return false;
 			CostumeSaveItem[] items = A.CostumeSaveItems ?? new CostumeSaveItem[0];
 			List<CostumeSaveItem> other = B.CostumeSaveItemList ?? new List<CostumeSaveItem>();
 			if (items.Length != other.Count) return false;
