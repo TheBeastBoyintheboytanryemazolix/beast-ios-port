@@ -39,6 +39,7 @@ classes = [
     "SceneLoader",
     "SceneData",
     "SpawnList",
+    "NetObjectRegistery",
     "WavesData",
     "RumbleData",
     "FootballData",
