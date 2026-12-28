@@ -15,10 +15,10 @@ classes = [
     "GlobalSceneLoader.<LoadMenu>d__50",
     "GlobalSceneLoader.<DisplaySplashScreen>d__52",
     "StartupLoader",
-    "StartupLoader.<ReadyChecker>d__13",
+    "StartupLoader._003CReadyChecker_003Ed__13",
     "StartupLoader.<ReadyChecker>d__14",
     "GlobalManager",
-    "GlobalManager.<LoadAudioLevelsRoutine>d__27",
+    "GlobalManager._003CLoadAudioLevelsRoutine_003Ed__27",
     "Bootstrapper",
     "PlatformBootstrapper",
     "DeviceBootstrapper",
@@ -39,7 +39,11 @@ classes = [
 ]
 
 def class_body(name):
-    match = re.search(r"(?m)^class\s+" + re.escape(name) + r"\b[^\n]*\n\{", dump)
+    header = re.compile(
+        r"(?m)^[ \\t]*(?:(?:public|private|protected|internal|static|sealed|abstract|partial)\\s+)*class\\s+"
+        + re.escape(name) + r"(?=[\\s:<])"
+    )
+    match = header.search(dump)
     if not match:
         return None
     start = dump.find("{", match.start())
@@ -53,20 +57,19 @@ def class_body(name):
                 return dump[start + 1:pos]
     return None
 
-# Every method entry is used to estimate a safe disassembly window.
 all_rvas = sorted({int(x, 16) for x in re.findall(r"// RVA: 0x([0-9A-Fa-f]+)", dump)})
 entries = []
 for cls in classes:
     body = class_body(cls)
     if body is None:
         continue
-    pattern = re.compile(
-        r"(?m)// RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n\\s*([^\\n]+?\\([^;\\n]*\\)\\s*\\{\\s*\\})"
-    )
-    for match in pattern.finditer(body):
-        signature = match.group(2).split("(", 1)[0].strip()\n        method = signature.split()[-1]\n        entries.append((cls, method, int(match.group(1), 16)))
+    for match in re.finditer(r"(?m)// RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n[ \\t]*([^\\n]+)", body):
+        signature = match.group(2).strip()
+        if "(" not in signature or "{" not in signature or "}" not in signature:
+            continue
+        method = signature.split("(", 1)[0].split()[-1]
+        entries.append((cls, method, int(match.group(1), 16)))
 
-# Deduplicate aliases and retain the most informative type/method label.
 unique = {}
 for cls, method, rva in entries:
     unique.setdefault((method, rva), (cls, method, rva))
@@ -76,13 +79,13 @@ lines = [
     "Gang Beasts Android IL2CPP startup-path disassembly",
     f"Binary: {binary}",
     f"Metadata dump: {dump_path}",
-    "Addresses are ELF RVAs from Il2CppDumper; windows stop at the next known method entry or 0x300 bytes.",
+    "Addresses are ELF RVAs from Il2CppDumper; each window ends at the next known method entry or 0x300 bytes.",
     f"Selected methods found: {len(entries)}",
     "",
 ]
 for cls, method, rva in entries:
-    following = [x for x in all_rvas if x > rva]
-    stop = min(rva + 0x300, following[0] if following else rva + 0x300)
+    following = next((x for x in all_rvas if x > rva), rva + 0x300)
+    stop = min(rva + 0x300, following)
     if stop <= rva:
         stop = rva + 4
     cmd = [
@@ -90,9 +93,9 @@ for cls, method, rva in entries:
         f"--start-address=0x{rva:x}", f"--stop-address=0x{stop:x}", str(binary)
     ]
     result = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    lines.extend([f"\n{'=' * 88}", f"{cls}.{method}  RVA=0x{rva:x}  STOP=0x{stop:x}", "=" * 88])
-    lines.append(result.stdout.rstrip() if result.returncode == 0 else f"objdump failed ({result.returncode}):\n{result.stdout}")
+    lines.extend([f"\\n{'=' * 88}", f"{cls}.{method}  RVA=0x{rva:x}  STOP=0x{stop:x}", "=" * 88])
+    lines.append(result.stdout.rstrip() if result.returncode == 0 else f"objdump failed ({result.returncode}):\\n{result.stdout}")
 
 output_path.parent.mkdir(parents=True, exist_ok=True)
-output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+output_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
 print(f"Wrote {len(entries)} method disassemblies to {output_path}")
