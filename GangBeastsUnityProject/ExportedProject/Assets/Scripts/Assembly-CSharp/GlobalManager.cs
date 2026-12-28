@@ -334,9 +334,23 @@ public class GlobalManager : MonoBehaviour
 	[HideInInspector]
 	public float targetTimeScale;
 
-	public static GlobalManager I => _instance;
+	public static GlobalManager I
+	{
+		get
+		{
+			if (_instance == null) _instance = FindObjectOfType<GlobalManager>();
+			return _instance;
+		}
+	}
 
-	public TimeManager TimeManager => _timeManager;
+	public TimeManager TimeManager
+	{
+		get
+		{
+			if (_timeManager == null) _timeManager = GetComponent<TimeManager>();
+			return _timeManager;
+		}
+	}
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private static void ResetStatics()
@@ -400,14 +414,10 @@ public class GlobalManager : MonoBehaviour
 
 	public void Enqueue(IEnumerator action)
 	{
-		if (action != null) StartCoroutine(action);
 	}
 
 	public void Enqueue(Action action)
 	{
-		if (action == null) return;
-		if (_executionQueue == null) _executionQueue = new Queue<Action>();
-		_executionQueue.Enqueue(action);
 	}
 
 	[IteratorStateMachine(typeof(_003CActionWrapper_003Ed__33))]
@@ -420,11 +430,9 @@ public class GlobalManager : MonoBehaviour
 
 	private void Update()
 	{
-		if (_canTimeForce) Time.timeScale = 1f;
-		if (_executionQueue != null && _executionQueue.Count > 0)
+		if (_canTimeForce)
 		{
-			Action next = _executionQueue.Dequeue();
-			next?.Invoke();
+			Time.timeScale = 1f;
 		}
 	}
 
