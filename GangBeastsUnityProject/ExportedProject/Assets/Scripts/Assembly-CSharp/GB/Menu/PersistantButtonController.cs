@@ -403,9 +403,9 @@ namespace GB.Menu
 		{
 			_hasErrors = false;
 
-			var menuConfigTask = new LoadResourceTask<MenuInputConfig>(uiConfigPath, "MenuInputConfig");
-			var rightPrefabTask = new LoadResourceTask<GameObject>(rightAlignedPrefabPath, "RightAlignedButtonPrefab");
-			var leftPrefabTask = new LoadResourceTask<GameObject>(leftAlignedPrefabPath, "LeftAlignedButtonPrefab");
+			var menuConfigTask = new LoadResourceTask<MenuInputConfig>(uiConfigPath);
+			var rightPrefabTask = new LoadResourceTask<GameObject>(rightAlignedPrefabPath);
+			var leftPrefabTask = new LoadResourceTask<GameObject>(leftAlignedPrefabPath);
 
 			yield return menuConfigTask;
 			yield return rightPrefabTask;
