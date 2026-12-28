@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Repair duplicate declarations emitted by the recovered IL2CPP C# exporter.
+
+Only source files under the selected Unity project's Assets/Scripts/Assembly-CSharp
+are touched. Assets, packages, project settings, metadata GUIDs, and scenes are
+left intact.
+"""
+from pathlib import Path
+import re
+import sys
+
+PROJECT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("GangBeastsUnityProject/ExportedProject")
+ROOT = PROJECT / "Assets/Scripts/Assembly-CSharp"
+
+TYPE_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|internal|static|sealed|abstract|partial|unsafe|new)\s+)*"
+    r"(?:class|struct|interface|enum)\s+([@\w<>.,]+)"
+)
+FIELD_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|internal|static|readonly|volatile|const|new|unsafe|extern|event)\s+)+"
+    r"[\w@.<>,?\[\]\s]+\s+@?\w+\s*(?:=\s*[^;{}]*)?;\s*$"
+)
+METHOD_RE = re.compile(
+    r"^\s*(?:(?:public|private|protected|internal|static|virtual|override|abstract|sealed|extern|unsafe|new|async|partial)\s+)*"
+    r"(?:[\w@.<>,?\[\]]+\s+)+[@\w]+\s*\([^;{}]*\)\s*\{"
+)
+
+def brace_delta(line, state):
+    delta = 0
+    i = 0
+    while i < len(line):
+        ch = line[i]
+        nxt = line[i + 1] if i + 1 < len(line) else ""
+        if state == "block":
+            if ch == "*" and nxt == "/":
+                state = "code"
+                i += 2
+                continue
+        elif state in ("string", "char"):
+            quote = '"' if state == "string" else "'"
+            if ch == "\\":
+                i += 2
+                continue
+            if ch == quote:
+                state = "code"
+        else:
+            if ch == "/" and nxt == "/":
+                break
+            if ch == "/" and nxt == "*":
+                state = "block"
+                i += 2
+                continue
+            if ch == '"':
+                state = "string"
+            elif ch == "'":
+                state = "char"
+            elif ch == "{":
+                delta += 1
+            elif ch == "}":
+                delta -= 1
+        i += 1
+    return delta, state
+
+def remove_trailing_attributes(output):
+    while output and (
+        not output[-1].strip()
+        or output[-1].lstrip().startswith("[")
+        or output[-1].lstrip().startswith("//")
+    ):
+        output.pop()
+
+def normalize_source(text):
+    lines = text.splitlines(keepends=True)
+    # IteratorStateMachineAttribute is not AllowMultiple. Some dump versions
+    # emit two generated state-machine names for one method; keep the first.
+    deduped = []
+    iterator_attribute_seen = False
+    for line in lines:
+        stripped = line.strip()
+        if "[IteratorStateMachine(" in line:
+            if iterator_attribute_seen:
+                continue
+            iterator_attribute_seen = True
+        elif stripped and not stripped.startswith("[") and not stripped.startswith("//"):
+            iterator_attribute_seen = False
+        deduped.append(line)
+
+    output = []
+    scopes = []
+    depth = 0
+    lexical_state = "code"
+    skip_until_depth = None
+    stats = {"fields": 0, "methods": 0, "nested_types": 0, "iterator_attributes": len(lines) - len(deduped)}
+
+    for line in deduped:
+        delta, next_state = brace_delta(line, lexical_state)
+        before = depth
+
+        if skip_until_depth is not None:
+            depth += delta
+            lexical_state = next_state
+            if depth <= skip_until_depth:
+                skip_until_depth = None
+            continue
+
+        while scopes and before < scopes[-1]["body_depth"]:
+            scopes.pop()
+
+        type_match = TYPE_RE.match(line)
+        if type_match and "{" in line:
+            type_name = type_match.group(1)
+            parent = scopes[-1] if scopes and before == scopes[-1]["body_depth"] else None
+            if parent and type_name in parent["nested_types"]:
+                remove_trailing_attributes(output)
+                depth += delta
+                lexical_state = next_state
+                if depth > before:
+                    skip_until_depth = before
+                stats["nested_types"] += 1
+                continue
+            if parent:
+                parent["nested_types"].add(type_name)
+            output.append(line)
+            depth += delta
+            lexical_state = next_state
+            if depth > before:
+                scopes.append({
+                    "name": type_name,
+                    "body_depth": depth,
+                    "fields": set(),
+                    "methods": set(),
+                    "nested_types": set(),
+                })
+            continue
+
+        if scopes and before == scopes[-1]["body_depth"]:
+            scope = scopes[-1]
+            if FIELD_RE.match(line):
+                signature = " ".join(line.strip().split())
+                if signature in scope["fields"]:
+                    remove_trailing_attributes(output)
+                    stats["fields"] += 1
+                    depth += delta
+                    lexical_state = next_state
+                    continue
+                scope["fields"].add(signature)
+            elif METHOD_RE.match(line):
+                signature = " ".join(line.split("{", 1)[0].strip().split())
+                if signature in scope["methods"]:
+                    remove_trailing_attributes(output)
+                    stats["methods"] += 1
+                    depth += delta
+                    lexical_state = next_state
+                    if depth > before:
+                        skip_until_depth = before
+                    continue
+                scope["methods"].add(signature)
+
+        output.append(line)
+        depth += delta
+        lexical_state = next_state
+
+    return "".join(output), stats
+
+def main():
+    if not ROOT.is_dir():
+        raise SystemExit(f"Selected Unity script directory does not exist: {ROOT}")
+
+    changed_files = 0
+    totals = {"fields": 0, "methods": 0, "nested_types": 0, "iterator_attributes": 0}
+    for path in sorted(ROOT.rglob("*.cs")):
+        original = path.read_text(encoding="utf-8", errors="replace")
+        normalized, stats = normalize_source(original)
+        if normalized != original:
+            path.write_text(normalized, encoding="utf-8")
+            changed_files += 1
+        for key, value in stats.items():
+            totals[key] += value
+
+    # This exporter emitted the same global Burst initializer into two files.
+    # Keep the first file and preserve the duplicate source as a disabled file.
+    duplicate_initializer = ROOT / "-BurstDirectCallInitializer.cs"
+    if duplicate_initializer.is_file():
+        source = duplicate_initializer.read_text(encoding="utf-8", errors="replace")
+        if not source.lstrip().startswith("#if false"):
+            duplicate_initializer.write_text("#if false\n" + source + "\n#endif\n", encoding="utf-8")
+            changed_files += 1
+
+    # These attributes are private implementation details of Burst/DOTS and
+    # inaccessible to this recovered game's Assembly-CSharp compilation.
+    assembly_info = ROOT / "Properties/AssemblyInfo.cs"
+    if assembly_info.is_file():
+        source = assembly_info.read_text(encoding="utf-8", errors="replace")
+        cleaned = re.sub(
+            r"(?m)^\s*\[assembly:\s*BurstCompiler\.StaticTypeReinit\([^\n]*\)\]\s*\n",
+            "",
+            source,
+        )
+        if cleaned != source:
+            assembly_info.write_text(cleaned, encoding="utf-8")
+            changed_files += 1
+
+    job_registration = ROOT / "__JobReflectionRegistrationOutput__612557304.cs"
+    if job_registration.is_file():
+        source = job_registration.read_text(encoding="utf-8", errors="replace")
+        cleaned = re.sub(r"(?m)^\s*\[Unity\.Jobs\.DOTSCompilerGenerated\]\s*\n", "", source)
+        if cleaned != source:
+            job_registration.write_text(cleaned, encoding="utf-8")
+            changed_files += 1
+
+    print(f"Normalized {changed_files} C# files under {ROOT}")
+    print(
+        "Removed duplicate declarations: "
+        f"{totals['fields']} fields, {totals['methods']} methods, "
+        f"{totals['nested_types']} nested types, "
+        f"{totals['iterator_attributes']} iterator attributes."
+    )
+
+if __name__ == "__main__":
+    main()
