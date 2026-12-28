@@ -8,6 +8,8 @@ assets, packages, project settings, or any files outside ExportedProject/Assets.
 """
 from __future__ import annotations
 
+# This script is intentionally limited to the selected ExportedProject/Assets tree.
+
 import argparse
 import collections
 import re
