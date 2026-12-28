@@ -826,6 +826,11 @@ namespace GB.Setup
 				yield break;
 			}
 
+			// The native menu path holds the second splash until the menu scene
+			// has reached Addressables' activation-ready threshold.
+			yield return DisplaySplashScreen(1, () =>
+				menuLoader != null && menuLoader.Loading && menuLoader.PercentComplete() < 0.9f);
+
 			while (menuLoader.Status == AsyncOperationStatus.None || menuLoader.Loading)
 			{
 				yield return null;
