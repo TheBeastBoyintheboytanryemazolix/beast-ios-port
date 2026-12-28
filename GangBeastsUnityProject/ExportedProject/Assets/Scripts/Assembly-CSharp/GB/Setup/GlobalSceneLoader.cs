@@ -783,8 +783,9 @@ namespace GB.Setup
 
 						if (!loader.HasFinishedAsyncLoading())
 						{
+							// BeginAsyncLoading is a one-shot start operation. Native
+							// LoadAsyncResources starts every loader once, then polls.
 							waitingOnLoaders = true;
-							loader.BeginAsyncLoading();
 						}
 					}
 				}
