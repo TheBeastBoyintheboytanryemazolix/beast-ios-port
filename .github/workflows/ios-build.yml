@@ -65,7 +65,7 @@ jobs:
                   raise SystemExit(f"Required recovered IL2CPP input is missing: {path}")
 
           elf = native.read_bytes()[:20]
-          if len(elf) != 20 or elf[:4] != b"\\x7fELF":
+          if len(elf) != 20 or elf[:4] != b"\x7fELF":
               raise SystemExit(f"{native} is not an ELF shared object")
           elf_class, elf_data = elf[4], elf[5]
           machine = struct.unpack_from("<H", elf, 18)[0] if elf_data == 1 else None
