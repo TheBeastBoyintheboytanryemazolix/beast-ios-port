@@ -29,13 +29,9 @@ namespace GB.Data.Loading
 
 		public int Count => _cache != null ? _cache.Count : 0;
 
-		public AsyncOperationStatus Status => _loadProgress != null
-			? _loadProgress.Status
-			: _status;
+		public AsyncOperationStatus Status => _status;
 
-		public bool IsDone => _loadProgress != null
-			? _loadProgress.IsDone
-			: (!_loading && _status != AsyncOperationStatus.None);
+		public bool IsDone => _status != AsyncOperationStatus.None;
 
 		public AssetReference this[int index]
 		{
@@ -57,7 +53,7 @@ namespace GB.Data.Loading
 
 		public bool Loading()
 		{
-			return _loading || (_loadProgress != null && !_loadProgress.IsDone);
+			return _loading;
 		}
 
 		private void EnsureLoaded()
