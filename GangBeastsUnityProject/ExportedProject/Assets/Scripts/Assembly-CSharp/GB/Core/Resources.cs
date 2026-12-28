@@ -45,7 +45,7 @@ namespace GB.Core
 
 			protected abstract AsyncOperationHandle Load();
 
-			protected virtual void Unload()
+			internal virtual void Unload()
 			{
 				if (_loadHandle.IsValid())
 				{
@@ -83,7 +83,11 @@ namespace GB.Core
 					if (!_loadHandle.IsValid())
 					{
 						_finishedLoading = AsyncOperationStatus.Failed;
-						OnLoadedFinished(default(AsyncOperationHandle));
+						OnLoaded callback = itemLoaded;
+						itemLoaded = null;
+						if (callback != null) callback(_finishedLoading, Reference, null);
+						Action<LoadItem> done = completed;
+						if (done != null) done(this);
 						return;
 					}
 
@@ -154,7 +158,7 @@ namespace GB.Core
 				base.OnLoadedFinished(operation);
 			}
 
-			protected override void Unload()
+			internal override void Unload()
 			{
 				if (Result is ILoadedAsset loadedAsset)
 				{
