@@ -210,8 +210,59 @@ namespace GangBeasts.CI
                 }
 
                 entry.SetLabel("Costume", true, true);
-                entry.SetLabel("CostumeDatabase", true, true);
-                entry.SetLabel("CostumeBundleDatabase", true, true);
+            }
+
+            // Each CostumeObject serializes AssetReferenceGameObject entries in
+            // its CostumeItems array. The native ActorCostume loader resolves
+            // those referenced prefabs through the separate "CostumeItem" label.
+            var costumeItemGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string costumeGuid in costumeGuids)
+            {
+                string costumePath = AssetDatabase.GUIDToAssetPath(costumeGuid);
+                if (string.IsNullOrEmpty(costumePath))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    string yaml = File.ReadAllText(Path.GetFullPath(costumePath));
+                    MatchCollection itemReferences = AssetReferenceGuid.Matches(yaml);
+                    foreach (Match match in itemReferences)
+                    {
+                        string itemGuid = match.Groups[1].Value.ToLowerInvariant();
+                        if (!string.Equals(itemGuid, costumeGuid, StringComparison.OrdinalIgnoreCase))
+                        {
+                            costumeItemGuids.Add(itemGuid);
+                        }
+                    }
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("[GangBeasts Addressables] Could not inspect CostumeObject " +
+                        costumePath + ": " + exception.Message);
+                }
+            }
+
+            int costumeItemEntries = 0;
+            foreach (string itemGuid in costumeItemGuids)
+            {
+                string itemPath = AssetDatabase.GUIDToAssetPath(itemGuid);
+                if (string.IsNullOrEmpty(itemPath))
+                {
+                    missingReferences++;
+                    Debug.LogWarning("[GangBeasts Addressables] Unresolved CostumeItem AssetReference: " + itemGuid);
+                    continue;
+                }
+
+                AddressableAssetEntry itemEntry = settings.FindAssetEntry(itemGuid);
+                if (itemEntry == null)
+                {
+                    itemEntry = settings.CreateOrMoveEntry(itemGuid, defaultGroup);
+                }
+
+                itemEntry.SetLabel("CostumeItem", true, true);
+                costumeItemEntries++;
             }
 
             // Localization uses a label for all StringTable assets and a
@@ -288,6 +339,7 @@ namespace GangBeasts.CI
                 bundleGroups.Count + " bundle groups, " +
                 referenceEntries + " direct AssetReference entries, " +
                 costumeGuids.Length + " CostumeObject entries, " +
+                costumeItemEntries + " CostumeItem entries, " +
                 missingReferences + " unresolved optional references.");
 
             // Unity's Addressables player-build processor now builds the local
