@@ -56,7 +56,31 @@ jobs:
           test -d Assets/Scripts/Assembly-CSharp
           mkdir -p "$PROJECT/Assets/Scripts"
           cp -an Assets/Scripts/. "$PROJECT/Assets/Scripts/"
-          cp -an Assets/Plugins/. "$PROJECT/Assets/Plugins/"
+          python3 - <<'PY'
+          from pathlib import Path
+          import shutil
+
+          source = Path("Assets/Plugins")
+          destination = Path("GangBeastsUnityProject/ExportedProject/Assets/Plugins")
+          copied = 0
+          skipped_engine_modules = []
+          for item in source.rglob("*"):
+              relative = item.relative_to(source)
+              target = destination / relative
+              if item.is_dir():
+                  target.mkdir(parents=True, exist_ok=True)
+                  continue
+              base_name = relative.name[:-5] if relative.name.endswith(".meta") else relative.name
+              if base_name.startswith("UnityEngine.") and base_name.endswith(".dll"):
+                  skipped_engine_modules.append(relative.as_posix())
+                  continue
+              if not target.exists():
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(item, target)
+                  copied += 1
+          print(f"Copied {copied} missing recovered plugin files.")
+          print(f"Skipped {len(skipped_engine_modules)} UnityEngine module files already supplied by the selected Unity editor.")
+          PY
           SCRIPT_COUNT="$(find "$PROJECT/Assets/Scripts" -type f -name '*.cs' | wc -l)"
           PLUGIN_COUNT="$(find "$PROJECT/Assets/Plugins" -type f -name '*.dll' | wc -l)"
           if [ "$SCRIPT_COUNT" -lt 1000 ]; then
