@@ -503,9 +503,25 @@ namespace Costumes
 		private int GetCostumeEntryIndex(CostumeSaveEntry search)
 		{
 			if (search == null) return -1;
+			List<CostumeSaveEntry.CostumeSaveItem> wanted =
+				search.CostumeSaveItemList ?? new List<CostumeSaveEntry.CostumeSaveItem>();
 			for (int i = 0; i < CostumeCount; i++)
 			{
-				if (CostumeSaveEntry.Match(GetCostumeEntry(i), search, true)) return i;
+				CostumeSaveEntry candidate = GetCostumeEntry(i);
+				if (candidate == null) continue;
+				List<CostumeSaveEntry.CostumeSaveItem> items =
+					candidate.CostumeSaveItemList ?? new List<CostumeSaveEntry.CostumeSaveItem>();
+				if (items.Count != wanted.Count) continue;
+				bool match = true;
+				for (int j = 0; j < items.Count; j++)
+				{
+					if (items[j].ItemId != wanted[j].ItemId || items[j].ColorId != wanted[j].ColorId)
+					{
+						match = false;
+						break;
+					}
+				}
+				if (match) return i;
 			}
 			return -1;
 		}
