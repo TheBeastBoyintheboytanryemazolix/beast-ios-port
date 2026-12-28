@@ -48,6 +48,27 @@ jobs:
           test -d "$PROJECT/Assets/Plugins"
           echo "Verified Unity 2021.3.45f2 project at $PROJECT"
 
+      - name: Assemble recovered game scripts into the selected Unity project
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="GangBeastsUnityProject/ExportedProject"
+          test -d Assets/Scripts/Assembly-CSharp
+          mkdir -p "$PROJECT/Assets/Scripts"
+          cp -an Assets/Scripts/. "$PROJECT/Assets/Scripts/"
+          cp -an Assets/Plugins/. "$PROJECT/Assets/Plugins/"
+          SCRIPT_COUNT="$(find "$PROJECT/Assets/Scripts" -type f -name '*.cs' | wc -l)"
+          PLUGIN_COUNT="$(find "$PROJECT/Assets/Plugins" -type f -name '*.dll' | wc -l)"
+          if [ "$SCRIPT_COUNT" -lt 1000 ]; then
+            echo "Expected recovered Gang Beasts scripts; found only $SCRIPT_COUNT C# files."
+            exit 1
+          fi
+          if [ "$PLUGIN_COUNT" -lt 50 ]; then
+            echo "Expected recovered managed plugins; found only $PLUGIN_COUNT DLLs."
+            exit 1
+          fi
+          echo "Merged $SCRIPT_COUNT recovered C# scripts and $PLUGIN_COUNT managed plugin DLLs into $PROJECT."
+
       - name: Validate recovered IL2CPP analysis inputs
         shell: bash
         run: |
