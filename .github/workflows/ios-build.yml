@@ -35,6 +35,19 @@ jobs:
         with:
           lfs: true
 
+      - name: Verify selected Unity project
+        shell: bash
+        run: |
+          set -euo pipefail
+          PROJECT="GangBeastsUnityProject/ExportedProject"
+          test -f "$PROJECT/ProjectSettings/ProjectVersion.txt"
+          grep -Fxq 'm_EditorVersion: 2021.3.45f2' "$PROJECT/ProjectSettings/ProjectVersion.txt"
+          test -f "$PROJECT/Assets/Editor/IOSBuild.cs"
+          test -f "$PROJECT/Assets/Editor/IOSBuild.cs.meta"
+          test -f "$PROJECT/ProjectSettings/EditorBuildSettings.asset"
+          test -d "$PROJECT/Assets/Plugins"
+          echo "Verified Unity 2021.3.45f2 project at $PROJECT"
+
       - name: Seed recovered iOS PlayerSettings
         shell: bash
         run: |
@@ -42,7 +55,7 @@ jobs:
           from pathlib import Path
           import re
 
-          path = Path("ProjectSettings/ProjectSettings.asset")
+          path = Path("GangBeastsUnityProject/ExportedProject/ProjectSettings/ProjectSettings.asset")
           source = path.read_text(encoding="utf-8")
           replacements = {
               r"(?m)^  applicationIdentifier:.*$": "  applicationIdentifier:\n    iPhone: com.coatsink.gangbeasts",
@@ -63,7 +76,7 @@ jobs:
           from pathlib import Path
           import struct
 
-          root = Path("Assets/Plugins")
+          root = Path("GangBeastsUnityProject/ExportedProject/Assets/Plugins")
           files = sorted(root.rglob("*.dll"))
           if not files:
               raise SystemExit("No managed plugin DLLs found under Assets/Plugins.")
@@ -129,7 +142,7 @@ jobs:
           import re
 
           repaired = 0
-          for directory in [Path("Assets"), *Path("Assets").rglob("*")]:
+          for directory in [Path("GangBeastsUnityProject/ExportedProject/Assets"), *Path("GangBeastsUnityProject/ExportedProject/Assets").rglob("*")]:
               if not directory.is_dir():
                   continue
               meta = Path(str(directory) + ".meta")
@@ -202,7 +215,7 @@ jobs:
             EditorUserSettings.desiredImportWorkerCount = 1
             EditorUserSettings.standbyImportWorkerCount = 1
         with:
-          projectPath: .
+          projectPath: ./GangBeastsUnityProject/ExportedProject
           unityVersion: 2021.3.45f2
           targetPlatform: iOS
           buildMethod: GangBeasts.CI.IOSBuild.Build
@@ -214,7 +227,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for dir in Library/Bee/PlayerScriptAssemblies Library/Bee/artifacts/iOS/Managed Library/Bee/artifacts/iOS/ManagedStripped; do
+          for dir in GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/Managed GangBeastsUnityProject/ExportedProject/GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/ManagedStripped; do
             echo "=== $dir ==="
             if [ -d "$dir" ]; then
               find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\n' | sort -n | head -n 60
@@ -224,7 +237,7 @@ jobs:
               echo "Directory not present."
             fi
           done
-          for f in Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll Library/Bee/PlayerScriptAssemblies/Assembly-CSharp-firstpass.dll Library/Bee/PlayerScriptAssemblies/Cinemachine.dll Library/Bee/PlayerScriptAssemblies/UnityMatchmaker.dll Assets/Plugins/Cinemachine.dll Assets/Plugins/UnityMatchmaker.dll; do
+          for f in GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Assembly-CSharp-firstpass.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/Cinemachine.dll GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies/UnityMatchmaker.dll GangBeastsUnityProject/ExportedProject/Assets/Plugins/Cinemachine.dll GangBeastsUnityProject/ExportedProject/Assets/Plugins/UnityMatchmaker.dll; do
             if [ -f "$f" ]; then file "$f"; fi
           done
 
@@ -233,6 +246,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GangBeasts-iOS-Xcode-Project
-          path: build/iOS
+          path: GangBeastsUnityProject/ExportedProject/build/iOS
           if-no-files-found: error
           retention-days: 7
