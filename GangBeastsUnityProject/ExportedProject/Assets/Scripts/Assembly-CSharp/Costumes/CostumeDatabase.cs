@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.ResourceManagement.AsyncOperations;
+using UnityEngine.AddressableAssets;
 
 namespace Costumes
 {
@@ -130,7 +131,7 @@ namespace Costumes
 
 		private static CostumeDatabase _instance;
 
-		private static readonly object _lock;
+		private static readonly object _lock = new object();
 
 		public List<string> Tags;
 
@@ -139,75 +140,179 @@ namespace Costumes
 
 		public bool IsLoaded { get; private set; }
 
-		public static CostumeDatabase Instance => null;
+		public static CostumeDatabase Instance
+		{
+			get
+			{
+				lock (_lock)
+				{
+					if (_instance == null) _instance = new CostumeDatabase();
+					return _instance;
+				}
+			}
+		}
 
-		[IteratorStateMachine(typeof(_003CLoad_003Ed__13))]
 		public IEnumerator Load()
 		{
-			return null;
+			if (IsLoaded) yield break;
+
+			AsyncOperationHandle<IList<CostumeObject>> operation =
+				Addressables.LoadAssetsAsync<CostumeObject>(COSTUMES_LABEL, null);
+
+			while (!operation.IsDone)
+			{
+				yield return null;
+			}
+
+			if (operation.Status == AsyncOperationStatus.Succeeded)
+			{
+				ParseCostumeOperationResult(operation.Result);
+			}
+			else
+			{
+				Debug.LogError("CostumeDatabase failed to load Addressables label '" + COSTUMES_LABEL + "': " +
+					operation.OperationException);
+				IsLoaded = false;
+			}
+
+			if (operation.IsValid())
+			{
+				Addressables.Release(operation);
+			}
 		}
 
 		public CostumeObject GetCostumeObjectWithID(ushort id, bool isEnabled = false, bool isUnlocked = false)
 		{
+			if (searchSpeeder != null && searchSpeeder.TryGetValue(id, out CostumeObject costume))
+			{
+				if (isEnabled && !costume.Enabled) return null;
+				if (isUnlocked && !IsUnlocked(costume)) return null;
+				return costume;
+			}
 			return null;
 		}
 
 		public List<CostumeObject> GetAllCostumeObjects(bool isEnabled = true, bool isUnlocked = true)
 		{
-			return null;
+			List<CostumeObject> result = new List<CostumeObject>();
+			if (CostumeObjects == null) return result;
+			for (int i = 0; i < CostumeObjects.Count; i++)
+			{
+				CostumeObject costume = CostumeObjects[i];
+				if (costume == null) continue;
+				if (isEnabled && !costume.Enabled) continue;
+				if (isUnlocked && !IsUnlocked(costume)) continue;
+				result.Add(costume);
+			}
+			return result;
 		}
 
 		private List<CostumeObject> GetEnabled(List<CostumeObject> costumeObjectList)
 		{
-			return null;
+			List<CostumeObject> result = new List<CostumeObject>();
+			if (costumeObjectList == null) return result;
+			for (int i = 0; i < costumeObjectList.Count; i++)
+			{
+				if (costumeObjectList[i] != null && costumeObjectList[i].Enabled) result.Add(costumeObjectList[i]);
+			}
+			return result;
 		}
 
 		private List<CostumeObject> GetUnlocked(List<CostumeObject> costumeObjectList)
 		{
-			return null;
+			List<CostumeObject> result = new List<CostumeObject>();
+			if (costumeObjectList == null) return result;
+			for (int i = 0; i < costumeObjectList.Count; i++)
+			{
+				if (costumeObjectList[i] != null && IsUnlocked(costumeObjectList[i])) result.Add(costumeObjectList[i]);
+			}
+			return result;
 		}
 
 		private bool IsUnlocked(CostumeObject costumeObject)
 		{
-			return false;
+			return costumeObject != null && costumeObject.Unlocked;
 		}
 
 		private void ParseCostumeOperationResult(IList<CostumeObject> result)
 		{
+			CostumeObjects = new List<CostumeObject>();
+			searchSpeeder = new SortedList<uint, CostumeObject>();
+			Tags = new List<string>();
+
+			if (result != null)
+			{
+				for (int i = 0; i < result.Count; i++)
+				{
+					CostumeObject costume = result[i];
+					if (costume == null) continue;
+					CostumeObjects.Add(costume);
+					uint key = costume._uid;
+					if (!searchSpeeder.ContainsKey(key)) searchSpeeder.Add(key, costume);
+					if (costume.Tags != null)
+					{
+						for (int t = 0; t < costume.Tags.Count; t++)
+						{
+							string tag = costume.Tags[t];
+							if (!string.IsNullOrEmpty(tag) && !Tags.Contains(tag)) Tags.Add(tag);
+						}
+					}
+				}
+			}
+
+			CostumeObjects.Sort((a, b) => a.SortOrder.CompareTo(b.SortOrder));
+			IsLoaded = true;
 		}
 
 		public ushort GetCurrentUID()
 		{
-			return 0;
+			return currentUID;
 		}
 
 		public bool CreateNewCostumeObjectWithUid(ushort uid)
 		{
-			return false;
+			if (searchSpeeder != null && searchSpeeder.ContainsKey(uid)) return false;
+			if (CostumeObjects == null) CostumeObjects = new List<CostumeObject>();
+			if (searchSpeeder == null) searchSpeeder = new SortedList<uint, CostumeObject>();
+			CostumeObject costume = ScriptableObject.CreateInstance<CostumeObject>();
+			costume.Init(uid);
+			CostumeObjects.Add(costume);
+			searchSpeeder[(uint)uid] = costume;
+			if (uid >= currentUID) currentUID = (ushort)(uid + 1);
+			return true;
 		}
 
 		public int CostumeObjectsCount()
 		{
-			return 0;
+			return CostumeObjects != null ? CostumeObjects.Count : 0;
 		}
 
 		public CostumeObject GetCostumeOjectAtIndex(int index)
 		{
-			return null;
+			return CostumeObjects != null && index >= 0 && index < CostumeObjects.Count ? CostumeObjects[index] : null;
 		}
 
 		public int MoveCostumeOject(int index, int newIndex)
 		{
-			return 0;
+			if (CostumeObjects == null || index < 0 || index >= CostumeObjects.Count) return -1;
+			newIndex = Mathf.Clamp(newIndex, 0, CostumeObjects.Count - 1);
+			CostumeObject item = CostumeObjects[index];
+			CostumeObjects.RemoveAt(index);
+			CostumeObjects.Insert(newIndex, item);
+			return newIndex;
 		}
 
 		public CostumeObject GetCostumeOjectWithID(ushort id, bool isEnabled = false, bool isUnlocked = false)
 		{
-			return null;
+			return GetCostumeObjectWithID(id, isEnabled, isUnlocked);
 		}
 
 		public void RemoveCostumeObjectAtIndex(int index)
 		{
+			if (CostumeObjects == null || index < 0 || index >= CostumeObjects.Count) return;
+			CostumeObject removed = CostumeObjects[index];
+			CostumeObjects.RemoveAt(index);
+			if (removed != null && searchSpeeder != null) searchSpeeder.Remove(removed._uid);
 		}
 
 		public void OnBeforeSerialize()
