@@ -5,6 +5,7 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using GB.UI.Utils;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace GB.Data.Loading
@@ -145,7 +146,7 @@ namespace GB.Data.Loading
 			}
 		}
 
-		public readonly IList Assets;
+		public readonly IList Assets = new List<object>();
 
 		public LoadingBar LoadingBar { get; set; }
 
@@ -153,22 +154,97 @@ namespace GB.Data.Loading
 
 		private AsyncOperationStatus DownloadingStatus { get; set; }
 
-		private bool IsDownloadSuccessfully => false;
+		private bool IsDownloadSuccessfully => !IsDownloading && DownloadingStatus == AsyncOperationStatus.Succeeded;
 
 		public void Reset()
 		{
+			if (Assets != null)
+			{
+				Assets.Clear();
+			}
+			IsDownloading = false;
+			DownloadingStatus = AsyncOperationStatus.None;
 		}
 
 		[IteratorStateMachine(typeof(_003CDownload_003Ed__16))]
 		public IEnumerator Download(int startStep, int endStep)
 		{
-			return null;
+			int totalStep = Mathf.Max(0, endStep - startStep);
+
+			if (IsDownloadSuccessfully)
+			{
+				if (LoadingBar != null) LoadingBar.UpdateLoad(endStep);
+				yield break;
+			}
+
+			if (IsDownloading)
+			{
+				while (IsDownloading)
+				{
+					yield return null;
+				}
+			}
+			else
+			{
+				yield return StartDownload(startStep, totalStep);
+			}
+
+			if (IsDownloadSuccessfully)
+			{
+				if (LoadingBar != null) LoadingBar.UpdateLoad(endStep);
+				yield break;
+			}
+
+			Debug.LogError("Addressables dependency download failed (status: " + DownloadingStatus + ").");
+			if (LoadingBar != null)
+			{
+				LoadingBar.ActivateRetryUI(() => Reset());
+			}
 		}
 
 		[IteratorStateMachine(typeof(_003CStartDownload_003Ed__17))]
 		private IEnumerator StartDownload(int startStep, int totalStep)
 		{
-			return null;
+			IsDownloading = true;
+			DownloadingStatus = AsyncOperationStatus.None;
+
+			AsyncOperationHandle downloadHandle;
+			try
+			{
+				downloadHandle = Addressables.DownloadDependenciesAsync(Assets);
+			}
+			catch (Exception exception)
+			{
+				DownloadingStatus = AsyncOperationStatus.Failed;
+				IsDownloading = false;
+				Debug.LogException(exception);
+				yield break;
+			}
+
+			float progress = 0f;
+			while (downloadHandle.IsValid() && !downloadHandle.IsDone)
+			{
+				float current = downloadHandle.PercentComplete;
+				if (current > progress * 1.01f)
+				{
+					progress = current;
+					if (LoadingBar != null)
+					{
+						LoadingBar.UpdateLoad(startStep + Mathf.FloorToInt(progress * totalStep));
+					}
+				}
+				yield return null;
+			}
+
+			DownloadingStatus = downloadHandle.IsValid()
+				? downloadHandle.Status
+				: AsyncOperationStatus.Failed;
+			IsDownloading = false;
+
+			if (downloadHandle.IsValid())
+			{
+				Addressables.Release(downloadHandle);
+			}
 		}
 	}
 }
