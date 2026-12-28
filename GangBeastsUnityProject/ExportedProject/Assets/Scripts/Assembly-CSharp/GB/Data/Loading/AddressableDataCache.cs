@@ -161,9 +161,26 @@ namespace GB.Data.Loading
 
 		public bool IsDone => _loading == null;
 
-		public AsyncOperationStatus Status => _loading == null
-			? AsyncOperationStatus.Succeeded
-			: AsyncOperationStatus.None;
+		public AsyncOperationStatus Status
+		{
+			get
+			{
+				if (_loading != null) return AsyncOperationStatus.None;
+				if (_unloaded) return AsyncOperationStatus.None;
+				if (_assets != null)
+				{
+					for (int i = 0; i < _assets.Count; i++)
+					{
+						AssetData data = _assets[i];
+						if (data != null && data.NeedsLoading && data.Cache == null)
+						{
+							return AsyncOperationStatus.Failed;
+						}
+					}
+				}
+				return AsyncOperationStatus.Succeeded;
+			}
+		}
 
 		private AssetData Find(string key)
 		{
