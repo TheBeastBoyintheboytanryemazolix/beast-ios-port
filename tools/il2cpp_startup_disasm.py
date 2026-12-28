@@ -13,6 +13,7 @@ dump = dump_path.read_text(encoding="utf-8", errors="replace")
 
 classes = [
     "GlobalSceneLoader",
+    "MonoSingleton",
     "Global",
     "GlobalCamera",
     "DontDestroyOnLoad",
