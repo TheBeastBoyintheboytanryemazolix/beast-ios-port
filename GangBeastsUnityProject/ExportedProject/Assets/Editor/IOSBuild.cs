@@ -4,7 +4,8 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
-using System.Reflection;
+using ReflectionAssembly = System.Reflection.Assembly;
+using ReflectionBindingFlags = System.Reflection.BindingFlags;
 using UnityEngine;
 
 namespace GangBeasts.CI
@@ -20,9 +21,9 @@ namespace GangBeasts.CI
         {
             if (instance == null) return null;
             var type = instance.GetType();
-            var property = type.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+            var property = type.GetProperty(name, ReflectionBindingFlags.Public | ReflectionBindingFlags.Instance);
             if (property != null) return property.GetValue(instance, null);
-            var field = type.GetField(name, BindingFlags.Public | BindingFlags.Instance);
+            var field = type.GetField(name, ReflectionBindingFlags.Public | ReflectionBindingFlags.Instance);
             return field == null ? null : field.GetValue(instance);
         }
 
@@ -138,10 +139,10 @@ namespace GangBeasts.CI
                 }
 
                 Debug.Log("[GangBeasts CI] Loading linker Cecil: " + cecilPath);
-                var cecilAssembly = System.Reflection.Assembly.LoadFrom(cecilPath);
+                var cecilAssembly = ReflectionAssembly.LoadFrom(cecilPath);
                 var assemblyDefinitionType = cecilAssembly.GetType("Mono.Cecil.AssemblyDefinition", true);
                 var readAssembly = assemblyDefinitionType.GetMethod(
-                    "ReadAssembly", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+                    "ReadAssembly", ReflectionBindingFlags.Public | ReflectionBindingFlags.Static, null, new[] { typeof(string) }, null);
                 if (readAssembly == null)
                 {
                     Debug.LogWarning("[GangBeasts CI] Mono.Cecil AssemblyDefinition.ReadAssembly(string) was not found.");
@@ -221,9 +222,9 @@ namespace GangBeasts.CI
                 // in Unity 2021.3. Use reflection so this build script remains
                 // compatible with the selected editor version.
                 var dedicatedServerProperty = typeof(PlayerSettings).GetProperty(
-                    "dedicatedServerOptimizations", BindingFlags.Public | BindingFlags.Static);
+                    "dedicatedServerOptimizations", ReflectionBindingFlags.Public | ReflectionBindingFlags.Static);
                 var dedicatedServerField = typeof(PlayerSettings).GetField(
-                    "dedicatedServerOptimizations", BindingFlags.Public | BindingFlags.Static);
+                    "dedicatedServerOptimizations", ReflectionBindingFlags.Public | ReflectionBindingFlags.Static);
                 if (dedicatedServerProperty != null && dedicatedServerProperty.CanWrite)
                     dedicatedServerProperty.SetValue(null, false);
                 else if (dedicatedServerField != null && dedicatedServerField.FieldType == typeof(bool))
@@ -247,14 +248,14 @@ namespace GangBeasts.CI
                 try
                 {
                     var getSwitch = typeof(Debug).GetMethod("GetDiagnosticSwitch",
-                        BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+                        ReflectionBindingFlags.Public | ReflectionBindingFlags.Static, null, new[] { typeof(string) }, null);
                     var diagnosticSwitch = getSwitch == null ? null : getSwitch.Invoke(null, new object[] { "VMIl2CppAdditionalArgs" });
                     object diagnosticValue = null;
                     if (diagnosticSwitch != null)
                     {
                         var switchType = diagnosticSwitch.GetType();
-                        var valueProperty = switchType.GetProperty("value", BindingFlags.Public | BindingFlags.Instance);
-                        var valueField = switchType.GetField("value", BindingFlags.Public | BindingFlags.Instance);
+                        var valueProperty = switchType.GetProperty("value", ReflectionBindingFlags.Public | ReflectionBindingFlags.Instance);
+                        var valueField = switchType.GetField("value", ReflectionBindingFlags.Public | ReflectionBindingFlags.Instance);
                         diagnosticValue = valueProperty != null ? valueProperty.GetValue(diagnosticSwitch) :
                             valueField != null ? valueField.GetValue(diagnosticSwitch) : diagnosticSwitch;
                     }
