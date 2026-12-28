@@ -4,7 +4,6 @@ using System.IO;
 using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.AddressableAssets;
-using UnityEditor.AddressableAssets.Build;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEngine;
@@ -105,7 +104,7 @@ namespace GangBeasts.CI
                 throw new InvalidOperationException("Unity Addressables settings could not be created.");
             }
 
-            settings.BuildAddressablesWithPlayerBuild = false;
+            settings.BuildAddressablesWithPlayerBuild = true;
             settings.BuildRemoteCatalog = false;
 
             AddressableAssetGroup defaultGroup = settings.DefaultGroup;
@@ -245,16 +244,10 @@ namespace GangBeasts.CI
                 costumeGuids.Length + " CostumeObject entries, " +
                 missingReferences + " unresolved optional references.");
 
-            AddressablesPlayerBuildResult result;
-            AddressableAssetSettings.BuildPlayerContent(out result);
-            if (result == null || !string.IsNullOrEmpty(result.Error))
-            {
-                throw new InvalidOperationException(
-                    "Addressables content build failed: " +
-                    (result == null ? "no build result" : result.Error));
-            }
-
-            Debug.Log("[GangBeasts Addressables] Local iOS catalog and content bundles built successfully.");
+            // Unity's Addressables player-build processor now builds the local
+            // catalog and copies its bundles into StreamingAssets as part of
+            // BuildPipeline.BuildPlayer. Keep this enabled for the iOS export.
+            Debug.Log("[GangBeasts Addressables] Catalog configured; Unity will build local iOS content with the player.");
         }
     }
 }
