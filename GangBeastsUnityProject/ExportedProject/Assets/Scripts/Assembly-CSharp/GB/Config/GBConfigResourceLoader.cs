@@ -1,4 +1,4 @@
-using GB.Core;
+using GB.Data.Loading;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -63,7 +63,7 @@ namespace GB.Config
 			}
 
 			object data;
-			ICompleteTracker tracker = Resources.Load<GBConfigData>(CONFIG_TAG, out data, OnConfigLoaded);
+			ICompleteTracker tracker = GB.Core.Resources.Load<GBConfigData>(CONFIG_TAG, out data, OnConfigLoaded);
 			_configData = data as GBConfigData;
 
 			if (tracker == null)
