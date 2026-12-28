@@ -685,19 +685,37 @@ namespace GB.Setup
 				}
 			}
 
-			while (IsWaitingOnAsyncResourceLoading() || IsBlocked())
+			bool waitingOnLoaders;
+			do
 			{
-				yield return null;
-			}
-
-			if (m_AsyncResourceLoaders != null)
-			{
-				for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+				waitingOnLoaders = false;
+				if (m_AsyncResourceLoaders != null)
 				{
-					IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
-					if (loader != null && loader.HasErrors()) _needsToReload = true;
+					for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+					{
+						IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
+						if (loader == null) continue;
+
+						if (loader.HasErrors())
+						{
+							_needsToReload = true;
+							continue;
+						}
+
+						if (!loader.HasFinishedAsyncLoading())
+						{
+							waitingOnLoaders = true;
+							loader.BeginAsyncLoading();
+						}
+					}
+				}
+
+				if (waitingOnLoaders || IsBlocked())
+				{
+					yield return null;
 				}
 			}
+			while (waitingOnLoaders || IsBlocked());
 
 			if (m_PostAsyncLoadingActivators != null)
 			{
