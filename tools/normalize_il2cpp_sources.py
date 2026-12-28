@@ -21,7 +21,7 @@ FIELD_RE = re.compile(
 )
 METHOD_RE = re.compile(
     r"^\s*(?:(?:public|private|protected|internal|static|virtual|override|abstract|sealed|extern|unsafe|new|async|partial)\s+)*"
-    r"(?:[\w@.<>,?\[\]]+\s+)+[@\w]+\s*\([^;{}]*\)\s*\{"
+    r"(?:[\w@.<>,?\[\]]+\s+)+[@\w]+\s*\([^;{}]*\)\s*\{?\s*$"
 )
 
 def brace_delta(line, state):
@@ -87,6 +87,7 @@ def normalize_source(source):
     lexical_state = "code"
     skip_until_depth = None
     pending_type = None
+    pending_method = None
     stats = {"fields": 0, "methods": 0, "nested_types": 0, "iterator_attributes": len(lines) - len(deduped)}
 
     for line in deduped:
@@ -102,6 +103,22 @@ def normalize_source(source):
 
         while scopes and before < scopes[-1]["body_depth"]:
             scopes.pop()
+
+        if pending_method is not None:
+            if before == pending_method["header_depth"] and "{" in line:
+                if not pending_method["duplicate"]:
+                    output.append(line)
+                depth += delta
+                lexical_state = next_state
+                if pending_method["duplicate"] and depth > before:
+                    skip_until_depth = before
+                pending_method = None
+                continue
+            if not pending_method["duplicate"]:
+                output.append(line)
+            depth += delta
+            lexical_state = next_state
+            continue
 
         type_match = TYPE_RE.match(line)
         if type_match and pending_type is None:
@@ -119,6 +136,7 @@ def normalize_source(source):
             parent = scopes[-1] if scopes and before == scopes[-1]["body_depth"] else None
             if parent and name in parent["nested_types"]:
                 del output[start:]
+                remove_trailing_attributes(output)
                 depth += delta
                 lexical_state = next_state
                 if depth > before:
@@ -153,24 +171,42 @@ def normalize_source(source):
             scope = scopes[-1]
             if FIELD_RE.match(line):
                 signature = " ".join(line.strip().split())
-                if signature in scope["fields"]:
+                field_match = re.search(r"(@?\w+)\s*(?:=\s*[^;]*)?;\s*$", line)
+                field_name = field_match.group(1) if field_match else signature
+                if field_name in scope["fields"]:
                     remove_trailing_attributes(output)
                     stats["fields"] += 1
                     depth += delta
                     lexical_state = next_state
                     continue
-                scope["fields"].add(signature)
+                scope["fields"].add(field_name)
             elif METHOD_RE.match(line):
-                signature = " ".join(line.split("{", 1)[0].strip().split())
-                if signature in scope["methods"]:
+                signature = " ".join(line.strip().split())
+                duplicate = signature in scope["methods"]
+                if duplicate:
                     remove_trailing_attributes(output)
                     stats["methods"] += 1
+                else:
+                    scope["methods"].add(signature)
+
+                if "{" in line:
+                    if not duplicate:
+                        output.append(line)
                     depth += delta
                     lexical_state = next_state
-                    if depth > before:
+                    if duplicate and depth > before:
                         skip_until_depth = before
                     continue
-                scope["methods"].add(signature)
+
+                pending_method = {
+                    "duplicate": duplicate,
+                    "header_depth": before,
+                }
+                if not duplicate:
+                    output.append(line)
+                depth += delta
+                lexical_state = next_state
+                continue
 
         output.append(line)
         depth += delta
