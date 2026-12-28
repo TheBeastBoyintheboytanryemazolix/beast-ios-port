@@ -1,0 +1,63 @@
+name: Dump Gang Beasts IL2CPP metadata
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/**'
+      - '.github/workflows/il2cpp-analysis.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  dump-il2cpp:
+    name: Analyze Android IL2CPP binary
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository and binary inputs
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up .NET 6
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - name: Run Il2CppDumper
+        shell: bash
+        run: |
+          set -euo pipefail
+          NATIVE="GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so"
+          METADATA="GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/global-metadata.dat"
+          test -s "$NATIVE"
+          test -s "$METADATA"
+          mkdir -p "$RUNNER_TEMP/il2cppdumper" analysis-output
+          curl --fail --location --retry 3 \
+            "https://github.com/Perfare/Il2CppDumper/releases/download/v6.7.46/Il2CppDumper-net6-v6.7.46.zip" \
+            --output "$RUNNER_TEMP/il2cppdumper.zip"
+          unzip -q "$RUNNER_TEMP/il2cppdumper.zip" -d "$RUNNER_TEMP/il2cppdumper"
+          DUMPER="$(find "$RUNNER_TEMP/il2cppdumper" -type f -name 'Il2CppDumper.dll' -print -quit)"
+          if [ -z "$DUMPER" ]; then
+            echo "Il2CppDumper.dll was not present in the official .NET 6 release archive."
+            find "$RUNNER_TEMP/il2cppdumper" -maxdepth 2 -type f -print
+            exit 1
+          fi
+          dotnet "$DUMPER" "$NATIVE" "$METADATA" "$PWD/analysis-output"
+          test -s analysis-output/dump.cs
+          test -s analysis-output/il2cpp.h
+          echo "IL2CPP analysis completed. Generated files:"
+          find analysis-output -maxdepth 2 -type f -printf '%s %p\n' | sort -n
+
+      - name: Upload IL2CPP analysis outputs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-IL2CPP-Dump
+          path: analysis-output
+          if-no-files-found: warn
+          retention-days: 14
