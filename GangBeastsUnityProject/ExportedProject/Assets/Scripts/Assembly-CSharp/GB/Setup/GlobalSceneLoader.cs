@@ -802,6 +802,30 @@ namespace GB.Setup
 
 		private bool IsBlocked()
 		{
+			if (m_DefferedActivators != null)
+			{
+				for (int i = 0; i < m_DefferedActivators.Count; i++)
+				{
+					IDeferredActivator activator = m_DefferedActivators[i];
+					if (activator != null && !activator.HasFinishedDeferredActivation())
+					{
+						return true;
+					}
+				}
+			}
+
+			if (m_PostAsyncLoadingActivators != null)
+			{
+				for (int i = 0; i < m_PostAsyncLoadingActivators.Count; i++)
+				{
+					IPostAsyncLoadingActivator activator = m_PostAsyncLoadingActivators[i];
+					if (activator != null && !activator.HasFinishedPostAsyncLoadingActivation())
+					{
+						return true;
+					}
+				}
+			}
+
 			return false;
 		}
 
@@ -826,7 +850,7 @@ namespace GB.Setup
 
 		private bool AnyButtonCheck()
 		{
-			return false;
+			return Input.anyKeyDown || Input.touchCount > 0;
 		}
 	}
 }
