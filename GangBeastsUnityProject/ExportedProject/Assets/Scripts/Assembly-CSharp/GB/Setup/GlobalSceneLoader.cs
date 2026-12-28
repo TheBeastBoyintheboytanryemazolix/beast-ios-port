@@ -703,7 +703,10 @@ namespace GB.Setup
 				yield break;
 			}
 
-			// Global prefab components register their deferred activators from Awake.
+			// Match the native path: persist the instantiated Global prefab,
+			// finish the global loading bar, then activate deferred systems in order.
+			DontDestroyOnLoad(globalCreator.Result);
+			if (_loadBar != null) _loadBar.UpdateLoad(100);
 
 			_deferredActivatorsStarted = true;
 			if (m_DefferedActivators != null)
@@ -711,28 +714,15 @@ namespace GB.Setup
 				for (int i = 0; i < m_DefferedActivators.Count; i++)
 				{
 					IDeferredActivator activator = m_DefferedActivators[i];
-					if (activator != null) activator.BeginDeferredActivation();
-				}
+					if (activator == null) continue;
 
-				bool waiting;
-				do
-				{
-					waiting = false;
-					for (int i = 0; i < m_DefferedActivators.Count; i++)
+					activator.BeginDeferredActivation();
+					while (!activator.HasFinishedDeferredActivation())
 					{
-						IDeferredActivator activator = m_DefferedActivators[i];
-						if (activator != null && !activator.HasFinishedDeferredActivation())
-						{
-							waiting = true;
-							break;
-						}
+						yield return null;
 					}
-					if (waiting) yield return null;
 				}
-				while (waiting);
 			}
-
-			if (_loadBar != null) _loadBar.UpdateLoad(100);
 		}
 
 		private IEnumerator LoadAsyncResources()
