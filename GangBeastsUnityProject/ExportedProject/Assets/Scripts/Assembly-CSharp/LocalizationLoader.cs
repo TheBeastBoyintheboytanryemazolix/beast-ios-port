@@ -131,15 +131,17 @@ public class LocalizationLoader : MonoBehaviour, IAsyncResourceLoader
 
 	public void Awake()
 	{
+		GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 	}
 
 	public IList<object> GetAssetKeys()
 	{
-		return null;
+		return new List<object> { LOCALE_LABEL, STRING_TABLE_SHARED_DATA_ADDRESS };
 	}
 
 	public void OnDestroy()
 	{
+		GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
 	}
 
 	[IteratorStateMachine(typeof(_003CDownloadLocalizations_003Ed__5))]
@@ -156,11 +158,13 @@ public class LocalizationLoader : MonoBehaviour, IAsyncResourceLoader
 
 	public void BeginAsyncLoading()
 	{
+		// LocalizationSettings performs its own initialization. Native
+		// LocalizationLoader does not start another async load here.
 	}
 
 	public bool HasFinishedAsyncLoading()
 	{
-		return false;
+		return true;
 	}
 
 	public bool HasErrors()
