@@ -5,8 +5,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+if len(sys.argv) != 4:
+    raise SystemExit("usage: il2cpp_startup_disasm.py <libil2cpp.so> <dump.cs> <output.txt>")
+
 binary, dump_path, output_path = map(Path, sys.argv[1:4])
 dump = dump_path.read_text(encoding="utf-8", errors="replace")
+
 classes = [
     "GlobalSceneLoader",
     "GlobalSceneLoader.<>c",
@@ -58,15 +62,18 @@ classes = [
     "StringLoader",
     "ResourceCache",
 ]
+
 def class_body(name):
     header = re.compile(
-        r"(?m)^[ \\t]*(?:(?:public|private|protected|internal|static|sealed|abstract|partial)\\s+)*class\\s+"
-        + re.escape(name) + r"(?=[\\s:<])"
+        r"(?m)^[ \t]*(?:(?:public|private|protected|internal|static|sealed|abstract|partial)\s+)*class\s+"
+        + re.escape(name) + r"(?=[\s:<])"
     )
     match = header.search(dump)
     if not match:
         return None
     start = dump.find("{", match.start())
+    if start < 0:
+        return None
     depth = 0
     for pos in range(start, len(dump)):
         if dump[pos] == "{":
@@ -77,15 +84,17 @@ def class_body(name):
                 return dump[start + 1:pos]
     return None
 
-all_rvas = sorted({int(x, 16) for x in re.findall(r"// RVA: 0x([0-9A-Fa-f]+)", dump)})
+all_rvas = sorted({int(value, 16) for value in re.findall(r"// RVA: 0x([0-9A-Fa-f]+)", dump)})
 entries = []
+missing_classes = []
 for cls in classes:
     body = class_body(cls)
     if body is None:
+        missing_classes.append(cls)
         continue
-    for match in re.finditer(r"(?m)// RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n[ \\t]*([^\\n]+)", body):
+    for match in re.finditer(r"(?m)// RVA: 0x([0-9A-Fa-f]+)[^\n]*\n[ \t]*([^\n]+)", body):
         signature = match.group(2).strip()
-        if "(" not in signature or "{" not in signature or "}" not in signature:
+        if "(" not in signature:
             continue
         method = signature.split("(", 1)[0].split()[-1]
         entries.append((cls, method, int(match.group(1), 16)))
@@ -98,29 +107,39 @@ entries = sorted(unique.values(), key=lambda item: item[2])
 index_lines = ["Gang Beasts Android IL2CPP startup method index", ""]
 for cls, method, rva in entries:
     index_lines.append(f"0x{rva:08X}  {cls}.{method}")
-output_path.with_name("startup-method-index.txt").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
+index_path = output_path.with_name("startup-method-index.txt")
+index_path.parent.mkdir(parents=True, exist_ok=True)
+index_path.write_text("\n".join(index_lines) + "\n", encoding="utf-8")
 
 lines = [
     "Gang Beasts Android IL2CPP startup-path disassembly",
     f"Binary: {binary}",
     f"Metadata dump: {dump_path}",
-    "Addresses are ELF RVAs from Il2CppDumper; each window ends at the next known method entry or 0x300 bytes.",
+    "Addresses are ELF RVAs from Il2CppDumper; each window ends at the next known method entry.",
     f"Selected methods found: {len(entries)}",
+    f"Classes not found: {len(missing_classes)}",
+    *[f"  MISSING: {name}" for name in missing_classes],
     "",
 ]
 for cls, method, rva in entries:
-    following = next((x for x in all_rvas if x > rva), rva + 0x1000)
-    stop = following
-    if stop <= rva:
-        stop = rva + 4
-    cmd = [
+    following = next((value for value in all_rvas if value > rva), rva + 0x1000)
+    stop = max(rva + 4, following)
+    command = [
         "aarch64-linux-gnu-objdump", "-d", "-M", "no-aliases",
         f"--start-address=0x{rva:x}", f"--stop-address=0x{stop:x}", str(binary)
     ]
-    result = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    lines.extend([f"\\n{'=' * 88}", f"{cls}.{method}  RVA=0x{rva:x}  STOP=0x{stop:x}", "=" * 88])
-    lines.append(result.stdout.rstrip() if result.returncode == 0 else f"objdump failed ({result.returncode}):\\n{result.stdout}")
+    result = subprocess.run(command, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    lines.extend([
+        "",
+        "=" * 88,
+        f"{cls}.{method}  RVA=0x{rva:x}  STOP=0x{stop:x}",
+        "=" * 88,
+        result.stdout.rstrip() if result.returncode == 0 else f"objdump failed ({result.returncode}):\n{result.stdout}",
+    ])
 
 output_path.parent.mkdir(parents=True, exist_ok=True)
-output_path.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+output_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(f"Wrote {len(entries)} method disassemblies to {output_path}")
+print(f"Wrote method index to {index_path}")
+if not entries:
+    raise SystemExit("No startup methods matched the IL2CPP dump; refusing to publish an empty disassembly.")
