@@ -138,6 +138,26 @@ namespace GB.Core
 			}
 		}
 
+		private class LoadAddress<T> : LoadItem where T : UnityEngine.Object
+		{
+			internal LoadAddress(string key) : base()
+			{
+				Key = key;
+			}
+
+			protected override AsyncOperationHandle Load()
+			{
+				return Addressables.LoadAssetAsync<T>(Key);
+			}
+
+			public override float PercentComplete()
+			{
+				return _finishedLoading != AsyncOperationStatus.None
+					? 1f
+					: (_loadHandle.IsValid() ? _loadHandle.PercentComplete : 0f);
+			}
+		}
+
 		private class LoadLoadedItem : LoadItem
 		{
 			internal LoadLoadedItem(AssetReference reference) : base(reference)
@@ -370,8 +390,22 @@ namespace GB.Core
 			where T : UnityEngine.Object
 		{
 			data = null;
-			AssetReference reference = GetRef(key);
-			return Load<T>(reference, key, out data, onLoaded);
+			if (string.IsNullOrEmpty(key)) return null;
+
+			LoadItem item = FindByKey(key);
+			if (item == null)
+			{
+				AssetReference reference = GetRef(key);
+				item = reference != null ? (LoadItem)new LoadObject<T>(reference) : new LoadAddress<T>(key);
+				item.Key = key;
+				Items.Add(item);
+			}
+			else if (item.Key == null)
+			{
+				item.Key = key;
+			}
+
+			return AddReference(item, out data, onLoaded);
 		}
 
 		private static void OnItemLoaded(AsyncOperationStatus status, AssetReference item, object data)
