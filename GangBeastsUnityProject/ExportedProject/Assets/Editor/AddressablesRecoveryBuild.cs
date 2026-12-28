@@ -311,6 +311,73 @@ namespace GangBeasts.CI
                 entry.address = "LocalizationSettings";
             }
 
+            // Restore the stable addresses and labels used by native async loaders.
+            // The exported asset files were flattened into MonoBehaviour, but their
+            // runtime keys remain the original Core/... addresses.
+            int audioEntries = 0;
+            int loadingEntries = 0;
+            foreach (string path in allPaths)
+            {
+                if (!path.StartsWith("Assets/", StringComparison.Ordinal) ||
+                    AssetDatabase.IsValidFolder(path) ||
+                    !string.Equals(Path.GetExtension(path), ".asset", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string fileName = Path.GetFileName(path);
+                bool audioAsset = Regex.IsMatch(fileName, @"(Audio|Jukebox|Music)", RegexOptions.IgnoreCase);
+                bool loadingAsset = Regex.IsMatch(fileName, @"(LoadingScreenArchive|LoadingConfig|LoadScreen)", RegexOptions.IgnoreCase);
+                if (!audioAsset && !loadingAsset)
+                {
+                    continue;
+                }
+
+                string guid = AssetDatabase.AssetPathToGUID(path);
+                if (string.IsNullOrEmpty(guid)) continue;
+
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+
+                if (audioAsset)
+                {
+                    entry.SetLabel("Audio", true, true);
+                    audioEntries++;
+                }
+                if (loadingAsset)
+                {
+                    entry.SetLabel("Loading", true, true);
+                    loadingEntries++;
+                }
+            }
+
+            string[] audioConfigGuids = AssetDatabase.FindAssets("t:AudioConfig");
+            foreach (string guid in audioConfigGuids)
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                entry.address = "Core/Audio/AudioConfig.asset";
+                entry.SetLabel("Audio", true, true);
+            }
+
+            string[] jukeboxConfigGuids = AssetDatabase.FindAssets("t:JukeboxConfig");
+            foreach (string guid in jukeboxConfigGuids)
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                entry.address = "Core/Audio/JukeboxConfig.asset";
+                entry.SetLabel("Audio", true, true);
+            }
+
+            string[] loadingArchiveGuids = AssetDatabase.FindAssets("t:LoadingScreenArchive");
+            foreach (string guid in loadingArchiveGuids)
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                entry.SetLabel("Loading", true, true);
+                loadingEntries++;
+            }
+
             // The original project stored these assets as legacy AssetBundles.
             // Their contents are now represented by Addressables groups above.
             AssetDatabase.StartAssetEditing();
@@ -340,6 +407,7 @@ namespace GangBeasts.CI
                 referenceEntries + " direct AssetReference entries, " +
                 costumeGuids.Length + " CostumeObject entries, " +
                 costumeItemEntries + " CostumeItem entries, " +
+                audioEntries + " Audio assets, " + loadingEntries + " Loading assets, " +
                 missingReferences + " unresolved optional references.");
 
             // Unity's Addressables player-build processor now builds the local
