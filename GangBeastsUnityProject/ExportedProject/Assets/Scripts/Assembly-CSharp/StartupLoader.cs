@@ -114,7 +114,13 @@ public class StartupLoader : MonoBehaviour
 	[IteratorStateMachine(typeof(_003CReadyChecker_003Ed__14))]
 	private IEnumerator ReadyChecker()
 	{
-		return null;
+		// Native ReadyChecker invokes CheckReady immediately and then yields
+		// a one-second WaitForSeconds before polling again.
+		while (true)
+		{
+			CheckReady();
+			yield return new WaitForSeconds(1f);
+		}
 	}
 
 	private bool Ready()
