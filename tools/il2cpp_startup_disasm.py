@@ -61,6 +61,12 @@ classes = [
     "SceneLoader",
     "StringLoader",
     "ResourceCache",
+    "Resources.OnLoaded",
+    "Resources.LoadItem",
+    "Resources.LoadObject<T>",
+    "Resources.LoadLoadedItem.<>c__DisplayClass2_0",
+    "Resources.LoadLoadedItem",
+    "Resources",
 ]
 
 def class_body(name):
