@@ -21,19 +21,33 @@ public static class CostumeCloudSaveLoad
 
 		public CostumeCloudData(CostumeSaveEntryStruct.CostumeCloudDataStruct cloudDataStruct)
 		{
+			id = cloudDataStruct.id;
+			code = cloudDataStruct.code;
+			data = cloudDataStruct.data;
+			timestamp = cloudDataStruct.timestamp;
 		}
 
 		public CostumeCloudData(NetCostumeCloudData data)
 		{
+			if (data == null) return;
+			id = data.id;
+			code = data.code;
+			this.data = data.data;
+			timestamp = data.timestamp;
 		}
 
 		public CostumeCloudData(CostumeCloudData cloudDataStruct)
 		{
+			if (cloudDataStruct == null) return;
+			id = cloudDataStruct.id;
+			code = cloudDataStruct.code;
+			data = cloudDataStruct.data;
+			timestamp = cloudDataStruct.timestamp;
 		}
 
 		public override string ToString()
 		{
-			return null;
+			return JsonUtility.ToJson(this);
 		}
 	}
 
