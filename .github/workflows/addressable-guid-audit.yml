@@ -1,0 +1,32 @@
+name: Audit Gang Beasts Addressables GUIDs
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "tools/repair_addressable_asset_guids.py"
+      - ".github/workflows/addressable-guid-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out selected Unity project
+        uses: actions/checkout@v4
+
+      - name: Audit Addressables GUID mappings without modifying assets
+        run: |
+          python3 tools/repair_addressable_asset_guids.py \
+            --project GangBeastsUnityProject/ExportedProject \
+            --report addressable-guid-audit-report.txt
+
+      - name: Upload GUID audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-Addressables-GUID-Audit
+          path: addressable-guid-audit-report.txt
+          if-no-files-found: warn
