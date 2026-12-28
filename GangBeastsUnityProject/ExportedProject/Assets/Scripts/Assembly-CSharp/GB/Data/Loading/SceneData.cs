@@ -42,7 +42,9 @@ namespace GB.Data.Loading
 		public SpawnList SpawnList => _spawnList;
 		public SpawnPatternCarrier SpawnPattern => _spawnPattern;
 		public bool IsDone => _loaded;
-		public AsyncOperationStatus Status => _loaded ? AsyncOperationStatus.Succeeded : AsyncOperationStatus.None;
+		public AsyncOperationStatus Status => !_loaded
+			? AsyncOperationStatus.None
+			: (HasLoadErrors() ? AsyncOperationStatus.Failed : AsyncOperationStatus.Succeeded);
 
 		public void LoadData(Action OnComplete = null)
 		{
@@ -129,6 +131,20 @@ namespace GB.Data.Loading
 			{
 				list.Add(loadedAsset);
 			}
+		}
+
+		private bool HasLoadErrors()
+		{
+			if (_overrideLoad != null && _overrideLoad.Status == AsyncOperationStatus.Failed) return true;
+			return HasFailed(_spawnList) || HasFailed(_spawnPattern) || HasFailed(_audioConfig) ||
+				HasFailed(_wavesData) || HasFailed(_rumbleData) || HasFailed(_footballData) ||
+				HasFailed(_captureTheFlagData) || HasFailed(_kingOfTheHillData);
+		}
+
+		private static bool HasFailed(object asset)
+		{
+			ICompleteTracker tracker = asset as ICompleteTracker;
+			return tracker != null && tracker.Status == AsyncOperationStatus.Failed;
 		}
 
 		private void FinishGameModeLoad()
