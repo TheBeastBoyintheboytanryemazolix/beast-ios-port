@@ -12,20 +12,23 @@ on:
 
 permissions:
   contents: read
-  actions: write
 
 jobs:
   decompile:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - name: Check out the selected Gang Beasts project and Android IL2CPP inputs
+      - name: Check out repository and Android IL2CPP inputs
         uses: actions/checkout@v4
         with:
           lfs: true
 
-      - name: Install Java and analysis tools
-        uses: actions/setup-java@v4
+      - name: Set up .NET 6 and Java 21
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
@@ -36,20 +39,69 @@ jobs:
           set -euo pipefail
           curl -L --retry 3 --fail \
             https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip \
-            -o /tmp/ghidra.zip
-          mkdir -p /opt/ghidra
-          unzip -q /tmp/ghidra.zip -d /opt/ghidra
-          GHIDRA_DIR="$(find /opt/ghidra -maxdepth 1 -type d -name 'ghidra_*' | head -n 1)"
+            -o "$RUNNER_TEMP/ghidra.zip"
+          mkdir -p "$RUNNER_TEMP/ghidra"
+          unzip -q "$RUNNER_TEMP/ghidra.zip" -d "$RUNNER_TEMP/ghidra"
+          GHIDRA_DIR="$(find "$RUNNER_TEMP/ghidra" -maxdepth 1 -type d -name 'ghidra_*' | head -n 1)"
+          test -x "$GHIDRA_DIR/support/analyzeHeadless"
           echo "GHIDRA_DIR=$GHIDRA_DIR" >> "$GITHUB_ENV"
-          chmod +x "$GHIDRA_DIR/support/analyzeHeadless"
 
-      - name: Generate exact ARM64 method index from IL2CPP metadata
+      - name: Generate IL2CPP method metadata and ARM64 method index
         shell: bash
         run: |
           set -euo pipefail
+          NATIVE="GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so"
+          METADATA="GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/global-metadata.dat"
+          mkdir -p "$RUNNER_TEMP/il2cppdumper" analysis-output
+          curl --fail --location --retry 3 \
+            "https://github.com/Perfare/Il2CppDumper/releases/download/v6.7.46/Il2CppDumper-net6-v6.7.46.zip" \
+            --output "$RUNNER_TEMP/il2cppdumper.zip"
+          unzip -q "$RUNNER_TEMP/il2cppdumper.zip" -d "$RUNNER_TEMP/il2cppdumper"
+          DUMPER="$(find "$RUNNER_TEMP/il2cppdumper" -type f -name 'Il2CppDumper.dll' -print -quit)"
+          CONFIG="$(find "$RUNNER_TEMP/il2cppdumper" -maxdepth 2 -type f -name config.json -print -quit)"
+          test -n "$DUMPER" && test -n "$CONFIG"
+          python3 - "$CONFIG" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          c = json.loads(p.read_text(encoding="utf-8"))
+          c["ForceDump"] = True
+          c["RequireAnyKey"] = False
+          p.write_text(json.dumps(c, indent=2) + "\n", encoding="utf-8")
+          PY
+          dotnet "$DUMPER" "$NATIVE" "$METADATA" "$PWD/analysis-output"
+          test -s analysis-output/dump.cs
           sudo apt-get update
           sudo apt-get install -y binutils-aarch64-linux-gnu
           python3 tools/il2cpp_startup_disasm.py \
-            GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \
-            /tmp/nonexistent-dump.cs \
-            /tmp/nonexistent-disassembly.txt
+            "$NATIVE" analysis-output/dump.cs \
+            analysis-output/startup-disassembly.txt
+          test -s analysis-output/startup-method-index.txt
+
+      - name: Decompile startup, resource loading and platform initialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ghidra-project"
+          "$GHIDRA_DIR/support/analyzeHeadless" \
+            "$RUNNER_TEMP/ghidra-project" GangBeasts \
+            -import GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \
+            -overwrite \
+            -max-cpu 4 \
+            -analysisTimeoutPerFile 1800 \
+            -scriptPath tools \
+            -postScript ExportStartupDecomp.java \
+              analysis-output/startup-method-index.txt \
+              analysis-output/startup-decompiled.cs \
+            -deleteProject
+          test -s analysis-output/startup-decompiled.cs
+          tail -n 8 analysis-output/startup-decompiled.cs
+
+      - name: Upload decompilation and metadata
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-IL2CPP-Startup-Decompilation
+          path: analysis-output
+          if-no-files-found: warn
+          retention-days: 14
