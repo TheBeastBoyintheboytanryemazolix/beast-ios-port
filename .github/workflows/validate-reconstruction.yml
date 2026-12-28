@@ -1,13 +1,6 @@
 name: Validate reconstructed Gang Beasts startup code
 
 on:
-  push:
-    branches:
-      - reverse-engineering/addressable-cache
-    paths:
-      - 'GangBeastsUnityProject/ExportedProject/Assets/Scripts/**'
-      - '.github/workflows/validate-reconstruction.yml'
-      - 'tools/normalize_il2cpp_sources.py'
   pull_request:
     branches:
       - main
@@ -18,7 +11,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: gang-beasts-reconstruction-validation
+  group: gang-beasts-reconstruction-validation-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 permissions:
