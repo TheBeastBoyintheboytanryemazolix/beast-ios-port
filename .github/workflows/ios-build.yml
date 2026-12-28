@@ -5,6 +5,13 @@ on:
   push:
     branches:
       - main
+    paths:
+      - '.github/workflows/ios-build.yml'
+      - 'GangBeastsUnityProject/ExportedProject/**'
+      - 'GangBeastsUnityProject/AuxiliaryFiles/**'
+      - 'Assets/Scripts/**'
+      - 'Assets/Plugins/**'
+      - 'Assets/Editor/**'
 
 concurrency:
   group: gang-beasts-ios-${{ github.ref }}
