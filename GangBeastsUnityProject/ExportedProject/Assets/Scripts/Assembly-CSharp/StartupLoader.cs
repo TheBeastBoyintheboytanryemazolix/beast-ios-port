@@ -23,58 +23,6 @@ public class StartupLoader : MonoBehaviour
 		Load = 1
 	}
 
-	private sealed class _003CReadyChecker_003Ed__13 : IEnumerator<object>, IEnumerator, IDisposable
-	{
-		private int _003C_003E1__state;
-
-		private object _003C_003E2__current;
-
-		public StartupLoader _003C_003E4__this;
-
-		object IEnumerator<object>.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return null;
-			}
-		}
-
-		object IEnumerator.Current
-		{
-			[DebuggerHidden]
-			get
-			{
-				return null;
-			}
-		}
-
-		[DebuggerHidden]
-		public _003CReadyChecker_003Ed__13(int _003C_003E1__state)
-		{
-		}
-
-		[DebuggerHidden]
-		void IDisposable.Dispose()
-		{
-		}
-
-		private bool MoveNext()
-		{
-			return false;
-		}
-
-		bool IEnumerator.MoveNext()
-		{
-			return false;
-		}
-
-		[DebuggerHidden]
-		void IEnumerator.Reset()
-		{
-		}
-	}
-
 	[CompilerGenerated]
 	private sealed class _003CReadyChecker_003Ed__14 : IEnumerator<object>, IEnumerator, IDisposable
 	{
@@ -164,7 +112,6 @@ public class StartupLoader : MonoBehaviour
 	}
 
 	[IteratorStateMachine(typeof(_003CReadyChecker_003Ed__14))]
-	[IteratorStateMachine(typeof(_003CReadyChecker_003Ed__13))]
 	private IEnumerator ReadyChecker()
 	{
 		return null;
