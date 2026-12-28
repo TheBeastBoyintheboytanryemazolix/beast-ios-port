@@ -104,7 +104,7 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
 
                 // Replace overlapping auto-analysis functions with the exact
                 // method extent reported by Il2CppDumper.
-                java.util.List<Address> overlapping = new java.util.ArrayList<>();
+                java.util.Set<Address> overlapping = new java.util.LinkedHashSet<>();
                 Function containing = manager.getFunctionContaining(entry);
                 if (containing != null) overlapping.add(containing.getEntryPoint());
                 FunctionIterator functions = manager.getFunctions(entry, true);
