@@ -214,6 +214,52 @@ namespace GangBeasts.CI
                 entry.SetLabel("CostumeBundleDatabase", true, true);
             }
 
+            // Localization uses a label for all StringTable assets and a
+            // stable address for StringTable Shared Data. The AssetRipper export
+            // moved that shared asset under MonoBehaviour, so restore its original
+            // runtime key explicitly.
+            foreach (string path in allPaths)
+            {
+                if (!path.StartsWith("Assets/", StringComparison.Ordinal) ||
+                    AssetDatabase.IsValidFolder(path))
+                {
+                    continue;
+                }
+
+                string fileName = Path.GetFileName(path);
+                if (fileName.StartsWith("StringTable_", StringComparison.OrdinalIgnoreCase) &&
+                    string.Equals(Path.GetExtension(path), ".asset", StringComparison.OrdinalIgnoreCase))
+                {
+                    string guid = AssetDatabase.AssetPathToGUID(path);
+                    if (!string.IsNullOrEmpty(guid))
+                    {
+                        AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                        if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                        entry.SetLabel("Locale", true, true);
+                    }
+                }
+
+                if (string.Equals(fileName, "StringTable Shared Data.asset", StringComparison.OrdinalIgnoreCase))
+                {
+                    string guid = AssetDatabase.AssetPathToGUID(path);
+                    if (!string.IsNullOrEmpty(guid))
+                    {
+                        AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                        if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                        entry.address = "Assets/StringTable Shared Data.asset";
+                    }
+                }
+            }
+
+            const string localizationSettingsPath = "Assets/MonoBehaviour/LocalizationSettings.asset";
+            string localizationSettingsGuid = AssetDatabase.AssetPathToGUID(localizationSettingsPath);
+            if (!string.IsNullOrEmpty(localizationSettingsGuid))
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(localizationSettingsGuid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(localizationSettingsGuid, defaultGroup);
+                entry.address = "LocalizationSettings";
+            }
+
             // The original project stored these assets as legacy AssetBundles.
             // Their contents are now represented by Addressables groups above.
             AssetDatabase.StartAssetEditing();
