@@ -313,17 +313,14 @@ namespace Costumes
 
 		public IList<object> GetAssetKeys()
 		{
-			List<object> keys = new List<object>(3);
-			if (CostumesAssetBundleLoader.CostumePresetDatabaseRef != null)
+			// Native GetAssetKeys returns the two costume database dependency keys
+			// followed by the preset database AssetReference.
+			return new List<object>
 			{
-				keys.Add(CostumesAssetBundleLoader.CostumePresetDatabaseRef);
-			}
-			if (_beastLoader != null && _beastLoader.AssetsCache != null)
-			{
-				keys.Add(_beastLoader.AssetsCache);
-			}
-			keys.Add(CostumeDatabase.COSTUMES_LABEL);
-			return keys;
+				"CostumeDatabase",
+				"CostumeBundleDatabase",
+				CostumesAssetBundleLoader.CostumePresetDatabaseRef
+			};
 		}
 
 		public bool HasFinishedAsyncLoading()
