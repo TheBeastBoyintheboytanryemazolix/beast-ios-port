@@ -677,13 +677,40 @@ namespace GB.Setup
 				}
 			}
 
+			// The native LoadGlobal coroutine instantiates the persistent Global prefab
+			// only after the shared resource caches have completed.
+			if (_globalAssetRef == null)
+			{
+				_needsToReload = true;
+				Debug.LogError("GlobalSceneLoader has no Global prefab AssetReference.");
+				yield break;
+			}
+
+			AsyncOperationHandle<GameObject> globalCreator = _globalAssetRef.InstantiateAsync();
+			while (!globalCreator.IsDone)
+			{
+				if (_loadBar != null)
+				{
+					_loadBar.UpdateLoad(90 + Mathf.RoundToInt(globalCreator.PercentComplete * 10f));
+				}
+				yield return null;
+			}
+
+			if (globalCreator.Status != AsyncOperationStatus.Succeeded || globalCreator.Result == null)
+			{
+				_needsToReload = true;
+				Debug.LogError("GlobalSceneLoader failed to instantiate the Global prefab.", globalCreator.OperationException);
+				yield break;
+			}
+
+			// Global prefab components register their deferred activators from Awake.
+
 			if (_loadBar != null) _loadBar.UpdateLoad(100);
 		}
 
 		private IEnumerator LoadAsyncResources()
 		{
 			_postActivatorsStarted = false;
-			_deferredActivatorsStarted = false;
 
 			if (_downloader == null)
 			{
