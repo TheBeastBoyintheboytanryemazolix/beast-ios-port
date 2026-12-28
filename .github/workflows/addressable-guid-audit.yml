@@ -9,6 +9,8 @@ on:
         default: false
         type: boolean
   push:
+    branches:
+      - main
     paths:
       - "tools/repair_addressable_asset_guids.py"
       - ".github/workflows/addressable-guid-audit.yml"
@@ -28,7 +30,7 @@ jobs:
         run: |
           set -euo pipefail
           APPLY=false
-          if [ "${{ inputs.apply }}" = "true" ] || [[ "${{ github.event.head_commit.message || '' }}" == *"[apply-addressables]"* ]]; then
+          if [ "${{ inputs.apply }}" = "true" ] || [ "${{ github.event_name }}" = "push" ]; then
             APPLY=true
           fi
           if [ "$APPLY" = true ]; then
