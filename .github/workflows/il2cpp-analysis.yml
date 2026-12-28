@@ -47,6 +47,23 @@ jobs:
             find "$RUNNER_TEMP/il2cppdumper" -maxdepth 2 -type f -print
             exit 1
           fi
+          CONFIG="$(find "$RUNNER_TEMP/il2cppdumper" -maxdepth 2 -type f -name config.json -print -quit)"
+          if [ -z "$CONFIG" ]; then
+            echo "Il2CppDumper config.json was not present in the release archive."
+            exit 1
+          fi
+          python3 - "$CONFIG" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          path = Path(sys.argv[1])
+          config = json.loads(path.read_text(encoding="utf-8"))
+          config["ForceDump"] = True
+          config["RequireAnyKey"] = False
+          path.write_text(json.dumps(config, indent=2) + "\\n", encoding="utf-8")
+          print("Enabled Il2CppDumper ForceDump mode and disabled interactive key prompts.")
+          PY
           dotnet "$DUMPER" "$NATIVE" "$METADATA" "$PWD/analysis-output"
           test -s analysis-output/dump.cs
           test -s analysis-output/il2cpp.h
