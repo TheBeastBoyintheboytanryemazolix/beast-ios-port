@@ -134,9 +134,6 @@ namespace UnityStandardAssets.Utility
 		public void DelayedReset(float delay)
 		{
 		}
-
-		[IteratorStateMachine(typeof(_003CResetCoroutine_003Ed__7))]
-		[IteratorStateMachine(typeof(_003CResetCoroutine_003Ed__6))]
 		public IEnumerator ResetCoroutine(float delay)
 		{
 			return null;
