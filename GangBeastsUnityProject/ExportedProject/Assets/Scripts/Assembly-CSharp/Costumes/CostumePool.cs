@@ -331,10 +331,11 @@ namespace Costumes
 
 		public bool HasErrors()
 		{
-			return _isDone &&
-				(m_CostumeDatabase == null || !m_CostumeDatabase.IsLoaded ||
-				 m_CostumePresetDatabase == null ||
-				 (_beastLoader != null && _beastLoader.Status == AsyncOperationStatus.Failed));
+			// Native HasErrors reports an error only after initialization has
+			// finished, and then checks the two database object references.
+			// It does not treat the beast-resource cache's status as this
+			// loader's error flag.
+			return _isDone && (m_CostumeDatabase == null || m_CostumePresetDatabase == null);
 		}
 
 		private IEnumerator LoadCostumeAssets()
