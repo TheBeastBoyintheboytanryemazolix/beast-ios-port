@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Debug = UnityEngine.Debug;
 using System.Runtime.CompilerServices;
 using GB.Config;
 using GB.Core.Bootstrappers;
@@ -1021,7 +1022,7 @@ namespace GB.Setup
 
 		private bool AnyButtonCheck()
 		{
-			return Input.anyKeyDown || Input.touchCount > 0;
+			return UnityEngine.Input.anyKeyDown || UnityEngine.Input.touchCount > 0;
 		}
 	}
 }
