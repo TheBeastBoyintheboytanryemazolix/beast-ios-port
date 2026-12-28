@@ -153,9 +153,6 @@ namespace UnityStandardAssets.Utility
 		private void Update()
 		{
 		}
-
-		[IteratorStateMachine(typeof(_003CDragObject_003Ed__8))]
-		[IteratorStateMachine(typeof(_003CDragObject_003Ed__9))]
 		private IEnumerator DragObject(float distance)
 		{
 			return null;
