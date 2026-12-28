@@ -818,7 +818,7 @@ namespace GB.Setup
 
 			// The native LoadMenu path requests the menu scene through SceneLoader
 			// with activation deferred until the scene is ready.
-			menuLoader = sceneLoader.LoadScene("menu", UnityEngine.SceneManagement.LoadSceneMode.Single, false, 100);
+			menuLoader = sceneLoader.LoadScene("Menu", UnityEngine.SceneManagement.LoadSceneMode.Single, false, 100);
 			if (menuLoader == null)
 			{
 				_needsToReload = true;
