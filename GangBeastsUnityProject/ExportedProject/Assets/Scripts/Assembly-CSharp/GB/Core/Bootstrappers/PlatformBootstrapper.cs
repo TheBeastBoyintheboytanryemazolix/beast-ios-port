@@ -142,7 +142,6 @@ namespace GB.Core.Bootstrappers
 		{
 			if (newplatform == null) return;
 			newplatform.enabled = true;
-			BasePlatformManager.Initialized = true;
 		}
 
 		private static void CompleteBootstrap()
@@ -168,7 +167,6 @@ namespace GB.Core.Bootstrappers
 				platformCarrier = new GameObject("NonePlatformManager");
 				newplatform = platformCarrier.AddComponent<NonePlatformManager>();
 			}
-			BasePlatformManager.Initialized = newplatform != null;
 		}
 
 		private static void OnOnlineConnectionLost()
