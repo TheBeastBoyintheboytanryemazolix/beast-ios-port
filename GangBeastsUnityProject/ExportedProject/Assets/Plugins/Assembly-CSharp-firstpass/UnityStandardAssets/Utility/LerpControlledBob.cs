@@ -129,9 +129,6 @@ namespace UnityStandardAssets.Utility
 		{
 			return 0f;
 		}
-
-		[IteratorStateMachine(typeof(_003CDoBobCycle_003Ed__4))]
-		[IteratorStateMachine(typeof(_003CDoBobCycle_003Ed__5))]
 		public IEnumerator DoBobCycle()
 		{
 			return null;
