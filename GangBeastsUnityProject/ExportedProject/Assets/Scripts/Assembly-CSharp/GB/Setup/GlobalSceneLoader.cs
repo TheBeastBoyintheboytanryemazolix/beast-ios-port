@@ -778,16 +778,70 @@ namespace GB.Setup
 			}
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadMenu_003Ed__50))]
 		private IEnumerator LoadMenu()
 		{
-			return null;
+			SceneLoader sceneLoader = FindObjectOfType<SceneLoader>();
+			if (sceneLoader == null)
+			{
+				Debug.LogError("GlobalSceneLoader could not find SceneLoader.");
+				_needsToReload = true;
+				yield break;
+			}
+
+			// The native LoadMenu path requests the menu scene through SceneLoader
+			// with activation deferred until the scene is ready.
+			menuLoader = sceneLoader.LoadScene("menu", UnityEngine.SceneManagement.LoadSceneMode.Single, false, 100);
+			if (menuLoader == null)
+			{
+				_needsToReload = true;
+				yield break;
+			}
+
+			while (menuLoader.Status == AsyncOperationStatus.None || menuLoader.Loading)
+			{
+				yield return null;
+			}
+
+			if (menuLoader.Status != AsyncOperationStatus.Succeeded)
+			{
+				_needsToReload = true;
+				Debug.LogError("GlobalSceneLoader failed to load the menu scene.");
+				yield break;
+			}
+
+			if (menuLoader.NeedsActivated)
+			{
+				menuLoader.ActivateScene();
+			}
+
+			while (!menuLoader.IsDone)
+			{
+				yield return null;
+			}
 		}
 
-		[IteratorStateMachine(typeof(_003CFadeLoading_003Ed__51))]
 		private IEnumerator FadeLoading()
 		{
-			return null;
+			if (_loadCanvas == null)
+			{
+				yield break;
+			}
+
+			float startAlpha = _loadCanvas.alpha;
+			float elapsed = 0f;
+			while (elapsed < _loadFadeTime)
+			{
+				float t = _loadFadeTime > 0f ? Mathf.Clamp01(elapsed / _loadFadeTime) : 1f;
+				_loadCanvas.alpha = Mathf.Lerp(startAlpha, 0f, t);
+				elapsed += Time.unscaledDeltaTime;
+				yield return null;
+			}
+
+			_loadCanvas.alpha = 0f;
+			if (_loadingScreen != null)
+			{
+				_loadingScreen.SetActive(false);
+			}
 		}
 
 		[IteratorStateMachine(typeof(_003CDisplaySplashScreen_003Ed__52))]
@@ -820,10 +874,38 @@ namespace GB.Setup
 		{
 		}
 
-		[IteratorStateMachine(typeof(_003CStart_003Ed__55))]
 		private IEnumerator Start()
 		{
-			return null;
+			_startResourcesLoaded = false;
+			Instance = this;
+			_networkSetup = FindObjectOfType<NetworkBootstrapper>();
+
+			yield return LoadGlobal();
+			if (_needsToReload)
+			{
+				Debug.LogError("Global resource loading failed; menu startup is blocked.");
+				yield break;
+			}
+
+			yield return LoadAsyncResources();
+			if (_needsToReload)
+			{
+				Debug.LogError("Asynchronous resource initialization failed; menu startup is blocked.");
+				yield break;
+			}
+
+			_startResourcesLoaded = true;
+			if (StopBeforeMenu)
+			{
+				OnStoppedBeforeMenu?.Invoke();
+				yield break;
+			}
+
+			yield return LoadMenu();
+			if (!_needsToReload)
+			{
+				yield return FadeLoading();
+			}
 		}
 
 		private bool IsBlocked()
