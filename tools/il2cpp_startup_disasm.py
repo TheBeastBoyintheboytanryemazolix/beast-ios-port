@@ -95,6 +95,11 @@ for cls, method, rva in entries:
     unique.setdefault((method, rva), (cls, method, rva))
 entries = sorted(unique.values(), key=lambda item: item[2])
 
+index_lines = ["Gang Beasts Android IL2CPP startup method index", ""]
+for cls, method, rva in entries:
+    index_lines.append(f"0x{rva:08X}  {cls}.{method}")
+output_path.with_name("startup-method-index.txt").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
+
 lines = [
     "Gang Beasts Android IL2CPP startup-path disassembly",
     f"Binary: {binary}",
@@ -104,8 +109,8 @@ lines = [
     "",
 ]
 for cls, method, rva in entries:
-    following = next((x for x in all_rvas if x > rva), rva + 0x300)
-    stop = min(rva + 0x300, following)
+    following = next((x for x in all_rvas if x > rva), rva + 0x1000)
+    stop = following
     if stop <= rva:
         stop = rva + 4
     cmd = [
