@@ -265,7 +265,7 @@ jobs:
               meta = Path(str(scene) + ".meta")
               if not meta.is_file():
                   raise SystemExit(f"Scene is missing its Unity .meta file: {scene}")
-              match = re.search(r"(?m)^guid:\\s*([0-9a-fA-F]{32})\\s*$", meta.read_text(encoding="utf-8"))
+              match = re.search(r"(?m)^guid:\s*([0-9a-fA-F]{32})\s*$", meta.read_text(encoding="utf-8"))
               if not match:
                   raise SystemExit(f"Scene metadata has no valid GUID: {meta}")
               rel = "Assets/" + scene.relative_to(assets).as_posix()
@@ -276,15 +276,15 @@ jobs:
               ])
 
           content = (
-              "%YAML 1.1\\n"
-              "%TAG !u! tag:unity3d.com,2011:\\n"
-              "--- !u!1045 &1\\n"
-              "EditorBuildSettings:\\n"
-              "  serializedVersion: 2\\n"
-              "  m_ObjectHideFlags: 0\\n"
-              "  m_Scenes:\\n"
-              + "\\n".join(entries) + "\\n"
-              "  m_configObjects: {}\\n"
+              "%YAML 1.1\n"
+              "%TAG !u! tag:unity3d.com,2011:\n"
+              "--- !u!1045 &1\n"
+              "EditorBuildSettings:\n"
+              "  serializedVersion: 2\n"
+              "  m_ObjectHideFlags: 0\n"
+              "  m_Scenes:\n"
+              + "\n".join(entries) + "\n"
+              "  m_configObjects: {}\n"
           )
           output = project / "ProjectSettings/EditorBuildSettings.asset"
           output.write_text(content, encoding="utf-8")
