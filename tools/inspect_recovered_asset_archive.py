@@ -54,7 +54,7 @@ def main() -> int:
         for info in infos:
             if not info.filename.lower().endswith(".cs.meta"):
                 continue
-            class_name = Path(info.filename[:-9]).name
+            class_name = Path(info.filename[:-5]).stem
             if class_name not in SCRIPTABLE_CLASSES:
                 continue
             try:
@@ -66,6 +66,7 @@ def main() -> int:
                 script_guid_to_class[meta_match.group(1).lower()] = class_name
 
         scriptable_object_candidates = []
+        selected_paths = set()
 
         for info in infos:
             lower = info.filename.lower()
@@ -98,7 +99,6 @@ def main() -> int:
                 for guid in matched:
                     guid_hits[guid].append(info.filename)
 
-        selected_paths = set()
         folder_tokens = (
             "/Assets/MonoBehaviour/",
             "/Assets/Costumes/BundleAssets/ScriptableObjects/",
