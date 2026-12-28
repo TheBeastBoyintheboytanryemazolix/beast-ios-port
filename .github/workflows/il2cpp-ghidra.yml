@@ -13,10 +13,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: gangbeasts-il2cpp-ghidra-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   decompile:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - name: Check out repository and Android IL2CPP inputs
         uses: actions/checkout@v4
