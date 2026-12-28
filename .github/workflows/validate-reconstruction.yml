@@ -10,7 +10,7 @@ on:
       - 'tools/normalize_il2cpp_sources.py'
   workflow_dispatch:
 concurrency:
-  group: gang-beasts-reconstruction-validation-${{ github.ref }}
+  group: gang-beasts-reconstruction-validation
   cancel-in-progress: true
 
 permissions:
