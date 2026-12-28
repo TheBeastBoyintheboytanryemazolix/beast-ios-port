@@ -6,6 +6,7 @@ namespace GB.Misc
 	{
 		private void Awake()
 		{
+			UnityEngine.Object.DontDestroyOnLoad(gameObject);
 		}
 	}
 }
