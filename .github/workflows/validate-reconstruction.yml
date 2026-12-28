@@ -27,7 +27,7 @@ permissions:
 jobs:
   unity-ios-compile:
     name: Unity 2021.3.45f2 iOS compile validation
-    runs-on: ubuntu-latest
+    runs-on: macos-15
     timeout-minutes: 120
     steps:
       - name: Check out selected project
