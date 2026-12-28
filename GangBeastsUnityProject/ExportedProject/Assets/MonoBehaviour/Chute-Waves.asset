@@ -1,0 +1,133 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 710a64174da91f7b1bec7b2b6eb14312, type: 3}
+  m_Name: Chute-Waves
+  m_EditorClassIdentifier:
+  beastTypePref:
+  - {fileID: 1709254077376921, guid: bc30ba3eb9ea8af4dbb8888edeed4e8f, type: 2}
+  - {fileID: 1709254077376921, guid: c40da9e6f300a0144a3b9b697cec2ccc, type: 2}
+  - {fileID: 1709254077376921, guid: 893aadc9fd3a6fc47afe103cf27a917a, type: 2}
+  fallbackColourIndex: 010000000400000001000000020000000700000008000000
+  fallbackSpawnLocations:
+  fallbackCostumes:
+  - Railway Worker
+  - Railway Worker 2
+  - Grounds keeper
+  - Grounds keeper female
+  levelWaves:
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 2
+  - beginCode: GAME_WAVES_WAVE_START
+    beginColour: {r: 1, g: 1, b: 1, a: 1}
+    endCode: GAME_WAVES_WAVE_WON
+    endColour: {r: 1, g: 1, b: 1, a: 1}
+    beasts:
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 1
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 0
+    - colour: -1
+      gangID: 10
+      costumeFallback: 1
+      costume:
+      type: 2
+  overCode: GAME_WAVES_WAVE_LOST
+  overColour: {r: 1, g: 1, b: 1, a: 1}

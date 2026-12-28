@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b73ef9361cc530e9820d4ce9e0b8a69, type: 3}
+  m_Name: GBPantallaCargaDatos
+  m_EditorClassIdentifier:
+  fondos:
+  - mapa: ALLEY
+    textura: {fileID: 2800000, guid: fcd0b3e56c877d5468b0935eb2b8490b, type: 3}
+  - mapa: BILLBOARD
+    textura: {fileID: 2800000, guid: 70822d9138536944ea698a7bfc63e776, type: 3}
+  - mapa: BLIMP
+    textura: {fileID: 2800000, guid: 7fc7d70f852aa3c409830800d382a366, type: 3}
+  - mapa: BUOY
+    textura: {fileID: 2800000, guid: f8bddda87a9145f49b89b044af128753, type: 3}
+  - mapa: CHUTE
+    textura: {fileID: 2800000, guid: 62e2561dd2661284fb5927990afd8745, type: 3}
+  - mapa: CONTAINERS
+    textura: {fileID: 2800000, guid: 14693811c040fb04385a58125157717a, type: 3}
+  - mapa: ELEVATORS
+    textura: {fileID: 2800000, guid: 9d203c0cfd84fd44eb38010bed9dce09, type: 3}
+  - mapa: GIRDERS
+    textura: {fileID: 2800000, guid: 77f7c88195f8cd44c84d060f181ea7d0, type: 3}
+  - mapa: GONDOLA
+    textura: {fileID: 2800000, guid: beefabd4442fd774bb08fc91371c1066, type: 3}
+  - mapa: WHEEL
+    textura: {fileID: 2800000, guid: 98022cee516437349b50fea67ee72580, type: 3}
+  - mapa: VENTS
+    textura: {fileID: 2800000, guid: 09ed5ada58e329041a25818173dd24e1, type: 3}
+  - mapa: TRUCKS
+    textura: {fileID: 2800000, guid: ecdb115a209285d4ab1ed9b328deb2bc, type: 3}
+  - mapa: TOWERS
+    textura: {fileID: 2800000, guid: be0106bd168d2a94ea67b210ab96c130, type: 3}
+  - mapa: SUBWAY
+    textura: {fileID: 2800000, guid: 577783e9ccc3b97439e1f1645d53d6f8, type: 3}
+  - mapa: ROOFTOP
+    textura: {fileID: 2800000, guid: 8397bfa65212ecc4db9b214aeec8c66f, type: 3}
+  - mapa: RING
+    textura: {fileID: 2800000, guid: 8d42f455e99882a44b8a8a2575820059, type: 3}
+  - mapa: INCINERATOR
+    textura: {fileID: 2800000, guid: bed69045b811a3349bad98773c3f717f, type: 3}
+  - mapa: GRIND
+    textura: {fileID: 2800000, guid: a2bb2aa39b69707488181dc2316659e6, type: 3}
+  - mapa: AQUARIUM
+    textura: {fileID: 2800000, guid: 263221da73b4877409f85f1fd2360b7c, type: 3}
+  - mapa: CRANE
+    textura: {fileID: 2800000, guid: a9d66ab19478e6440b4b84590e1d066e, type: 3}
+  - mapa: LIGHTHOUSE
+    textura: {fileID: 2800000, guid: 431a332ad9009e145ab5a0b1208b85aa, type: 3}
+  - mapa: TRAIN
+    textura: {fileID: 2800000, guid: afb0242f41e8fd545b6a0a3c0b781a77, type: 3}
+  - mapa: TRAWLER
+    textura: {fileID: 2800000, guid: f0fb709fe9c5a784e9aa4f1108286135, type: 3}
+  - mapa: DAM
+    textura: {fileID: 2800000, guid: a2b3516b8cf6bff479d24687d965438a, type: 3}
+  - mapa: STREET
+    textura: {fileID: 2800000, guid: aa616a5c80a660348b9bbc617cd8154d, type: 3}
+  - mapa: SUMMIT
+    textura: {fileID: 2800000, guid: 0140aaebb0f6b5049bd1d0ed1d384cc1, type: 3}
+  miniaturas:
+  - mapa: AQUARIUM
+    textura: {fileID: 2800000, guid: e3c0c86eb97e58f409bc5f9cdb226047, type: 3}
+  - mapa: BILLBOARD
+    textura: {fileID: 2800000, guid: 7ce16c73e79399e47ac23af936d2c32a, type: 3}
+  - mapa: BLIMP
+    textura: {fileID: 2800000, guid: 53914cf3ebc84f548b85ef85e7810cd9, type: 3}
+  - mapa: BUOY
+    textura: {fileID: 2800000, guid: 34eaf1916e5b7484c84bf68fd5f7bba9, type: 3}
+  - mapa: CHUTE
+    textura: {fileID: 2800000, guid: 99ca2fc68779f1a4b968df0001432cf9, type: 3}
+  - mapa: CONTAINERS
+    textura: {fileID: 2800000, guid: f56052b6849ccc74982a84b08b11528e, type: 3}
+  - mapa: CRANE
+    textura: {fileID: 2800000, guid: bba4045fdb75f3e46ae75c016979dc1f, type: 3}
+  - mapa: DAM
+    textura: {fileID: 2800000, guid: 3a1e90eb91009b9479035b0714f58efd, type: 3}
+  - mapa: ELEVATORS
+    textura: {fileID: 2800000, guid: dfc22956eecac1e439fd6fe370473be7, type: 3}
+  - mapa: GIRDERS
+    textura: {fileID: 2800000, guid: a31c2b0658ece8b4183cff6fbb5ae1fa, type: 3}
+  - mapa: GONDOLA
+    textura: {fileID: 2800000, guid: 38501f769e5b6954281d38b3db407a02, type: 3}
+  - mapa: GRIND
+    textura: {fileID: 2800000, guid: 99659ac867f5bb14faff1c3082beb831, type: 3}
+  - mapa: INCINERATOR
+    textura: {fileID: 2800000, guid: 2afb7ee07a288f748bc18f27e5b9a63a, type: 3}
+  - mapa: LIGHTHOUSE
+    textura: {fileID: 2800000, guid: b31706c8220053948ab6628d798afb23, type: 3}
+  - mapa: RING
+    textura: {fileID: 2800000, guid: f0743f2e7a1384846adbce74296c3ed7, type: 3}
+  - mapa: ROOFTOP
+    textura: {fileID: 2800000, guid: 8f6f8fabfe90568489ad16889c0f47c9, type: 3}
+  - mapa: STREETSREMAKE
+    textura: {fileID: 2800000, guid: 67542832614c7d14285e4328802bc4c0, type: 3}
+  - mapa: SUBWAY
+    textura: {fileID: 2800000, guid: 2247d413047aeaa4a8d43982f9444950, type: 3}
+  - mapa: SUMMIT
+    textura: {fileID: 2800000, guid: d64e2315953ce9d4bbc77fcee7c50483, type: 3}
+  - mapa: TOWERS
+    textura: {fileID: 2800000, guid: 567c9592c73712346b85ad7426d18590, type: 3}
+  - mapa: TRAIN
+    textura: {fileID: 2800000, guid: 7c97aaabcd980e7488f3fd1c76540b53, type: 3}
+  - mapa: TRAWLER
+    textura: {fileID: 2800000, guid: 6dc443d4a29901e47843a7aa6273194d, type: 3}
+  - mapa: TRUCKS
+    textura: {fileID: 2800000, guid: 1e49a07aa0fdce540b75a1b836063295, type: 3}
+  - mapa: VENTS
+    textura: {fileID: 2800000, guid: 228909a8a167a494196f40fafda84a67, type: 3}
+  - mapa: WHEEL
+    textura: {fileID: 2800000, guid: e5ba50283018c784f887938f167e97ff, type: 3}
+  - mapa: ALLEY
+    textura: {fileID: 2800000, guid: b4b09673ef0bbfd42857ba009d1fbc0e, type: 3}
+  pictogramas:
+  - nombre: agarrar
+    textura: {fileID: 2800000, guid: 9e735fecc1bc4ec4397e0d41ee1b9f58, type: 3}
+  - nombre: arrastrar
+    textura: {fileID: 2800000, guid: 9e16f768e2f544346bceb2b7620f1f94, type: 3}
+  - nombre: cabezazo
+    textura: {fileID: 2800000, guid: e51949d9aee016a4d8f859c1597547db, type: 3}
+  - nombre: correr
+    textura: {fileID: 2800000, guid: 4018c0cda209ee14781c61510aae09cd, type: 3}
+  - nombre: despertar
+    textura: {fileID: 2800000, guid: 0eb43116470769447aa2e49186f01062, type: 3}
+  - nombre: gatear
+    textura: {fileID: 2800000, guid: 3fa877e7a66c25f4bb9da4d587b65c11, type: 3}
+  - nombre: golpe
+    textura: {fileID: 2800000, guid: ed06e01c01aaae7418e01b836eeef340, type: 3}
+  - nombre: lanzar
+    textura: {fileID: 2800000, guid: 64f3e4cb803b8df43ab422d992487e3d, type: 3}
+  - nombre: levantar
+    textura: {fileID: 2800000, guid: fe00fc1771071644f8044a560daf491f, type: 3}
+  - nombre: noqueado
+    textura: {fileID: 2800000, guid: 7d3c2b72422834048ae8320a08aa2bcc, type: 3}
+  - nombre: patada
+    textura: {fileID: 2800000, guid: 3fd9018a00e252446a0e6d1372d26cda, type: 3}
+  - nombre: sentarse
+    textura: {fileID: 2800000, guid: 7abf89bf397e1de4ca7ffc55733f472a, type: 3}
+  - nombre: trepar1
+    textura: {fileID: 2800000, guid: 304a9d8048ce42a478a2961d7496d3f1, type: 3}
+  - nombre: trepar2
+    textura: {fileID: 2800000, guid: d1bfe9f517fe6754ba78d456500e3463, type: 3}
+  - nombre: trepar3
+    textura: {fileID: 2800000, guid: 15a53fc8557746140b35dd6ca0d72d4c, type: 3}
+  - nombre: trepar4
+    textura: {fileID: 2800000, guid: ec79238add0a8b84bb1a4452b8d94e88, type: 3}
+  - nombre: voladora
+    textura: {fileID: 2800000, guid: be186f800870a29409a9a81bf4a0b324, type: 3}
+  controlesEs: {fileID: 2800000, guid: f20f2630c52c40d4cac031fb15d9414d, type: 3}
+  controlesEn: {fileID: 2800000, guid: af204f5f45c66c646b1eaa7830edbef6, type: 3}
+  vineta: {fileID: 2800000, guid: f0c613db72bb3d441b5b7db3579a3dce, type: 3}
+  fuente: {fileID: 11400000, guid: f7ff6e68e5b15a341a2749b890f9143c, type: 2}
+  tinte: {r: 0.46, g: 0.4, b: 0.24, a: 1}

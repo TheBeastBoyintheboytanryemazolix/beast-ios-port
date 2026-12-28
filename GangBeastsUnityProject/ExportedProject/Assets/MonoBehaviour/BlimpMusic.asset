@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: BlimpMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 5aa1d431b674905468c57a9266e4b058, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 1f4047158ceb4d34c87f3f59c1797156, type: 3}
+    bSide: {fileID: 8300000, guid: 1b6c139f609840d4c994f6ace13432fe, type: 3}
+    drums: {fileID: 8300000, guid: 37178b3daef7a8d4e8956f713bee0363, type: 3}
+    warpA: {fileID: 8300000, guid: a4a799ff46bd0eb45b37455115f648cb, type: 3}
+    warpB: {fileID: 8300000, guid: e3b61eb8a27ca7541b8d32148b957c81, type: 3}
+    ambience: {fileID: 8300000, guid: 462627846dd91b74d95e97cbae12cc2c, type: 3}
+  sceneName:

@@ -1,0 +1,2028 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: StringTable Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: StringTable
+  m_TableCollectionNameGuidString: 4bead2d39e5432445b88863c901d9f16
+  m_Entries:
+  - m_Id: 1706354442240
+    m_Key: APPLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706421551104
+    m_Key: BACK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706421551105
+    m_Key: CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706421551106
+    m_Key: COLOUR_BLUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706425745408
+    m_Key: COLOUR_GREEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706425745409
+    m_Key: COLOUR_PINK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706425745410
+    m_Key: COLOUR_PURPLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706425745411
+    m_Key: COLOUR_RED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939712
+    m_Key: COLOUR_TAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939713
+    m_Key: COLOUR_TEAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939714
+    m_Key: COLOUR_YELLOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939715
+    m_Key: COLOUR_ORANGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939716
+    m_Key: COLOUR_BROWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939717
+    m_Key: COLOUR_LIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939718
+    m_Key: COLOUR_MAGENTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939719
+    m_Key: CONFIRM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939720
+    m_Key: CONTINUE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939721
+    m_Key: GAME_DRAW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939722
+    m_Key: GAME_OVER_SOLO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939723
+    m_Key: GAME_QUIT_PROMPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939724
+    m_Key: GAME_ROUND_DRAW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939725
+    m_Key: GAME_ROUND_WINNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939726
+    m_Key: GAME_ROUND_WINNERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939727
+    m_Key: GAME_WAVES_WAVE_LOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939728
+    m_Key: GAME_WAVES_WAVE_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939729
+    m_Key: GAME_WINNER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939730
+    m_Key: GAME_WINNERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939731
+    m_Key: GAMEMODE_NAME_FOOTBALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939732
+    m_Key: GAMEMODE_NAME_GANG_MELEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939733
+    m_Key: GAMEMODE_NAME_MELEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939734
+    m_Key: GAMEMODE_NAME_WAVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939735
+    m_Key: GAMESTATE_LOADING_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939736
+    m_Key: GLOBAL_ENTITLEMENT_FAILED_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939737
+    m_Key: GRAPHICS_CUSTOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939738
+    m_Key: GRAPHICS_FULLSCREEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706429939739
+    m_Key: GRAPHICS_FXAA_HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134016
+    m_Key: GRAPHICS_FXAA_LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134017
+    m_Key: GRAPHICS_FXAA_MEDIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134018
+    m_Key: GRAPHICS_HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134019
+    m_Key: GRAPHICS_HIGHEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134020
+    m_Key: GRAPHICS_LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134021
+    m_Key: GRAPHICS_LOWEST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134022
+    m_Key: GRAPHICS_MEDIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134023
+    m_Key: GRAPHICS_TXAA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134024
+    m_Key: GRAPHICS_WINDOWED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134025
+    m_Key: INGAME_JOIN_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134026
+    m_Key: INGAME_JOIN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134027
+    m_Key: INPUT_ACTION_
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134028
+    m_Key: INPUT_ACTION_DUCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134029
+    m_Key: INPUT_ACTION_JUMP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134030
+    m_Key: INPUT_ACTION_KICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134031
+    m_Key: INPUT_ACTION_LEFT PUNCH / GRAB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134032
+    m_Key: INPUT_ACTION_LIFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134033
+    m_Key: INPUT_ACTION_MOVE HORIZONTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134034
+    m_Key: INPUT_ACTION_MOVE VERTICAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134035
+    m_Key: INPUT_ACTION_NEXT CAMERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134036
+    m_Key: INPUT_ACTION_NEXT SPECTATOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134037
+    m_Key: INPUT_ACTION_PREVIOUS CAMERA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134038
+    m_Key: INPUT_ACTION_PREVIOUS SPECTATOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134039
+    m_Key: INPUT_ACTION_PUSH-TO-TALK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134040
+    m_Key: INPUT_ACTION_RIGHT PUNCH / GRAB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134041
+    m_Key: INPUT_ACTION_SHOW NAME TAGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134042
+    m_Key: INPUT_ACTION_SHOW NAME TAGS XBOX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134043
+    m_Key: InterfaceSETTINGS_AUDIO_INTERFACE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134044
+    m_Key: KEYPAD_DELETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134045
+    m_Key: KEYPAD_ENTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134046
+    m_Key: LANGUAGE_BRAZILIAN_PORTUGUESE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134047
+    m_Key: LANGUAGE_FRENCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134048
+    m_Key: LANGUAGE_GERMAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134049
+    m_Key: LANGUAGE_ITALIAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134050
+    m_Key: LANGUAGE_SPANISH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134051
+    m_Key: LANGUAGE_JAPANESE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134052
+    m_Key: LANGUAGE_SIMPLIFIED_CHINESE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134053
+    m_Key: LANGUAGE_TRADITIONAL_CHINESE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134054
+    m_Key: LANGUAGE_KOREAN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134055
+    m_Key: LEAVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134056
+    m_Key: LOADING_SCORE_GAME_OVER_LOADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706434134057
+    m_Key: LOADING_SCORE_GAME_OVER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328320
+    m_Key: LOADING_SCORE_ROUND_OVER_LOADING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328321
+    m_Key: LOADING_SCORE_SCORE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328322
+    m_Key: LOADING_SCORE_USERNAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328323
+    m_Key: LOADSCREEN_SUBTITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328324
+    m_Key: LOADSCREEN_SUBTITLE_TRAWLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328325
+    m_Key: LOADSCREEN_SUBTITLE_AQUARIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328326
+    m_Key: LOADSCREEN_SUBTITLE_BILLBOARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328327
+    m_Key: LOADSCREEN_SUBTITLE_BLIMP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328328
+    m_Key: LOADSCREEN_SUBTITLE_BUOY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328329
+    m_Key: LOADSCREEN_SUBTITLE_CHUTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328330
+    m_Key: LOADSCREEN_SUBTITLE_CONTAINERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328331
+    m_Key: LOADSCREEN_SUBTITLE_ELEVATORS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706438328332
+    m_Key: LOADSCREEN_SUBTITLE_GIRDERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522624
+    m_Key: LOADSCREEN_SUBTITLE_GONDOLA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522625
+    m_Key: LOADSCREEN_SUBTITLE_GRIND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522626
+    m_Key: LOADSCREEN_SUBTITLE_INCINERATOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522627
+    m_Key: LOADSCREEN_SUBTITLE_RING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522628
+    m_Key: LOADSCREEN_SUBTITLE_SUBWAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522629
+    m_Key: LOADSCREEN_SUBTITLE_TOWERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522630
+    m_Key: LOADSCREEN_SUBTITLE_TRUCKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522631
+    m_Key: LOADSCREEN_SUBTITLE_VENTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522632
+    m_Key: LOADSCREEN_SUBTITLE_WHEEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522633
+    m_Key: LOADSCREEN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522634
+    m_Key: LOADSCREEN_TITLE_GANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522635
+    m_Key: LOADSCREEN_TITLE_MELEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522636
+    m_Key: LOADSCREEN_TITLE_WAVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522637
+    m_Key: LOBBY_CREATE_FAILED_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522638
+    m_Key: LOBBY_CREATE_FAILED_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522639
+    m_Key: LOBBY_CREATE_FAILED_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522640
+    m_Key: LOBBY_INVITE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522641
+    m_Key: MATCHMAKING_STATUS_CONNECTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522642
+    m_Key: MATCHMAKING_STATUS_CONNECTING_TO_SERVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522643
+    m_Key: MATCHMAKING_STATUS_FINDING_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522644
+    m_Key: MATCHMAKING_STATUS_REQUEST_SENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522645
+    m_Key: MATCHMAKING_STATUS_SETTING_UP_SERVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522646
+    m_Key: MATCHMAKING_UI_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522647
+    m_Key: MATCHMAKING_UI_LEAVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522648
+    m_Key: MATCHMAKING_UI_READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522649
+    m_Key: MENU_ACCEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522650
+    m_Key: MENU_APPLY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522651
+    m_Key: MENU_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522652
+    m_Key: MENU_CHANGE_COSTUME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522653
+    m_Key: MENU_CHANGE_COSTUME_COLOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522654
+    m_Key: MENU_CHANGE_GANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522655
+    m_Key: MENU_COSTUMEDESIGN_Apply
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522656
+    m_Key: MENU_COSTUMEDESIGN_COLOURS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522657
+    m_Key: MENU_COSTUMEDESIGN_EDIT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522658
+    m_Key: MENU_COSTUMEDESIGN_NEW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522659
+    m_Key: MENU_COSTUMEDESIGN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522660
+    m_Key: MENU_COSTUMEDESIGN_TOOL_COLOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522661
+    m_Key: MENU_COSTUMEDESIGN_TOOL_DELETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522662
+    m_Key: MENU_COSTUMEDESIGN_TOOL_EDIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522663
+    m_Key: MENU_COSTUMEDESIGN_TOOL_RANDOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706442522664
+    m_Key: MENU_COSTUMEDESIGN_TOOL_RESET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716928
+    m_Key: MENU_COSTUMEDESIGN_TOOL_SAVE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716929
+    m_Key: MENU_COSTUMEDESIGN_TOOL_VOICE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716930
+    m_Key: MENU_COSTUMEDESIGN_TOTAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716931
+    m_Key: MENU_COSTUMEDESIGN_VOICES_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716932
+    m_Key: MENU_DISCARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716933
+    m_Key: MENU_EDIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716934
+    m_Key: MENU_GAME_MODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716935
+    m_Key: MENU_GOALS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716936
+    m_Key: MENU_INVITE_FRIEND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716937
+    m_Key: MENU_INVITE_TO_PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716938
+    m_Key: MENU_LOBBY_ACCEPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716939
+    m_Key: MENU_LOBBY_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716940
+    m_Key: MENU_LOCAL_2TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716941
+    m_Key: MENU_MAIN_COSTUMES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716942
+    m_Key: MENU_MAIN_LOCAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716943
+    m_Key: MENU_MAIN_ONLINE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716944
+    m_Key: MENU_MAIN_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716945
+    m_Key: MENU_MAIN_SETTING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716946
+    m_Key: MENU_NAVIGATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716947
+    m_Key: MENU_ONLINE_DIRET_CONNECT_CONNECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716948
+    m_Key: MENU_ONLINE_DIRET_CONNECT_IP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716949
+    m_Key: MENU_ONLINE_DIRET_CONNECT_PORT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716950
+    m_Key: MENU_ONLINE_JOIN_INVITE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716951
+    m_Key: MENU_ONLINE_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716952
+    m_Key: MENU_PARTY_CUSTOMISE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716953
+    m_Key: MENU_PARTY_FIND_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716954
+    m_Key: MENU_PARTY_HOST_SEARCHING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716955
+    m_Key: MENU_PARTY_JOIN_GAME_INVITE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716956
+    m_Key: MENU_PARTY_JOIN_HOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716957
+    m_Key: MENU_PARTY_JOIN_PARTY_INVITE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716958
+    m_Key: MENU_PARTY_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716959
+    m_Key: MENU_ROTATE_BEAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716960
+    m_Key: MENU_ROUNDS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716961
+    m_Key: MENU_STAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716962
+    m_Key: MENU_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716963
+    m_Key: MENU_START_START
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716964
+    m_Key: MENU_TIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716965
+    m_Key: MENU_TOGGLE_PUBLIC_PRIVATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716966
+    m_Key: MENU_TOGGLE_TO_PUBLIC_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716967
+    m_Key: MENU_WINS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716968
+    m_Key: MODAL_PRESS_ANY_KEY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716969
+    m_Key: NUMBER_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716970
+    m_Key: NUMBER_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716971
+    m_Key: NUMBER_10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716972
+    m_Key: NUMBER_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716973
+    m_Key: NUMBER_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716974
+    m_Key: NUMBER_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716975
+    m_Key: NUMBER_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716976
+    m_Key: NUMBER_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716977
+    m_Key: NUMBER_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716978
+    m_Key: NUMBER_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716979
+    m_Key: NUMBER_9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716980
+    m_Key: OK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716981
+    m_Key: PARTY_LOADING_CREATING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716982
+    m_Key: PARTY_LOADING_JOINING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716983
+    m_Key: PARTY_LOADING_LEAVING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716984
+    m_Key: PARTY_START_COUNT_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716985
+    m_Key: PARTY_START_COUNT_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716986
+    m_Key: PARTY_START_COUNT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716987
+    m_Key: PASSWORD_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716988
+    m_Key: PAUSE_MAIN_MULTIPLAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706446716989
+    m_Key: PAUSE_MAIN_RESUME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105536
+    m_Key: PAUSE_MAIN_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105537
+    m_Key: PAUSE_MENU_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105538
+    m_Key: PAUSE_MULTIPLAYER_INVITE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105539
+    m_Key: PAUSE_MULTIPLAYER_MUTE_PLAYER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105540
+    m_Key: PAUSE_MULTIPLAYER_MUTE_PLAYER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105541
+    m_Key: PAUSE_MULTIPLAYER_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105542
+    m_Key: PAUSE_MULTIPLAYER_VOTE_KICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105543
+    m_Key: PAUSE_MULTIPLAYER_VOTE_KICK_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105544
+    m_Key: PLATFORM_LOADING_LOCAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105545
+    m_Key: PLATFORM_SAVING_LOCAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105546
+    m_Key: PLAYER_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105547
+    m_Key: PLAYER_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105548
+    m_Key: PLAYER_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105549
+    m_Key: PLAYER_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105550
+    m_Key: PLAYER_5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105551
+    m_Key: PLAYER_6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105552
+    m_Key: PLAYER_7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105553
+    m_Key: PLAYER_8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105554
+    m_Key: READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105555
+    m_Key: RECONNECT_ERROR_QUIT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105556
+    m_Key: RECONNECT_ERROR_RECONN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105557
+    m_Key: SCOREBOARD_PING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105558
+    m_Key: SCOREBOARD_USER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105559
+    m_Key: SERVER_GAMESTATE_START_COUNT_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105560
+    m_Key: SERVER_GAMESTATE_START_COUNT_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105561
+    m_Key: SERVER_GAMESTATE_START_COUNT_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105562
+    m_Key: SERVER_GAMESTATE_START_COUNT_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105563
+    m_Key: SETIINGS_AUDIO_VOIP_ALWAYS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105564
+    m_Key: SETIINGS_AUDIO_VOIP_MIC_FOUND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105565
+    m_Key: SETTINGS_AUDIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105566
+    m_Key: SETTINGS_AUDIO_INTERFACE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105567
+    m_Key: SETTINGS_AUDIO_MASTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105568
+    m_Key: SETTINGS_AUDIO_MUSIC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105569
+    m_Key: SETTINGS_AUDIO_SFX
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105570
+    m_Key: SETTINGS_AUDIO_SUBTITLE_VOIP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105571
+    m_Key: SETTINGS_AUDIO_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105572
+    m_Key: SETTINGS_AUDIO_VOCAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105573
+    m_Key: SETTINGS_AUDIO_VOICE_ENABLED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105574
+    m_Key: SETTINGS_AUDIO_VOIP_INPUTSTYLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105575
+    m_Key: SETTINGS_AUDIO_VOIP_MIC_CHECK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105576
+    m_Key: SETTINGS_AUDIO_VOIP_MUTEALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706455105577
+    m_Key: SETTINGS_AUDIO_VOIP_PUSHTOTALK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494144
+    m_Key: SETTINGS_AUDIO_VOIP_TOGGLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494145
+    m_Key: SETTINGS_AUDIO_VOIP_VOLUME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494146
+    m_Key: SETTINGS_COSTUME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494147
+    m_Key: SETTINGS_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494148
+    m_Key: SETTINGS_GAME_SPECTATION_LABEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494149
+    m_Key: SETTINGS_GAME_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494150
+    m_Key: SETTINGS_GRAPHICS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494151
+    m_Key: SETTINGS_GRAPHICS_AA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494152
+    m_Key: SETTINGS_GRAPHICS_AMBIENT_OCCLUSION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494153
+    m_Key: SETTINGS_GRAPHICS_ANISOTROPIC_FILTER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494154
+    m_Key: SETTINGS_GRAPHICS_BLOOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494155
+    m_Key: SETTINGS_GRAPHICS_BLOOM_AND_DIRT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494156
+    m_Key: SETTINGS_GRAPHICS_CHROMATIC_ABERRATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494157
+    m_Key: SETTINGS_GRAPHICS_CONFIRM_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494158
+    m_Key: SETTINGS_GRAPHICS_DEPTH_OF_FIELD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494159
+    m_Key: SETTINGS_GRAPHICS_FULLSCREEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494160
+    m_Key: SETTINGS_GRAPHICS_GRAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494161
+    m_Key: SETTINGS_GRAPHICS_QUALITY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494162
+    m_Key: SETTINGS_GRAPHICS_RESOLUTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494163
+    m_Key: SETTINGS_GRAPHICS_SCREEN_SPACE_REFLECTIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494164
+    m_Key: SETTINGS_GRAPHICS_SCREENMODE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494165
+    m_Key: SETTINGS_GRAPHICS_SHADOWS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494166
+    m_Key: SETTINGS_GRAPHICS_TEXTURE_QUALITY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494167
+    m_Key: SETTINGS_GRAPHICS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494168
+    m_Key: SETTINGS_GRAPHICS_VIGNETTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494169
+    m_Key: SETTINGS_GRAPHICS_VSYNC
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494170
+    m_Key: SETTINGS_GRAPHICS_WINDOWED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494171
+    m_Key: SETTINGS_INPUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494172
+    m_Key: SETTINGS_INPUT_ACTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494173
+    m_Key: SETTINGS_INPUT_BINDING_CONTROLLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494174
+    m_Key: SETTINGS_INPUT_BINDING_KEYBOARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494175
+    m_Key: SETTINGS_INPUT_REBIND_ALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494176
+    m_Key: SETTINGS_INPUT_REMAP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494177
+    m_Key: SETTINGS_INPUT_RESET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494178
+    m_Key: SETTINGS_INPUT_RESET_ALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494179
+    m_Key: SETTINGS_INPUT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494180
+    m_Key: SETTINGS_LANGUAGE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494181
+    m_Key: SETTINGS_OFF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494182
+    m_Key: SETTINGS_ON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494183
+    m_Key: SETTINGS_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494184
+    m_Key: SPECTATING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494185
+    m_Key: SPECTATING_ALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494186
+    m_Key: STAGE_ALLEY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494187
+    m_Key: STAGE_AQUARIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494188
+    m_Key: STAGE_BILLBOARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494189
+    m_Key: STAGE_BLIMP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494190
+    m_Key: STAGE_BUOY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494191
+    m_Key: STAGE_CHUTE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494192
+    m_Key: STAGE_CONTAINERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494193
+    m_Key: STAGE_ELEVATORS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494194
+    m_Key: STAGE_GIRDERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494195
+    m_Key: STAGE_GONDOLA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494196
+    m_Key: STAGE_GRIND
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494197
+    m_Key: STAGE_INCINERATOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494198
+    m_Key: STAGE_RANDOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494199
+    m_Key: STAGE_RING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494200
+    m_Key: STAGE_ROOFTOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706463494201
+    m_Key: STAGE_SUBWAY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882752
+    m_Key: STAGE_TOWERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882753
+    m_Key: STAGE_TRUCKS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882754
+    m_Key: STAGE_VENTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882755
+    m_Key: STAGE_WHEEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882756
+    m_Key: STAGE_TRAWLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882757
+    m_Key: UI_CUP_RUMP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882758
+    m_Key: UI_PLAYLIST_TYPE_FOOTBALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882759
+    m_Key: UI_PLAYLIST_TYPE_MELEE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882760
+    m_Key: UI_PLAYLIST_TYPE_WAVES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882761
+    m_Key: VR_STARTUP_ORIENTATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882762
+    m_Key: VR_STARTUP_ORIENTATION2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882763
+    m_Key: Win
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882764
+    m_Key: GAME_WAVES_WAVE_WON
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882765
+    m_Key: YES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882766
+    m_Key: INPUT_ACTION_MOVEMENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882767
+    m_Key: INPUT_ACTION_PAUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882768
+    m_Key: INPUT_ACTION_SHARE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882769
+    m_Key: PARTY_LOADING_PERMISSIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882770
+    m_Key: LOBBY_JOIN_FAILED_CREATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882771
+    m_Key: LANGUAGE_ENGLISH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882772
+    m_Key: LANGUAGE_US
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882773
+    m_Key: LOADSCREEN_TITLE_FOOTBALL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882774
+    m_Key: NAME_GANG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882775
+    m_Key: NAME_TEAM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882776
+    m_Key: NAME_WAVE_AI
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882777
+    m_Key: MENU_TOGGLE_TO_PRIVATE_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882778
+    m_Key: MATCHMAKING_UI_PRIVATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882779
+    m_Key: GAME_WAVES_WAVE_COMPLETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882780
+    m_Key: MENU_MAIN_CREDITS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882781
+    m_Key: STAGE_HEART
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882782
+    m_Key: STAGE_LIGHTHOUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882783
+    m_Key: LOADSCREEN_SUBTITLE_HEART
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882784
+    m_Key: LOADSCREEN_SUBTITLE_LIGHTHOUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882785
+    m_Key: REMAP_ELEMENT_JOYSTICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882786
+    m_Key: REMAP_ELEMENT_KEYBOARD_MOUSE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882787
+    m_Key: REMAP_ELEMENT_UNKNOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882788
+    m_Key: INPUT_ACTION_MOVE HORIZONTAL_POS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882789
+    m_Key: INPUT_ACTION_MOVE HORIZONTAL_NEG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882790
+    m_Key: INPUT_ACTION_MOVE VERTICAL_POS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882791
+    m_Key: INPUT_ACTION_MOVE VERTICAL_NEG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882792
+    m_Key: SETTINGS_INPUT_XINPUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882793
+    m_Key: VR_FOCUS_LOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882794
+    m_Key: GAMEMODE_FOOTBALL_OVERTIME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882795
+    m_Key: GAMEMODE_FOOTBALL_TIME_UP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706471882796
+    m_Key: SETTINGS_INPUT_VIBRATION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077056
+    m_Key: PAUSE_MAIN_RESTART
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077057
+    m_Key: ONLINE_SERVER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077058
+    m_Key: SETTINGS_AUDIO_AMBIANCE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077059
+    m_Key: GRAPHICS_TXAA_HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077060
+    m_Key: GRAPHICS_TXAA_LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077061
+    m_Key: GRAPHICS_TXAA_MEDIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077062
+    m_Key: MISC_SELECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077063
+    m_Key: MISC_PART
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077064
+    m_Key: SETTINGS_RESET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077065
+    m_Key: NO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077066
+    m_Key: MENU_CHANGE_COSTUME_PIECE_RESET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077067
+    m_Key: LOCAL_DATA_DELETE_CORRUPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077068
+    m_Key: LOCAL_DATA_LOAD_CONTINUE_WITHOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077069
+    m_Key: LOCAL_DATA_LOAD_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077070
+    m_Key: LOCAL_DATA_SAVE_CANCEL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077071
+    m_Key: LOCAL_DATA_SAVE_CONTINUE_WITHOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077072
+    m_Key: LOCAL_DATA_SAVE_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077073
+    m_Key: MENU_COSTUMEDESIGN_CANCEL_WARNING_DELETE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077074
+    m_Key: MENU_COSTUMEDESIGN_CANCEL_WARNING_DISCARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077075
+    m_Key: MENU_COSTUMEDESIGN_CANCEL_WARNING_OVERRIDE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077076
+    m_Key: MENU_SETTINGS_CHANGED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077077
+    m_Key: PAUSE_QUIT_PROMPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706476077078
+    m_Key: MENU_COSTUME_EXIT_PROMPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706480271360
+    m_Key: MENU_LOBBY_EXIT_PROMPT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706480271361
+    m_Key: MENU_RESET_CONFIRM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706480271362
+    m_Key: LOADSCREEN_HINT_CLIMB_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1706480271363
+    m_Key: LOADSCREEN_HINT_CLIMB_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856704
+    m_Key: New Entry 113
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856705
+    m_Key: LOADSCREEN_HINT_CONCUSSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856706
+    m_Key: LOADSCREEN_HINT_RUN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856707
+    m_Key: LOADSCREEN_HINT_THROW_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856708
+    m_Key: LOADSCREEN_HINT_THROW_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214854856709
+    m_Key: LOADSCREEN_HINT_THROW_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245312
+    m_Key: LOADSCREEN_HINT_THROW_4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245313
+    m_Key: CONNECTION_LOST_EVENT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245314
+    m_Key: DISCONNECT_AUTHENTICATION_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245315
+    m_Key: DISCONNECT_BROKEN_COLOUR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245316
+    m_Key: DISCONNECT_PASSWORD_INPUT_TIMEOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245317
+    m_Key: DISCONNECT_PLAYER_LOADING_TIMEOUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245318
+    m_Key: DISCONNECT_SERVER_FULL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245319
+    m_Key: DISCONNECT_SERVER_PLAYER_TRUNCATE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245320
+    m_Key: DISCONNECT_SERVER_SHUTTING_DOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245321
+    m_Key: DISCONNECT_TIMEOUT_EXPIRED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245322
+    m_Key: DISCONNECT_TIMEOUT_NOT_ENOUGH_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245323
+    m_Key: DISCONNECT_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245324
+    m_Key: DISCONNECT_VERSION_MISMATCH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245325
+    m_Key: DISCONNECTED_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245326
+    m_Key: FAILED_USER_ONINE_GENERAL_CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245327
+    m_Key: JOINED_FOR_NONE_INITIAL_USERID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245328
+    m_Key: LOBBY_CREATE_FAILED_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245329
+    m_Key: LOBBY_JOIN_FAILED_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245330
+    m_Key: LOBBY_JOIN_FAILED_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245331
+    m_Key: MATCHMAKING_DISCONNECT_ID_NOT_ALLOWED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245332
+    m_Key: MATCHMAKING_DISCONNECT_INVALID_PLAYER_COUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245333
+    m_Key: MATCHMAKING_ERROR_COULDNT_CONNECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245334
+    m_Key: MATCHMAKING_ERROR_FAILED_TO_FIND_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245335
+    m_Key: MATCHMAKING_ERROR_NO_INTERNET
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214863245336
+    m_Key: MATCHMAKING_ERROR_PLAYERS_FAILED_TO_CONNECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633920
+    m_Key: MATCHMAKING_ERROR_VERSION_NOT_SUPPORTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633921
+    m_Key: MATCHMAKING_WARNING_NO_PINGS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633922
+    m_Key: MENU_ONLINE_CONNECTION_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633923
+    m_Key: MENU_ONLINE_DISCONNECTED_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633924
+    m_Key: ONLINE_LOCAL_BEAST_PROFILE_CHANGED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633925
+    m_Key: PLATFORM_ERROR_LOBBY_CONNECTION_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633926
+    m_Key: PLATFORM_ERROR_LOBBY_CREATE_INVALID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633927
+    m_Key: PLATFORM_ERROR_LOBBY_CREATE_UNKNOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633928
+    m_Key: PLATFORM_ERROR_LOBBY_CREATE_UNSUPPORTED_TYPE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633929
+    m_Key: PLATFORM_ERROR_LOBBY_JOIN_INVALID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633930
+    m_Key: PLATFORM_ERROR_LOBBY_JOIN_UNKNOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633931
+    m_Key: PLATFORM_ERROR_UNKOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633932
+    m_Key: RECONNECT_ERROR_BODY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633933
+    m_Key: RECONNECT_ERROR_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633934
+    m_Key: SETIINGS_AUDIO_VOIP_MIC_NONE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633935
+    m_Key: SPECTATING_NAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633936
+    m_Key: SYSTEM_CONNECTION_LOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633937
+    m_Key: XINPUT_WARNING_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633938
+    m_Key: XINPUT_WARNING_TITLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633939
+    m_Key: PARTY_FAILED_PERMISSIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633940
+    m_Key: LOBBY_ERROR_NO_ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633941
+    m_Key: MATCHMAKING_ERROR_PLAYERS_LEFT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633942
+    m_Key: DISCONNECT_DEFAULT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633943
+    m_Key: FAILED_USER_ONINE_UPDATE_NEEDED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633944
+    m_Key: MENU_COSTUME_SAVES_FULL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633945
+    m_Key: LOCAL_DATA_SAVE_CORRUPTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214871633946
+    m_Key: MATCHMAKING_ERROR_PLAY_LOCAL
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022528
+    m_Key: MATCHMAKING_ERROR_SMALL_PRIVATE_PARTY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022529
+    m_Key: MATCHMAKING_PRIVATE_MIN_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022530
+    m_Key: CONTROLLER_DISCONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022531
+    m_Key: VR_TRACKER_DISCONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022532
+    m_Key: VR_HEADSET_DISCONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022533
+    m_Key: VR_HEADSET_REMOVED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022534
+    m_Key: CONNECTING_TO_MATCHMAKER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022535
+    m_Key: REMAP_PRESS_TO_ASSIGN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022536
+    m_Key: REMAP_SYSTEM_BLOCKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022537
+    m_Key: REMAP_TAKEN_CONTROLLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022538
+    m_Key: MATCHMAKING_ERROR_MATCHMAKER_SHUTTING_DOWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022539
+    m_Key: MATCHMAKING_ERROR_REQUEST_INCOMPATIBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022540
+    m_Key: MATCHMAKING_STATUS_TAKING_LONGER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022541
+    m_Key: MATCHMAKING_STATUS_BALANCING_TEAMS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022542
+    m_Key: LOCAL_DATA_LOAD_CORRUPTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022543
+    m_Key: REMAP_UNKNOWN_CONTROLLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022544
+    m_Key: STAGE_TRAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022545
+    m_Key: LOADSCREEN_SUBTITLE_TRAIN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022546
+    m_Key: MENU_CHANGE_ACTIVE_USER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022547
+    m_Key: MENU_LOGOUT_WARNING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214880022548
+    m_Key: PS4_CONTROLLER_DISCONNECTED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411136
+    m_Key: FAILED_USER_ONINE_AGE_RESTRICTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411137
+    m_Key: ONLINE_PERMISSION_LOST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411138
+    m_Key: MENU_LOBBY_KICK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411139
+    m_Key: FAILED_USER_ONLINE_PRIM_SIGN_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411140
+    m_Key: FAILED_USER_ONLINE_PRIM_CONTROLLER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411141
+    m_Key: FAILED_USER_ONLINE_USER_SIGN_IN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411142
+    m_Key: FAILED_USER_ONLINE_NOT_SIGNED_INTO_LIVE_ACCOUNT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411143
+    m_Key: FAILED_USER_ONLINE_BLOCKED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411144
+    m_Key: FAILED_USER_ONLINE_GENERAL_CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411145
+    m_Key: GLOBAL_ENTITLEMENT_FAILED_INFO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411146
+    m_Key: SYSTEM_CLOUD_OUTDATED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411147
+    m_Key: SYSTEM_LOCAL_OUTDATED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411148
+    m_Key: MENU_CHANGE_COSTUME_PIECE_TINT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411149
+    m_Key: MENU_SYSTEM_OPTION_A
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411150
+    m_Key: MENU_SYSTEM_OPTION_B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411151
+    m_Key: MENU_CHANGE_MAIN_USER
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411152
+    m_Key: MENU_KICK_BEAST
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411153
+    m_Key: INPUT_ACTION PUNCH / GRAB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411154
+    m_Key: INPUT_CONNECTION_UI_TOGGLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411155
+    m_Key: FAILED_USER_ONLINE_LOCAL_CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214888411156
+    m_Key: WAVES_PLAYER_RESPAWN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605440
+    m_Key: MATCHMAKER_FAILED_TO_FIND_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605441
+    m_Key: MATCHMAKER_CREATE_TO_FIND_GAME
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605442
+    m_Key: MATCHMAKER_TIMED_OUT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605443
+    m_Key: MATCHMAKER_FAILED_TO_FIND_PLAYERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605444
+    m_Key: MATCHMAKER_FAILED_TO_CONNECT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214892605445
+    m_Key: MATCHMAKER_NO_CONNECTION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799744
+    m_Key: MATCHMAKER_QOS_DISCOVERY_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799745
+    m_Key: MATCHMAKER_QOS_PING_FAILED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799746
+    m_Key: MENU_MAIN_WIRELESS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799747
+    m_Key: MENU_EMPTY_ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799748
+    m_Key: MENU_CREATE_ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799749
+    m_Key: MENU_AVAILABLE_ROOM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9214896799750
+    m_Key: MENU_CHANGE_CONTROLLERS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 13401536985030656
+    m_Key: FAIILED_LOAD_DATA_RETRY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143447241898729472
+    m_Key: GRAPHICS_SMAA_HIGH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143447367589437440
+    m_Key: GRAPHICS_SMAA_MEDIUM
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143447414393675776
+    m_Key: GRAPHICS_SMAA_LOW
+    m_Metadata:
+      m_Items: []
+  - m_Id: 143447516160073728
+    m_Key: GRAPHICS_FXAA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 150778396767559680
+    m_Key: STAGE_CRANE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000001
+    m_Key: GAMEMODE_NAME_KOTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000002
+    m_Key: LOADSCREEN_TITLE_KOTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000003
+    m_Key: UI_PLAYLIST_TYPE_KOTH
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000004
+    m_Key: GAMEMODE_NAME_CTF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000005
+    m_Key: LOADSCREEN_TITLE_CTF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000006
+    m_Key: UI_PLAYLIST_TYPE_CTF
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000007
+    m_Key: GAMEMODE_NAME_RUMBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000008
+    m_Key: LOADSCREEN_TITLE_RUMBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000009
+    m_Key: UI_PLAYLIST_TYPE_RUMBLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000010
+    m_Key: GAMEMODE_NAME_BIGFIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000011
+    m_Key: LOADSCREEN_TITLE_BIGFIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000012
+    m_Key: UI_PLAYLIST_TYPE_BIGFIGHT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000013
+    m_Key: MENU_POINTS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000014
+    m_Key: MENU_CAPTURES
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9300000000015
+    m_Key: MENU_LIVES
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 0
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1681739282876

@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MetalBeamAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 0.08
+  hardImpactVolumeModifier: 0.1
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: dd896d739467c5f4cbc0c0ff08401292, type: 3}
+  - {fileID: 8300000, guid: 2e5e59f089beaf146a0375c1e3204729, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 7f25b37f9df1d1641b91189525ece6d1, type: 3}
+  - {fileID: 8300000, guid: c1bccce4ee5505a4789e1559d928157c, type: 3}

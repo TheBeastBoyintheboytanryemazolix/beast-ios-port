@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e0d94962bdcc86da34fa728d44e11eb, type: 3}
+  m_Name: GBCustomMaps
+  m_EditorClassIdentifier:
+  maps:
+  - key: Summit
+    enabled: 1
+    displayName: Summit
+    displayNameSpanish: Cumbre
+    sceneData: {fileID: 11400000, guid: ac6de4d5fad506143b28e6d183cfeb63, type: 2}
+    editorScenePath: Assets/Stages/Summit/Summit.unity
+    modCatalog: Mods/Summit/aa/catalog_1.0.json
+    modSceneKey: Summit
+    allowedModesLocal: 69
+    allowedModesOnline: 65
+  - key: StreetsRemake
+    enabled: 0
+    displayName: Streets
+    displayNameSpanish: Calles
+    sceneData: {fileID: 11400000, guid: 6b4577115976a7249873625ab4069e47, type: 2}
+    editorScenePath: Assets/Stages/StreetsRemake/StreetsRemake.unity
+    modCatalog: Mods/StreetsRemake/aa/catalog_1.0.json
+    modSceneKey: StreetsRemake
+    allowedModesLocal: 65
+    allowedModesOnline: 65
+  - key: Dam
+    enabled: 1
+    displayName: Dam
+    displayNameSpanish: Presa
+    sceneData: {fileID: 11400000, guid: 4e2503a458f20cb47a92c97a60222dbe, type: 2}
+    editorScenePath: Assets/Stages/Dam/Dam.unity
+    modCatalog: Mods/Dam/aa/catalog_1.0.json
+    modSceneKey: Dam
+    allowedModesLocal: 69
+    allowedModesOnline: 65

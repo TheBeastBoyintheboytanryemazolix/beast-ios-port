@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcfe2ef6b60eef39d2eb88c990a4375, type: 3}
+  m_Name: SharkOpenMouthAudioData
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: 7a7182b21d265ba4f8478182bb6186d8, type: 3}
+  - {fileID: 8300000, guid: 9af3e2086252ca94396cb5a3b7e29c86, type: 3}
+  minVolumeModifier: 0.5
+  maxVolumeModifier: 1
+  minPitchModifier: 0.8
+  maxPitchModifier: 1.2

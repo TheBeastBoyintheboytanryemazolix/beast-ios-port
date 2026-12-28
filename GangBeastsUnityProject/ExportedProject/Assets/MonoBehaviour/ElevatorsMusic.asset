@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: ElevatorsMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 26ebc8c586fea974e8041e68cbdf3f74, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 2fa43c4e2e8b6cd479c3c0338c7f3506, type: 3}
+    bSide: {fileID: 8300000, guid: f3848ada23500a44492869ed7baa79da, type: 3}
+    drums: {fileID: 8300000, guid: 2a9f6fd348fd9d1418617ca90246cbf8, type: 3}
+    warpA: {fileID: 8300000, guid: 7d25ac9e8b09dbb40af639dda71546ac, type: 3}
+    warpB: {fileID: 8300000, guid: 9232139b6e2b48a4a9b31c8150306bcc, type: 3}
+    ambience: {fileID: 8300000, guid: 53fff84e2b7fec44d979bc05d996b066, type: 3}
+  sceneName:

@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1120 &112000000
+LightingDataAsset:
+  serializedVersion: 4
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LightingData
+  m_Scene: {fileID: 102900000, guid: 0627de3f402ece943ae56fd21f1ac6b0, type: 3}
+  m_Lightmaps: []
+  m_AOTextures: []
+  m_LightmapsCacheFiles: []
+  m_LightProbes: {fileID: 25800000, guid: 6f9dba2db438bfc4f9ae321116722264, type: 2}
+  m_LightmapsMode: 1
+  m_BakedAmbientProbeInLinear:
+    sh[ 0]: 0.19682372
+    sh[ 1]: -0.13694097
+    sh[ 2]: 0.0033691674
+    sh[ 3]: 0.0035269032
+    sh[ 4]: 0.0027259048
+    sh[ 5]: 0.002603855
+    sh[ 6]: 0.0028979182
+    sh[ 7]: 0.0037247846
+    sh[ 8]: 0.008861867
+    sh[ 9]: 0.17722464
+    sh[10]: 0.02717953
+    sh[11]: 0.011285227
+    sh[12]: 0.01181463
+    sh[13]: 0.009301475
+    sh[14]: 0.008884912
+    sh[15]: 0.009921814
+    sh[16]: 0.011451474
+    sh[17]: 0.030283079
+    sh[18]: 0.32538575
+    sh[19]: 0.11304477
+    sh[20]: 0.02584415
+    sh[21]: 0.027055597
+    sh[22]: 0.022224335
+    sh[23]: 0.021229493
+    sh[24]: 0.015612576
+    sh[25]: 0.021873625
+    sh[26]: 0.047832016
+  m_LightmappedRendererData: []
+  m_LightmappedRendererDataIDs: []
+  m_EnlightenSceneMapping:
+    m_Renderers: []
+    m_Systems: []
+    m_Probesets: []
+    m_SystemAtlases: []
+    m_TerrainChunks: []
+  m_EnlightenSceneMappingRendererIDs: []
+  m_Lights:
+  - targetObject: 4504
+    targetPrefab: 0
+  - targetObject: 4505
+    targetPrefab: 0
+  m_LightBakingOutputs:
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  - serializedVersion: 2
+    probeOcclusionLightIndex: -1
+    occlusionMaskChannel: -1
+    lightmapBakeMode:
+      lightmapBakeType: 4
+      mixedLightingMode: 2
+    isBaked: 0
+  m_BakedReflectionProbeCubemapCacheFiles: []
+  m_BakedReflectionProbeCubemaps:
+  - {fileID: 8900000, guid: c31eb646bf5a5e040bfd745c3ed4859a, type: 3}
+  m_BakedReflectionProbes: []
+  m_EnlightenData: 556e69747946530000000007352e782e7800323032312e332e3435663200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  m_EnlightenDataVersion: 112

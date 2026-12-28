@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: ContainersMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 89484576c122d0e4aa438fb54aacdca9, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 51303930b3debcb43a3c4e01aa28afd8, type: 3}
+    bSide: {fileID: 8300000, guid: edb439eea424d01478c95790680327f5, type: 3}
+    drums: {fileID: 8300000, guid: d9b90541b64db99449a915bd2268e00e, type: 3}
+    warpA: {fileID: 8300000, guid: 97c4a68030159d54e9ebeec136519c83, type: 3}
+    warpB: {fileID: 8300000, guid: 8898f5d049bc47342b2c220b2a3b564c, type: 3}
+    ambience: {fileID: 8300000, guid: 8007f6c93ba00d049a1bbacd12d1804a, type: 3}
+  sceneName:

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: RailingStrongAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 0.08
+  hardImpactVolumeModifier: 0.1
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: e9012e27b3d853f40966784f56d468df, type: 3}
+  - {fileID: 8300000, guid: 1007c3f0b9e24444b9d26ee607a2bc0c, type: 3}
+  - {fileID: 8300000, guid: d4fc6257ac3c5ac469bc0ad581524525, type: 3}
+  - {fileID: 8300000, guid: 9b6a2a2b2bdbe054c9fd96f21cf884d1, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 4c415c0118bbd674fb12b39c8d7346cc, type: 3}
+  - {fileID: 8300000, guid: a5efc2b84d7569f4eb3dc16bc080b6a9, type: 3}
+  - {fileID: 8300000, guid: fc97b9fad18a78345bfb10fd0ae5b327, type: 3}
+  - {fileID: 8300000, guid: d9a1364d9ce701c4692637022e0a455f, type: 3}

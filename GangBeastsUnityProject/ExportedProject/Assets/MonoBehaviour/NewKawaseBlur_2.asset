@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5d85aa7e37b89005229384498d055e, type: 3}
+  m_Name: NewKawaseBlur
+  m_EditorClassIdentifier:
+  m_Active: 1
+  settings:
+    renderPassEvent: 550
+    blurMaterial: {fileID: 2100000, guid: d0c86329d7d693147a5f14ebd88aee08, type: 2}
+    blurCompositeMaterial: {fileID: 2100000, guid: 19f724bd2fff2f345af6af0993e8672c, type: 2}
+    blurSize: 2
+    downsample: 8
+    copyToFramebuffer: 1
+    targetName: _blurTexture

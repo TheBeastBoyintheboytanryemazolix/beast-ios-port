@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c25a98dbadd832775d8a639dd5f481e3, type: 3}
+  m_Name: AudioEvents
+  m_EditorClassIdentifier:
+  _serializer:
+  - key: COUNTDOWN_3
+    audio:
+      clip: {fileID: 8300000, guid: bc6bbdde382694f49ada39040f201db2, type: 3}
+      mixerGroup: 8
+      volume: 1
+  - key: COUNTDOWN_2
+    audio:
+      clip: {fileID: 8300000, guid: 0d1af8aee36ccbb4298862b57da2a483, type: 3}
+      mixerGroup: 8
+      volume: 1
+  - key: COUNTDOWN_1
+    audio:
+      clip: {fileID: 8300000, guid: 7a149b6c35521c54c99c525ad36c3497, type: 3}
+      mixerGroup: 8
+      volume: 1
+  - key: COUNTDOWN_0
+    audio:
+      clip: {fileID: 8300000, guid: 459fd83d246d5094a8d5beb2b0864077, type: 3}
+      mixerGroup: 8
+      volume: 1
+  _markers: 4

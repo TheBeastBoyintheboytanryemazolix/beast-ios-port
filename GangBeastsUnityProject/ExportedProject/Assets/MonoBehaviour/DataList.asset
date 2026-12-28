@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dba0b40f7068272d0a3f051ef279607, type: 3}
+  m_Name: DataList
+  m_EditorClassIdentifier:
+  _assets:
+  - Asset:
+      m_AssetGUID: 36e21fab13a282c45b732b8cfdb9ab3e
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: GameModeSetupConfiguration
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 54a04a4711c71824cae528a3c15f165f
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: GBConfig
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 77902706780ff4343b6cc65059ff138a
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CostumeDatabase
+    _loadType: 0
+  - Asset:
+      m_AssetGUID: bc9cb7392baf14c4087a0cc5e34f6d92
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CostumePresetDatabase
+    _loadType: 0
+  - Asset:
+      m_AssetGUID: 71e760a77f112e74ba58bcfb623664c0
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CostumeBundleDatabase
+    _loadType: 0

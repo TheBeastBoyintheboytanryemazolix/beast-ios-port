@@ -1,0 +1,688 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1709254077376921
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4061268324235159}
+  m_Layer: 8
+  m_Name: costume_flatTop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1730242686860875
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4587765826080250}
+  - component: {fileID: 54709867586078768}
+  m_Layer: 8
+  m_Name: actor_head_collider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1724804207875695
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4044625135789424}
+  - component: {fileID: 65589667821646929}
+  - component: {fileID: 114372920208702427}
+  - component: {fileID: 54025901758691103}
+  - component: {fileID: 138985305603660343}
+  m_Layer: 8
+  m_Name: costume_flatTop_boxcollider001
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1618682377417806
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4705390221481576}
+  - component: {fileID: 65977153420339851}
+  - component: {fileID: 114336590748365959}
+  m_Layer: 8
+  m_Name: costume_flatTop_boxcollider002
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1703437598541787
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4256069497284392}
+  - component: {fileID: 65161607090078389}
+  - component: {fileID: 114002669891404536}
+  m_Layer: 8
+  m_Name: costume_flatTop_boxcollider003
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1884547391421755
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4470112387431263}
+  - component: {fileID: 65313026266067498}
+  - component: {fileID: 114621510681728303}
+  m_Layer: 8
+  m_Name: costume_flatTop_boxcollider004
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1099118695303065
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4632457200066912}
+  - component: {fileID: 65634108722742392}
+  - component: {fileID: 114302127217294661}
+  m_Layer: 8
+  m_Name: costume_flatTop_boxcollider002 (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!1 &1243736805655561
+GameObject:
+  serializedVersion: 6
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Component:
+  - component: {fileID: 4969106005120503}
+  - component: {fileID: 33642988549198181}
+  - component: {fileID: 23946936116752871}
+  m_Layer: 0
+  m_Name: costume_flatTop
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4061268324235159
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1709254077376921}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4587765826080250}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: -0, z: -0}
+--- !u!4 &4587765826080250
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_LocalRotation: {x: 3.1987892E-07, y: -4.3711392E-08, z: -2.3841856E-07, w: 1}
+  m_LocalPosition: {x: -1.6691083E-05, y: 1.069267, z: 0.024730943}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4044625135789424}
+  - {fileID: 4969106005120503}
+  m_Father: {fileID: 4061268324235159}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 3.6655427E-05, y: 5.008948E-06, z: 2.7320757E-05}
+--- !u!54 &54709867586078768
+Rigidbody:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730242686860875}
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 0
+  m_IsKinematic: 0
+  m_Interpolate: 1
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!4 &4044625135789424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_LocalRotation: {x: -0.04361942, y: -1.4210853E-14, z: 1.0642412E-14, w: 0.99904823}
+  m_LocalPosition: {x: -9.9838275E-05, y: 0.38669994, z: 0.0378}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4705390221481576}
+  - {fileID: 4256069497284392}
+  - {fileID: 4470112387431263}
+  - {fileID: 4632457200066912}
+  m_Father: {fileID: 4587765826080250}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: -5.000004, y: 1.5736986E-12, z: -1.2894016E-12}
+--- !u!65 &65589667821646929
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 0.3, y: 0.05, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &114372920208702427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7368959fc1d6f13b9eea99fd59c646c8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  legacyPriorityModifier: 0
+  legacyGrabModifier: 0
+  legacyDamageModifier: 1
+  legacyPartOfRagdoll: 0
+  legacyCachedTransform: {fileID: 0}
+  legacyCachedRigidbody: {fileID: 0}
+  legacyCachedColliders: []
+  legacyCheckVelocity: 0
+  legacyAlwaysDrain: 0
+  legacyMovingPlatform: 0
+  legacyTriggerBudBud: 0
+  interactableObjectData:
+    gameObject: {fileID: 0}
+    mainCollider: {fileID: 0}
+    priorityModifier: 1
+    grabModifier: 2
+    damageModifier: 1
+    partOfRagdoll: 1
+    IgnoreValidate: 0
+    IgnoreStageHazards: 0
+    cachedTransform: {fileID: 4044625135789424}
+    cachedRigidbody: {fileID: 54025901758691103}
+    cachedColliders:
+    - {fileID: 65589667821646929}
+    - {fileID: 65977153420339851}
+    - {fileID: 65161607090078389}
+    - {fileID: 65313026266067498}
+    - {fileID: 65634108722742392}
+    checkVelocity: 0
+    alwaysDrain: 0
+    movingPlatform: 0
+    triggerBudBud: 0
+    isCritterTarget: 0
+    isTentacle: 0
+    actor: {fileID: 0}
+    birdActor: {fileID: 0}
+    ratActor: {fileID: 0}
+    sharkActor: {fileID: 0}
+    fishActor: {fileID: 0}
+  childInteractableObjectData: []
+  connectedGrabEvents: []
+  cachedCollider: {fileID: 0}
+--- !u!54 &54025901758691103
+Rigidbody:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!138 &138985305603660343
+FixedJoint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1724804207875695}
+  m_ConnectedBody: {fileID: 54709867586078768}
+  m_ConnectedArticulationBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_EnableCollision: 0
+  m_EnablePreprocessing: 1
+  m_MassScale: 1
+  m_ConnectedMassScale: 1
+--- !u!4 &4705390221481576
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618682377417806}
+  m_LocalRotation: {x: 5.960463E-08, y: 0.7071068, z: -8.9406946E-08, w: 0.7071067}
+  m_LocalPosition: {x: 0, y: -0.046, z: 0.008}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4044625135789424}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 1.207418E-05, y: -89.99999, z: 0}
+--- !u!65 &65977153420339851
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618682377417806}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 0.2, y: 0.15, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &114336590748365959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1618682377417806}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7368959fc1d6f13b9eea99fd59c646c8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  legacyPriorityModifier: 0
+  legacyGrabModifier: 0
+  legacyDamageModifier: 1
+  legacyPartOfRagdoll: 0
+  legacyCachedTransform: {fileID: 0}
+  legacyCachedRigidbody: {fileID: 0}
+  legacyCachedColliders: []
+  legacyCheckVelocity: 0
+  legacyAlwaysDrain: 0
+  legacyMovingPlatform: 0
+  legacyTriggerBudBud: 0
+  interactableObjectData:
+    gameObject: {fileID: 0}
+    mainCollider: {fileID: 0}
+    priorityModifier: 1
+    grabModifier: 2
+    damageModifier: 1
+    partOfRagdoll: 1
+    IgnoreValidate: 0
+    IgnoreStageHazards: 0
+    cachedTransform: {fileID: 4705390221481576}
+    cachedRigidbody: {fileID: 0}
+    cachedColliders:
+    - {fileID: 65977153420339851}
+    checkVelocity: 0
+    alwaysDrain: 0
+    movingPlatform: 0
+    triggerBudBud: 0
+    isCritterTarget: 0
+    isTentacle: 0
+    actor: {fileID: 0}
+    birdActor: {fileID: 0}
+    ratActor: {fileID: 0}
+    sharkActor: {fileID: 0}
+    fishActor: {fileID: 0}
+  childInteractableObjectData: []
+  connectedGrabEvents: []
+  cachedCollider: {fileID: 0}
+--- !u!4 &4256069497284392
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703437598541787}
+  m_LocalRotation: {x: -0.0007331072, y: 0.38182193, z: -0.0026874987, w: 0.92423165}
+  m_LocalPosition: {x: 0.007, y: -0.046, z: -0.007}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4044625135789424}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: -0.27558246, y: -44.89259, z: 0.4470583}
+--- !u!65 &65161607090078389
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703437598541787}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 0.2, y: 0.15, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &114002669891404536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1703437598541787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7368959fc1d6f13b9eea99fd59c646c8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  legacyPriorityModifier: 0
+  legacyGrabModifier: 0
+  legacyDamageModifier: 1
+  legacyPartOfRagdoll: 0
+  legacyCachedTransform: {fileID: 0}
+  legacyCachedRigidbody: {fileID: 0}
+  legacyCachedColliders: []
+  legacyCheckVelocity: 0
+  legacyAlwaysDrain: 0
+  legacyMovingPlatform: 0
+  legacyTriggerBudBud: 0
+  interactableObjectData:
+    gameObject: {fileID: 0}
+    mainCollider: {fileID: 0}
+    priorityModifier: 1
+    grabModifier: 2
+    damageModifier: 1
+    partOfRagdoll: 1
+    IgnoreValidate: 0
+    IgnoreStageHazards: 0
+    cachedTransform: {fileID: 4256069497284392}
+    cachedRigidbody: {fileID: 0}
+    cachedColliders:
+    - {fileID: 65161607090078389}
+    checkVelocity: 0
+    alwaysDrain: 0
+    movingPlatform: 0
+    triggerBudBud: 0
+    isCritterTarget: 0
+    isTentacle: 0
+    actor: {fileID: 0}
+    birdActor: {fileID: 0}
+    ratActor: {fileID: 0}
+    sharkActor: {fileID: 0}
+    fishActor: {fileID: 0}
+  childInteractableObjectData: []
+  connectedGrabEvents: []
+  cachedCollider: {fileID: 0}
+--- !u!4 &4470112387431263
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884547391421755}
+  m_LocalRotation: {x: 0.00073307735, y: 0.38182217, z: -0.0026875131, w: -0.92423165}
+  m_LocalPosition: {x: 0.003, y: -0.046, z: 0.005}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4044625135789424}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: -0.2755791, y: 44.89262, z: -0.4470588}
+--- !u!65 &65313026266067498
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884547391421755}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 0.2, y: 0.15, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &114621510681728303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1884547391421755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7368959fc1d6f13b9eea99fd59c646c8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  legacyPriorityModifier: 0
+  legacyGrabModifier: 0
+  legacyDamageModifier: 1
+  legacyPartOfRagdoll: 0
+  legacyCachedTransform: {fileID: 0}
+  legacyCachedRigidbody: {fileID: 0}
+  legacyCachedColliders: []
+  legacyCheckVelocity: 0
+  legacyAlwaysDrain: 0
+  legacyMovingPlatform: 0
+  legacyTriggerBudBud: 0
+  interactableObjectData:
+    gameObject: {fileID: 0}
+    mainCollider: {fileID: 0}
+    priorityModifier: 1
+    grabModifier: 2
+    damageModifier: 1
+    partOfRagdoll: 1
+    IgnoreValidate: 0
+    IgnoreStageHazards: 0
+    cachedTransform: {fileID: 4470112387431263}
+    cachedRigidbody: {fileID: 0}
+    cachedColliders:
+    - {fileID: 65313026266067498}
+    checkVelocity: 0
+    alwaysDrain: 0
+    movingPlatform: 0
+    triggerBudBud: 0
+    isCritterTarget: 0
+    isTentacle: 0
+    actor: {fileID: 0}
+    birdActor: {fileID: 0}
+    ratActor: {fileID: 0}
+    sharkActor: {fileID: 0}
+    fishActor: {fileID: 0}
+  childInteractableObjectData: []
+  connectedGrabEvents: []
+  cachedCollider: {fileID: 0}
+--- !u!4 &4632457200066912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099118695303065}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 0, y: -0.046, z: 0.001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4044625135789424}
+  m_RootOrder: 3
+  m_LocalEulerAnglesHint: {x: 180, y: -0, z: -180}
+--- !u!65 &65634108722742392
+BoxCollider:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099118695303065}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 0
+  m_Enabled: 1
+  m_Size: {x: 0.2, y: 0.15, z: 0.45}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &114302127217294661
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1099118695303065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7368959fc1d6f13b9eea99fd59c646c8, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  legacyPriorityModifier: 0
+  legacyGrabModifier: 0
+  legacyDamageModifier: 1
+  legacyPartOfRagdoll: 0
+  legacyCachedTransform: {fileID: 0}
+  legacyCachedRigidbody: {fileID: 0}
+  legacyCachedColliders: []
+  legacyCheckVelocity: 0
+  legacyAlwaysDrain: 0
+  legacyMovingPlatform: 0
+  legacyTriggerBudBud: 0
+  interactableObjectData:
+    gameObject: {fileID: 0}
+    mainCollider: {fileID: 0}
+    priorityModifier: 1
+    grabModifier: 2
+    damageModifier: 1
+    partOfRagdoll: 1
+    IgnoreValidate: 0
+    IgnoreStageHazards: 0
+    cachedTransform: {fileID: 4632457200066912}
+    cachedRigidbody: {fileID: 0}
+    cachedColliders:
+    - {fileID: 65634108722742392}
+    checkVelocity: 0
+    alwaysDrain: 0
+    movingPlatform: 0
+    triggerBudBud: 0
+    isCritterTarget: 0
+    isTentacle: 0
+    actor: {fileID: 0}
+    birdActor: {fileID: 0}
+    ratActor: {fileID: 0}
+    sharkActor: {fileID: 0}
+    fishActor: {fileID: 0}
+  childInteractableObjectData: []
+  connectedGrabEvents: []
+  cachedCollider: {fileID: 0}
+--- !u!4 &4969106005120503
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243736805655561}
+  m_LocalRotation: {x: -0.7071073, y: -3.0626626E-07, z: 3.6808336E-07, w: 0.70710635}
+  m_LocalPosition: {x: -4.945044E-05, y: 0.24931005, z: 0.040368866}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4587765826080250}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: -90.00008, y: -5.008982E-06, z: -5.464151E-05}
+--- !u!33 &33642988549198181
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243736805655561}
+  m_Mesh: {fileID: 4300000, guid: 32f54f0a61d51ad45855eff3219ca566, type: 2}
+--- !u!23 &23946936116752871
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1243736805655561}
+  m_Enabled: 1
+  m_CastShadows: 2
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 151d1ed8ce4cc0e4f83d1309293c872c, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 0
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc80db4f19b42efe46b25bcfc7b22b71, type: 3}
+  m_Name: 342 - Super 008 - Suit
+  m_EditorClassIdentifier:
+  _uid: 342
+  PartName: Super 008 - Suit
+  CostumeItems:
+  - m_AssetGUID: 211b1d1927f9e2148a6d9e891210bada
+    m_SubObjectName:
+    m_SubObjectType:
+  - m_AssetGUID: 931ee32e0bd904449bf64f0b6e1fdd17
+    m_SubObjectName:
+    m_SubObjectType:
+  Enabled: 1
+  Unlocked: 1
+  Unlockable: 1
+  DlcUnlocks:
+  achievementUnlocks: []
+  PrefabPath:
+  PrimaryPart: 4
+  DisableParts: 0500000006000000
+  Tags: []
+  SortOrder: 269

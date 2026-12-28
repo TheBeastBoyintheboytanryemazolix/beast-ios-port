@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dba0b40f7068272d0a3f051ef279607, type: 3}
+  m_Name: GraphicsList
+  m_EditorClassIdentifier:
+  _assets:
+  - Asset:
+      m_AssetGUID: e5ad4d0671f28bc45b6ff1930a5dd820
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: GraphicsTracker
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 28063298e31059045bb93c85cdf0621c
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Post Processing Defaults
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 6e97143a033bff34798d9b159de79418
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Xbox
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 518701aeaca84aa46bdc9475bea541c7
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Switch
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 1e1d1f6fafafd90498bf9eeb819bf155
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: PS4_Default
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 957ead79026ac884d854e3234f723503
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: PS4
+    _loadType: 1
+  - Asset:
+      m_AssetGUID: 5042defdf819acb41abb93a4c5002f5f
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Oculus
+    _loadType: 1

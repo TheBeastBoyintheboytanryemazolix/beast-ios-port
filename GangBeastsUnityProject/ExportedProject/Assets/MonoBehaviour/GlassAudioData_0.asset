@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: GlassAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 2
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.1
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: addc9d8b441528f439a8d0609cae8f36, type: 3}
+  - {fileID: 8300000, guid: 11989837f0edd9b40b5c3f0b6d5b264c, type: 3}
+  - {fileID: 8300000, guid: 0c9e680e505aef74daa3dd173d7e3120, type: 3}
+  - {fileID: 8300000, guid: 81fef6b78a9cc204b88aa30e0dbbc1bb, type: 3}
+  - {fileID: 8300000, guid: 8845fe0cdf9f077429929fcd3455ee1f, type: 3}
+  - {fileID: 8300000, guid: e45ee312b077f7349a9572066d3ade2a, type: 3}
+  - {fileID: 8300000, guid: b7a124aabe5095c418e7797b7091726b, type: 3}
+  - {fileID: 8300000, guid: c820ab60a6bce454dba7b863d0cb4628, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 4f58ce0646dcf844c874bc3fa7d56229, type: 3}
+  - {fileID: 8300000, guid: cd68856faf5446945ac18595b00baece, type: 3}
+  - {fileID: 8300000, guid: 02c515d15e973e5448580b7eedcc5baa, type: 3}
+  - {fileID: 8300000, guid: b82ecf9ad7f776f4abbe5c65770d1912, type: 3}

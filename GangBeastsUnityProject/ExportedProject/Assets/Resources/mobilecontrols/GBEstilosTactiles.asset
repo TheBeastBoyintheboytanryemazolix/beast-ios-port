@@ -1,0 +1,123 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6a23c2f1736a368602c68473c6f12c0, type: 3}
+  m_Name: GBEstilosTactiles
+  m_EditorClassIdentifier:
+  iconos:
+  - estilo: 1
+    boton: South
+    textura: {fileID: 2800000, guid: 9034fc0369d36e74d9de31e4f737fac3, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 102
+      y: 63
+      width: 234
+      height: 234
+  - estilo: 1
+    boton: East
+    textura: {fileID: 2800000, guid: 38e8a926ad1f42847a7033b11acbf994, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 102
+      y: 63
+      width: 234
+      height: 234
+  - estilo: 1
+    boton: West
+    textura: {fileID: 2800000, guid: ebe90866ece416f47913a5a727f70353, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 102
+      y: 63
+      width: 234
+      height: 234
+  - estilo: 1
+    boton: North
+    textura: {fileID: 2800000, guid: e3eb569355277aa458c1b69434f36b13, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 102
+      y: 63
+      width: 234
+      height: 234
+  - estilo: 1
+    boton: LeftShoulder
+    textura: {fileID: 2800000, guid: 53c0b6682f93f7c4982a7d5e25c17373, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 60
+      y: 66
+      width: 426
+      height: 228
+  - estilo: 1
+    boton: RightShoulder
+    textura: {fileID: 2800000, guid: 53c0b6682f93f7c4982a7d5e25c17373, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 540
+      y: 66
+      width: 426
+      height: 228
+  - estilo: 1
+    boton: Start
+    textura: {fileID: 2800000, guid: bc65cf8cbe1f20e48b7fe6a6213a929f, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 21
+      y: 1
+      width: 178
+      height: 178
+  - estilo: 1
+    boton: Select
+    textura: {fileID: 2800000, guid: 9bd7413d908f8d946a02e8c1d64f98c3, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 21
+      y: 2
+      width: 177
+      height: 177
+  - estilo: 1
+    boton: StickBase
+    textura: {fileID: 2800000, guid: c0453ef4678f3bc4983fc20d51fd76cc, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - estilo: 1
+    boton: StickKnob
+    textura: {fileID: 2800000, guid: cc9c723328c8cf44b964a09de3120a88, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - estilo: 1
+    boton: Pad
+    textura: {fileID: 2800000, guid: a4f00fc0a2aa6fb4d9d6576298a912c8, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+  - estilo: 1
+    boton: Summon
+    textura: {fileID: 2800000, guid: f9ad937cd90299647b535fd080623ffa, type: 3}
+    recorte:
+      serializedVersion: 2
+      x: 21
+      y: 1
+      width: 178
+      height: 178

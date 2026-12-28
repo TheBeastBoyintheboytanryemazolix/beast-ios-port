@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31248bad8114ca58ab33ed13c9e72132, type: 3}
+  m_Name: SoundEffect
+  m_EditorClassIdentifier:
+  SoundEffectData:
+    AudioClips:
+    - {fileID: 8300000, guid: 6464a436ebdfc144a817a011b2c91945, type: 3}
+    - {fileID: 8300000, guid: f0bcd8ae4ef826240b4c1933430c031b, type: 3}
+    - {fileID: 8300000, guid: 9889239b084b1eb4ea6a4c460631b83b, type: 3}
+    - {fileID: 8300000, guid: c64bf92698b27294795ef31a6a573a4d, type: 3}
+    Volume: 0.1
+    VolumeRandomOffset: 0.05
+    Pitch: 1
+    PitchRandomOffset: 0.2
+    MaxDistance: 500

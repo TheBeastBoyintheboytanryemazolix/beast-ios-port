@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: DirtSurfaceAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 222b1a3d5d797c44cb054488e0732857, type: 3}
+  - {fileID: 8300000, guid: 8b3f068c38c85684f9f2d575debf4360, type: 3}
+  - {fileID: 8300000, guid: 03e20002b491b8b4ebbd5d37dc39c850, type: 3}
+  - {fileID: 8300000, guid: 9b723284ed81ef64eb85e95b1e94a652, type: 3}
+  - {fileID: 8300000, guid: cdc3518ee0ce3cb409a20a4c88017b8e, type: 3}
+  - {fileID: 8300000, guid: 5947a42a768bc5b4285cb0056f945e30, type: 3}
+  - {fileID: 8300000, guid: 34f55ce43f3171447a1814e04a346c6a, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 222b1a3d5d797c44cb054488e0732857, type: 3}
+  - {fileID: 8300000, guid: 8b3f068c38c85684f9f2d575debf4360, type: 3}
+  - {fileID: 8300000, guid: 03e20002b491b8b4ebbd5d37dc39c850, type: 3}
+  - {fileID: 8300000, guid: 9b723284ed81ef64eb85e95b1e94a652, type: 3}
+  - {fileID: 8300000, guid: cdc3518ee0ce3cb409a20a4c88017b8e, type: 3}
+  - {fileID: 8300000, guid: 5947a42a768bc5b4285cb0056f945e30, type: 3}
+  - {fileID: 8300000, guid: 34f55ce43f3171447a1814e04a346c6a, type: 3}

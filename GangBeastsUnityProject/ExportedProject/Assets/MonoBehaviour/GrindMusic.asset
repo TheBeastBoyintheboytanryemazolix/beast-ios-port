@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: GrindMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 12e5eb06a1fdf064dacd879b52f657a3, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: a348b712bc0564b4eac9738598f07d42, type: 3}
+    bSide: {fileID: 8300000, guid: 20e30ba5214d21044829970cfc730a09, type: 3}
+    drums: {fileID: 8300000, guid: 836135a9cfecdc548b2fd0e801016c3e, type: 3}
+    warpA: {fileID: 8300000, guid: d73545db443cc164e9cf86962c22e415, type: 3}
+    warpB: {fileID: 8300000, guid: 2963f3b19f8a5464c867912eea6cf39b, type: 3}
+    ambience: {fileID: 8300000, guid: d06cd05fae7b6ec40800e42a7ce6577c, type: 3}
+  sceneName:

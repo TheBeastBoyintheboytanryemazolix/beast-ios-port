@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BarrelAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 5
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.2
+  hardImpactVolumeModifier: 0.2
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: baef3fe49a08e1044aee8efe0df01f79, type: 3}
+  - {fileID: 8300000, guid: 418396ccdf1187a4da488c78e5011980, type: 3}
+  - {fileID: 8300000, guid: 648042788b706f24b989c8e4c086d2d5, type: 3}
+  - {fileID: 8300000, guid: 2fdc85266a0898d4f82a64870d8c35f7, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: c0ebfbd7d07676f4c81cba7637b202b1, type: 3}
+  - {fileID: 8300000, guid: 0abb4bc8414b6644995662d58232c962, type: 3}
+  - {fileID: 8300000, guid: 395a380a972af554da106b1facddf33c, type: 3}
+  - {fileID: 8300000, guid: 817c1dd92b9ccf041ba3c708bab3e199, type: 3}

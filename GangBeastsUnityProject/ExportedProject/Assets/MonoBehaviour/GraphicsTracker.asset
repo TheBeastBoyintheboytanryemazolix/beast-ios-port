@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5db24688ff0e0a67253847be58bc5813, type: 3}
+  m_Name: GraphicsTracker
+  m_EditorClassIdentifier:
+  Settings:
+  - SettingsName: Lowest
+    PC: {fileID: 11400000, guid: 03afb3fd660ac034288135ab71a6b0ad, type: 2}
+    Mac: {fileID: 11400000, guid: 03afb3fd660ac034288135ab71a6b0ad, type: 2}
+    Linux: {fileID: 11400000, guid: 03afb3fd660ac034288135ab71a6b0ad, type: 2}
+    PS4: {fileID: 0}
+    XboxOne: {fileID: 0}
+    Switch: {fileID: 0}
+  - SettingsName: Low
+    PC: {fileID: 11400000, guid: fddf17bb1fdb52348b19eb3b9d2e8ed5, type: 2}
+    Mac: {fileID: 11400000, guid: fddf17bb1fdb52348b19eb3b9d2e8ed5, type: 2}
+    Linux: {fileID: 11400000, guid: fddf17bb1fdb52348b19eb3b9d2e8ed5, type: 2}
+    PS4: {fileID: 0}
+    XboxOne: {fileID: 0}
+    Switch: {fileID: 0}
+  - SettingsName: Medium
+    PC: {fileID: 11400000, guid: ad2328f1a565aff4c898324262076ce2, type: 2}
+    Mac: {fileID: 11400000, guid: ad2328f1a565aff4c898324262076ce2, type: 2}
+    Linux: {fileID: 11400000, guid: ad2328f1a565aff4c898324262076ce2, type: 2}
+    PS4: {fileID: 0}
+    XboxOne: {fileID: 0}
+    Switch: {fileID: 0}
+  - SettingsName: High
+    PC: {fileID: 11400000, guid: 29ad1829c3ef34f4d9e19bf0101f364c, type: 2}
+    Mac: {fileID: 11400000, guid: 29ad1829c3ef34f4d9e19bf0101f364c, type: 2}
+    Linux: {fileID: 11400000, guid: 29ad1829c3ef34f4d9e19bf0101f364c, type: 2}
+    PS4: {fileID: 0}
+    XboxOne: {fileID: 0}
+    Switch: {fileID: 0}
+  - SettingsName: Highest
+    PC: {fileID: 11400000, guid: 27e6b2056295a1e46810cf13c2e225db, type: 2}
+    Mac: {fileID: 11400000, guid: 27e6b2056295a1e46810cf13c2e225db, type: 2}
+    Linux: {fileID: 11400000, guid: 27e6b2056295a1e46810cf13c2e225db, type: 2}
+    PS4: {fileID: 0}
+    XboxOne: {fileID: 0}
+    Switch: {fileID: 0}

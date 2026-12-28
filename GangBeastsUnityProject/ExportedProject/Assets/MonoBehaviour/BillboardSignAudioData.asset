@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: BillboardSignAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 1.5
+  hardImpactVolumeModifier: 2
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 3cbce96f041bfd3458935669bae277c7, type: 3}
+  - {fileID: 8300000, guid: 6a7223bb25e9bf64eb0ebc45a9a5637d, type: 3}
+  - {fileID: 8300000, guid: 167519340d52316499c16d6fdc8d7cc0, type: 3}
+  - {fileID: 8300000, guid: af77164eccc83c647a7b4aa5282961a0, type: 3}
+  - {fileID: 8300000, guid: 129bc2fe310519540ae64e6c7b42239c, type: 3}
+  - {fileID: 8300000, guid: 7a16a19701e06a44c88e6ce5c23830ff, type: 3}
+  - {fileID: 8300000, guid: db54808ea56937541a645809ba15d898, type: 3}
+  - {fileID: 8300000, guid: 24f058a8c24204941b1aecaf81b7776f, type: 3}
+  - {fileID: 8300000, guid: b2fadf712c50e414297c0aeade5f6cc9, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 3cbce96f041bfd3458935669bae277c7, type: 3}
+  - {fileID: 8300000, guid: 6a7223bb25e9bf64eb0ebc45a9a5637d, type: 3}
+  - {fileID: 8300000, guid: 167519340d52316499c16d6fdc8d7cc0, type: 3}
+  - {fileID: 8300000, guid: af77164eccc83c647a7b4aa5282961a0, type: 3}
+  - {fileID: 8300000, guid: 129bc2fe310519540ae64e6c7b42239c, type: 3}
+  - {fileID: 8300000, guid: 7a16a19701e06a44c88e6ce5c23830ff, type: 3}
+  - {fileID: 8300000, guid: db54808ea56937541a645809ba15d898, type: 3}
+  - {fileID: 8300000, guid: 24f058a8c24204941b1aecaf81b7776f, type: 3}
+  - {fileID: 8300000, guid: b2fadf712c50e414297c0aeade5f6cc9, type: 3}

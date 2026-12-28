@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MetalDoorAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 2
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.02
+  hardImpactVolumeModifier: 0.02
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: afa79b47b798bd2429eb40421862aacb, type: 3}
+  - {fileID: 8300000, guid: 57d798c9e5668e14d9ea55e4ae7b26dd, type: 3}
+  - {fileID: 8300000, guid: f000270a85c3d624e97e5042dc7f014e, type: 3}
+  - {fileID: 8300000, guid: ce5af9299fa82f441b7babd58b68471d, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: afa79b47b798bd2429eb40421862aacb, type: 3}
+  - {fileID: 8300000, guid: 57d798c9e5668e14d9ea55e4ae7b26dd, type: 3}
+  - {fileID: 8300000, guid: f000270a85c3d624e97e5042dc7f014e, type: 3}
+  - {fileID: 8300000, guid: ce5af9299fa82f441b7babd58b68471d, type: 3}

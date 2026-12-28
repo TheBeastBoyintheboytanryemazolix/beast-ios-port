@@ -1,0 +1,128 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Water - Trawler
+  m_Shader: {fileID: 4800000, guid: 9b9d9a89661544146af12236aac6e69a, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      _BumpMap:
+        m_Texture: {fileID: 2800000, guid: af741f98604522c42aecef3e802acffa, type: 3}
+        m_Scale: {x: 3, y: 3}
+        m_Offset: {x: 0, y: 0}
+      _MainTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 1, y: 1}
+      _ReflectionTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      _ShoreTex:
+        m_Texture: {fileID: 2800000, guid: c40f9123c3b45fc40bcdddc296a7f5a6, type: 3}
+        m_Scale: {x: 3, y: 3}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      _Ambient: 1
+      _CrestFoamHi: 0
+      _CrestFoamIntensity: 0.4
+      _CrestFoamLow: 0
+      _CrestFoamScale: 1.35
+      _Displacement: 0.27863377
+      _DisplacementTiling: 18.586807
+      _EmissiveIntensity: 0
+      _FadeExp: 0.91503274
+      _FoamFadeStart: 0.116
+      _FoamIntensity: 8
+      _FoamScale: 1
+      _FoamWaveDependency: 0.10205479
+      _Frequency: 3
+      _FresnelPower: 1.7931035
+      _FresnelScale: 0.15
+      _GerstnerIntensity: 2
+      _HeightDisplacement: 3.2722514
+      _InvFade: 0.628783
+      _InvFadeDepthFade: 0.07197756
+      _InvFadeFoam: 0.1217
+      _NormalsDisplacement: 0
+      _QueueControl: -1
+      _QueueOffset: 0
+      _ReflDistort: 0.9267696
+      _RefrDistort: 1.4393286
+      _Shininess: 84
+      _ShoreTiling: 56.862743
+      _Speed: 0.4137931
+      _WaterDepth: 40.98077
+      _WaveCapsAmount: 0.18275861
+      _WaveFoamDistort: 0.27931035
+      _WaveFrequency: 0.2
+      _WaveHeight: 0.5
+      _WaveScale: 0.046289656
+      _WaveSpeed: 1
+    m_Colors:
+      WaveSpeed: {r: 1.086165, g: 4.440575, b: 12.105146, a: -3.0206447}
+      _AnimationDirection: {r: 2, g: 2, b: 2, a: -1}
+      _AnimationTiling: {r: 0.1, g: 0.2, b: 0.1, a: 0.2}
+      _BaseColor: {r: 0, g: 0.15294102, b: 0.18431357, a: 0.9411765}
+      _BumpDirection: {r: -20, g: -20, b: 10, a: 10}
+      _BumpMap_ST: {r: 1, g: 1, b: 0, a: 0}
+      _BumpTiling: {r: 0.1, g: 0.1, b: 0.1, a: 0.1}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _DepthColor: {r: 0.027511697, g: 0.14179105, b: 0.13226777, a: 0.4627451}
+      _DepthColorFade: {r: 0.8880597, g: 0.27834705, b: 0.44463244, a: 0.22352941}
+      _Displacement: {r: 6.6371665, g: 20.353983, b: -1, a: -0.681416}
+      _DisplacementXz: {r: 0.6499999, g: -2.9203715, b: 1.6599998, a: -3.9363046}
+      _DistortParams: {r: 2, g: 0.1, b: 4, a: 0.1}
+      _Extinction: {r: 4.5, g: 75, b: 300, a: 1}
+      _Foam: {r: 0.75, g: 0.5, b: 0, a: 0}
+      _FoamWaveParams: {r: 0, g: 0.24918434, b: 3.3395782, a: 1}
+      _Fresnel_ST: {r: 1, g: 1, b: 0, a: 0}
+      _GAmplitude: {r: 0.14, g: 0.1, b: 0.175, a: 0.225}
+      _GDirectionAB: {r: 0.4, g: 0.2, b: -0.2, a: 0.1}
+      _GDirectionCD: {r: 0.5, g: 0, b: 0, a: -0.2}
+      _GFrequency: {r: 3, g: 1, b: 0.5, a: 0.5}
+      _GSpeed: {r: 1, g: 1, b: 1, a: 1}
+      _GSteepness: {r: 0.25, g: 0.25, b: 0.25, a: 0.25}
+      _HorizonColor: {r: 0.052907113, g: 0.24486735, b: 0.2835821, a: 1}
+      _InvFadeParemeter: {r: 2, g: 0.5, b: 2, a: 2}
+      _MainTex_ST: {r: 1, g: 1, b: 0, a: 0}
+      _NormalsDir: {r: 0, g: 1, b: 0, a: 0.3333333}
+      _ReflectionColor: {r: 0, g: 0.8862745, b: 1, a: 0.8509804}
+      _ReflectionTex_ST: {r: 1, g: 1, b: 0, a: 0}
+      _ReflectiveColorCube_ST: {r: 1, g: 1, b: 0, a: 0}
+      _ReflectiveColor_ST: {r: 1, g: 1, b: 0, a: 0}
+      _RefrColor: {r: 0.5233905, g: 0.9477612, b: 0.9121496, a: 1}
+      _RefrColorDepth: {r: 0.050066825, g: 0.23134327, b: 0.17049524, a: 1}
+      _RefractionFog: {r: 0.50543475, g: 0.50543475, b: 0.50543475, a: 0.5}
+      _RefractionTex_ST: {r: 1, g: 1, b: 0, a: 0}
+      _ShoreColor: {r: 1, g: 1, b: 1, a: 1}
+      _ShorePerturbation: {r: 0, g: 0, b: 0, a: 0}
+      _ShoreTiling: {r: 1, g: 1, b: 0.1, a: 0.1}
+      _Specular: {r: 0.254902, g: 0.1960784, b: 0.2156863, a: 1}
+      _SpecularColor: {r: 0.6603774, g: 0.6603774, b: 0.6603774, a: 0.5882353}
+      _UnderwaterColor: {r: 0.6950323, g: 0.89552236, b: 0.7502397, a: 1}
+      _Waev3Dir: {r: -1, g: 0, b: 0, a: 0}
+      _Wave1Dir: {r: 0, g: 0, b: 1, a: 0}
+      _Wave2Dir: {r: 1, g: 0, b: 0, a: 0}
+      _WaveDirection: {r: -0.6, g: 0, b: -1, a: 0}
+      _WaveDirections: {r: -0.6, g: 1, b: -0.1, a: -1}
+      _WaveOffset: {r: 1, g: 1, b: -0.01, a: -0.01}
+      _WaveScale4: {r: 0.1, g: 0.1, b: 0.01, a: 0.01}
+      _WorldLightDir: {r: 0.53526586, g: -0.7194935, b: -0.44251555, a: 0}
+      _horizonColor: {r: 0.172, g: 0.463, b: 0.435, a: 0}
+  m_BuildTextureStacks: []

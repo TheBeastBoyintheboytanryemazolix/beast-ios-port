@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcfe2ef6b60eef39d2eb88c990a4375, type: 3}
+  m_Name: BirdIdleAudioData
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: f2df3dcbb5d62a94e9f058fcd1acfc6f, type: 3}
+  - {fileID: 8300000, guid: 720b27a0b2285414c80050eb12a41cc6, type: 3}
+  - {fileID: 8300000, guid: 230d4d3c736178148943c3d3f0a72c5d, type: 3}
+  - {fileID: 8300000, guid: 54bc238993ca21a4488685d0c156b72d, type: 3}
+  minVolumeModifier: 0.3
+  maxVolumeModifier: 0.4
+  minPitchModifier: 1.2
+  maxPitchModifier: 1.4

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a3eb048fcca4882b38647bb2e28c459, type: 3}
+  m_Name: SpawnList
+  m_EditorClassIdentifier:
+  _winItem: {fileID: 1709254077376921, guid: fde3a7fdb19e196418634060a2a8e449, type: 2}
+  _spawnables:
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: 858093f8ababe904cb21d94f2c7254b8, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 0
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: f104dc41bd8e6fe45b0e33f89666eedc, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 0
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: 414df27978a49684ea24558e81f48516, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 0
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: 40638ed05ad6a5c418dff3fc3939024a, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 0
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: 7a95efacecf606e4b9ebc1209e426f95, type: 2}
+    Offset: {x: 0, y: 4, z: 0}
+    RandomRotate: 1
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: c6e08149874022f489e3bcd26831fbab, type: 2}
+    Offset: {x: 0, y: 4, z: 0}
+    RandomRotate: 1
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: d63e2ae5108e3174d8f8b15d63011c07, type: 2}
+    Offset: {x: 0, y: 4, z: 0}
+    RandomRotate: 1
+  - Type: 0
+    Item: {fileID: 1709254077376921, guid: fde3a7fdb19e196418634060a2a8e449, type: 2}
+    Offset: {x: 0, y: 4, z: 0}
+    RandomRotate: 1
+  - Type: 1
+    Item: {fileID: 1709254077376921, guid: bc30ba3eb9ea8af4dbb8888edeed4e8f, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 1
+  - Type: 1
+    Item: {fileID: 1709254077376921, guid: c40da9e6f300a0144a3b9b697cec2ccc, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 1
+  - Type: 1
+    Item: {fileID: 1709254077376921, guid: 893aadc9fd3a6fc47afe103cf27a917a, type: 2}
+    Offset: {x: 0, y: 2, z: 0}
+    RandomRotate: 1

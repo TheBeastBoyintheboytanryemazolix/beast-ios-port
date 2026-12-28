@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2bcfe2ef6b60eef39d2eb88c990a4375, type: 3}
+  m_Name: BirdFlappingAudioData
+  m_EditorClassIdentifier:
+  clips:
+  - {fileID: 8300000, guid: d3e23ea0436f6754a980f7d06c3995b4, type: 3}
+  - {fileID: 8300000, guid: 81642cbb6998b26418dfc148018bc475, type: 3}
+  - {fileID: 8300000, guid: 45c5f40eb33ac0549a68148edc037592, type: 3}
+  - {fileID: 8300000, guid: 98c19b92c3b24a14fa95234d60ce7d63, type: 3}
+  - {fileID: 8300000, guid: e56d2dac9768c834e81ae044ba5bc7d1, type: 3}
+  minVolumeModifier: 0.2
+  maxVolumeModifier: 0.2
+  minPitchModifier: 0.6
+  maxPitchModifier: 1

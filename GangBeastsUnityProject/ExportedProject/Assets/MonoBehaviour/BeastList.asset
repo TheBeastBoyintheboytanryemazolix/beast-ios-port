@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dba0b40f7068272d0a3f051ef279607, type: 3}
+  m_Name: BeastList
+  m_EditorClassIdentifier:
+  _assets:
+  - Asset:
+      m_AssetGUID: e44fa4846102c3a488eb1e20fdec1aae
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Player
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: e44fa4846102c3a488eb1e20fdec1aae
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Medium
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 8f5b85522e3a1b74aaba4845a4b17cdf
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Tiny
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 8907830ba58020f4aa4cbecc5f5ee593
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Big
+    _loadType: 2

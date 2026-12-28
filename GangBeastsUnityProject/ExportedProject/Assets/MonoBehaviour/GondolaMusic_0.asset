@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: GondolaMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 8be1c38059f29324bb1509012197bf0d, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 8932a5817dabc3545bbd756731c45391, type: 3}
+    bSide: {fileID: 8300000, guid: 6dee82808e2931a4eaea193345baa4e2, type: 3}
+    drums: {fileID: 8300000, guid: 85de92365e3ccc94788acbd1422ab7ad, type: 3}
+    warpA: {fileID: 8300000, guid: 18ee609556f7ca74281040bfc59e6c66, type: 3}
+    warpB: {fileID: 8300000, guid: ffc2f812e260de24eaa1cf3cfd801a5b, type: 3}
+    ambience: {fileID: 8300000, guid: 8ffe2253d51537c4ead71814aa00e700, type: 3}
+  sceneName:

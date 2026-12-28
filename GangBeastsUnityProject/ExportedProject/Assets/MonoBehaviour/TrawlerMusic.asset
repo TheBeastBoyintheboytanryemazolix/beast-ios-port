@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: TrawlerMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: e5bd0827999b9b64e90d3e2abb6b98b2, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 9bd32be9aba093b499472ef10007a190, type: 3}
+    bSide: {fileID: 8300000, guid: c18cae64e54a62d45bbd4c8aa1bda5f5, type: 3}
+    drums: {fileID: 8300000, guid: e324ec386a5cb2b439514a68f51c0940, type: 3}
+    warpA: {fileID: 8300000, guid: e81ca868242a08543aac7d5c08f7506f, type: 3}
+    warpB: {fileID: 8300000, guid: 5df2846ab7177744692ac6f7e162840e, type: 3}
+    ambience: {fileID: 8300000, guid: 7521aa5a408f255468616296ff3b67dc, type: 3}
+  sceneName:

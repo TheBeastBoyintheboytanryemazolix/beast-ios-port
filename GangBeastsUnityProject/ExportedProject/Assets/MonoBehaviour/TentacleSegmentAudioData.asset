@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: TentacleSegmentAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0.5
+  softTriggerThreshold: 4
+  hardTriggerThreshold: 8
+  softImpactVolumeModifier: 0.05
+  hardImpactVolumeModifier: 0.15
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 1
+  maxHardImpactPitchModifier: 1.4
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: f9212be2e4567bb4095876c8f2ee31b0, type: 3}
+  - {fileID: 8300000, guid: 112a77e1b8adab148b719a3db10ce5e4, type: 3}
+  - {fileID: 8300000, guid: bb044128df5d2a94daf550b468bf41d8, type: 3}
+  - {fileID: 8300000, guid: 13510e77387e70d4a86e87d627c9cd11, type: 3}
+  - {fileID: 8300000, guid: de65aaf46a9425a439342faf029a66d8, type: 3}
+  - {fileID: 8300000, guid: c6df60cce459771418b93845c403138f, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 39617622f2bc38f45879df4bcb532be1, type: 3}
+  - {fileID: 8300000, guid: b00316f95d4ef474fbd7947dc399cee2, type: 3}
+  - {fileID: 8300000, guid: 9a012a0d5c5e7d2448a476cb429411c8, type: 3}
+  - {fileID: 8300000, guid: 588c66777e964f849bc735367b24e30c, type: 3}
+  - {fileID: 8300000, guid: 8d04d3bac67745c43854384cb81313dc, type: 3}
+  - {fileID: 8300000, guid: 8f157b230bfcfb446af4f59cdc490df3, type: 3}

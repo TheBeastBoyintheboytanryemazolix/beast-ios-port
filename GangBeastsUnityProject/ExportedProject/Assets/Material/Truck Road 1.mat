@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Truck Road 1
+  m_Shader: {fileID: 4800000, guid: 38c4d5785ab223c438dd9eb4c4f07ef0, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _NORMALMAP
+  - _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      Texture2D_09f22ba23d644f9e90c1957bc4abaf51:
+        m_Texture: {fileID: 2800000, guid: 225fd7faf995dae4585ad36107948c2c, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      Texture2D_9099e8d3966d4c308f866490f1ae6227:
+        m_Texture: {fileID: 2800000, guid: be860bd0ce46fcf46a14fafbd92929c2, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Vector1_5b558fe7a33f40ba95dca71a46d6a323: 0.2
+      Vector1_cec315b0e98747aab8d694c440d27ed9: 0.26
+      Vector1_d215667e9b1842729f4a63fc4f93b65e: 0
+      _BumpScale: 0.5
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 1
+      _DstBlend: 0
+      _FalloffGradient: 0
+      _Gloss: 0.2
+      _GlossMapScale: 0.2
+      _Glossiness: 0.2
+      _GlossyReflections: 1
+      _LightSetting: 0.7
+      _Metalic: 0
+      _Metallic: 0
+      _Mode: 0
+      _NormalIntensity: 1
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _QueueControl: 0
+      _QueueOffset: 0
+      _SmoothnessTextureChannel: 1
+      _SpecularHighlights: 1
+      _SrcBlend: 1
+      _UVSec: 0
+      _ZWrite: 1
+    m_Colors:
+      Color_6146f1e6f1e940a0bc65fb799fc0b0cf: {r: 1, g: 1, b: 1, a: 1}
+      Vector2_4f5acec881314aaeb30426ca18188899: {r: 0, g: 0, b: 0, a: 0}
+      Vector2_957477fcf7584d94ba0faef654ed072d: {r: 0, g: 0, b: 0, a: 0}
+      Vector2_95bd4270fa4c479bab9ec9310d868d2d: {r: 1, g: 1, b: 0, a: 0}
+      Vector2_a558ccd98e934d95a61142dede3d0a5d: {r: 1, g: 1, b: 0, a: 0}
+      Vector3_f711f3b6a52b4a7ab7bb1a498ef48bb2: {r: 0, g: 0, b: 5, a: 0}
+      _Color: {r: 1, g: 1, b: 1, a: 1}
+      _DiffuseCol: {r: 1, g: 1, b: 1, a: 1}
+      _EmisSettings: {r: 0, g: 0, b: 0, a: 0}
+      _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+      _EmissiveColor: {r: 0, g: 0, b: 0, a: 1}
+      _Offsets: {r: 0, g: 0, b: 5, a: 0}
+      _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+  m_BuildTextureStacks: []

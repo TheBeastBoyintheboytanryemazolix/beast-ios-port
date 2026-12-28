@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Firepit Glow Fog new
+  m_Shader: {fileID: 4800000, guid: 2393e067c31c21944b08d184e23a5ece, type: 3}
+  m_ValidKeywords: []
+  m_InvalidKeywords:
+  - _ALPHABLEND_ON
+  - _GLOSSYREFLECTIONS_OFF
+  - _SPECULARHIGHLIGHTS_OFF
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+      unity_Lightmaps:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_LightmapsInd:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+      unity_ShadowMasks:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: {}
+    m_Floats:
+      Vector1_4e0d1043261b4946a449b7dc2e1e78a7: 1.91
+      Vector1_564e83061724459683c0ac5aa0dfbdf7: -0.75
+      Vector1_8a6c782f3f7d4ea5b1255aa533f8a2fc: 0.633
+      _BlendOp: 0
+      _BumpScale: 1
+      _CameraFadingEnabled: 0
+      _CameraFarFadeDistance: 2
+      _CameraNearFadeDistance: 1
+      _ColorMode: 0
+      _Cull: 2
+      _Cutoff: 0.5
+      _DetailNormalMapScale: 1
+      _DistortionBlend: 0.5
+      _DistortionEnabled: 0
+      _DistortionStrength: 1
+      _DistortionStrengthScaled: 0
+      _DstBlend: 10
+      _EmissionEnabled: 0
+      _FadeDistance: 6.32
+      _FadeSoftness: 1
+      _FlipbookMode: 0
+      _GlossMapScale: 1
+      _Glossiness: 0
+      _GlossyReflections: 0
+      _InvFade: 0.5
+      _LightingEnabled: 0
+      _Metallic: 0
+      _Mode: 2
+      _OcclusionStrength: 1
+      _Parallax: 0.02
+      _QueueControl: -1
+      _QueueOffset: 0
+      _Smoothness: 0
+      _SmoothnessTextureChannel: 0
+      _SoftParticlesEnabled: 0
+      _SoftParticlesFarFadeDistance: 1
+      _SoftParticlesNearFadeDistance: 0
+      _SpecularHighlights: 0
+      _SrcBlend: 5
+      _UVSec: 0
+      _ZWrite: 0
+    m_Colors:
+      Color_109607a8bfda4137a52f71b57148b3c5: {r: 0, g: 0, b: 0, a: 0}
+      Color_66f7d64b853344349238ce60815334f4: {r: 2.143547, g: 0, b: 0, a: 0}
+      Color_a4590b0b109947728541e6031177ddd9: {r: 1.1197671, g: 0.38235947, b: 0, a: 0}
+      _BaseColor: {r: 0, g: 0, b: 0, a: 0}
+      _CameraFadeParams: {r: 0, g: Infinity, b: 0, a: 0}
+      _Color: {r: 15.609983, g: 0.32691064, b: 0, a: 1}
+      _ColorAddSubDiff: {r: -1, g: 0, b: 0, a: 0}
+      _EmisColor: {r: 1, g: 0.94060296, b: 0.26470587, a: 1}
+      _EmissionColor: {r: 30.462708, g: 10.025699, b: 0, a: 1}
+      _NearColor: {r: 16.905659, g: 0.16231486, b: 0, a: 1}
+      _SoftParticleFadeParams: {r: 0, g: 0, b: 0, a: 0}
+      _TintColor: {r: 1, g: 0.94060296, b: 0.26470587, a: 1}
+  m_BuildTextureStacks: []

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: AquariumMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: f1fba94c54bb8eb48827c266de1582e6, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 99b21c7c5a423134087f0afee615d0e1, type: 3}
+    bSide: {fileID: 8300000, guid: f6564b5aa2fdeee42ab789d2eebdda49, type: 3}
+    drums: {fileID: 8300000, guid: 9898b3f6c059a304da79316950cc13a7, type: 3}
+    warpA: {fileID: 8300000, guid: 7d912b327c3de724ab0bc7a5e0637a5f, type: 3}
+    warpB: {fileID: 8300000, guid: 9ba9de05a95757348a68a93c5a6c03ee, type: 3}
+    ambience: {fileID: 8300000, guid: cd29027dd806c2141b933747dc31865e, type: 3}
+  sceneName:

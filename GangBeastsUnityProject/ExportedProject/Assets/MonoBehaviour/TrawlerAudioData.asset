@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: TrawlerAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 2.5
+  hardTriggerThreshold: 6
+  softImpactVolumeModifier: 0.04
+  hardImpactVolumeModifier: 0.1
+  minSoftImpactPitchModifier: 0.8
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.8
+  maxHardImpactPitchModifier: 1.2
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 1e8427a53796c764aade581ef3ddcd2a, type: 3}
+  - {fileID: 8300000, guid: 0d5bcc19c5bfcb8438d2a73e0c1cee8b, type: 3}
+  - {fileID: 8300000, guid: dadfaec6708705441a30436017d3add4, type: 3}
+  - {fileID: 8300000, guid: 31c15a775446fde4bbebfcfa87e6dea3, type: 3}
+  - {fileID: 8300000, guid: 32d855caade0ad44ba669aefe298c1f7, type: 3}
+  - {fileID: 8300000, guid: a4cdc1827d784734b881c4f05a66aece, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 9460ae40d96faf942bb330e5bbd38794, type: 3}
+  - {fileID: 8300000, guid: 171820f9ce043e444b62165bfc3bd462, type: 3}
+  - {fileID: 8300000, guid: b0a9912b6fbcdc74085f20945beade9b, type: 3}
+  - {fileID: 8300000, guid: 200a8cd59ed7f884b9602dd07b6ce6b2, type: 3}

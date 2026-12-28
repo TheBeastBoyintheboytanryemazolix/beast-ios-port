@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: WheelMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: a4b66166540ddef498f2c68438b531f3, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: f0e6e7f6636fedb45a2ee7e7c82c9be8, type: 3}
+    bSide: {fileID: 8300000, guid: 485344eeca46aba41a0845fdd2c67fee, type: 3}
+    drums: {fileID: 8300000, guid: 70a9b9fc39099834abdaa79537d996ee, type: 3}
+    warpA: {fileID: 8300000, guid: fc57231be52645a41ac50ec472637587, type: 3}
+    warpB: {fileID: 8300000, guid: 3790ce5d59644544eac8e852ab2af6d3, type: 3}
+    ambience: {fileID: 8300000, guid: f4ef4f0edf544894995bc49c7023bba7, type: 3}
+  sceneName:

@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63736cb8e9c2074e7ea9dd0a997f4470, type: 3}
+  m_Name: OpaqueSurfaceFog_Ring
+  m_EditorClassIdentifier:
+  m_Active: 1
+  opaqueFogSettings:
+    skyColor: {r: 0, g: 0.14479144, b: 0.695, a: 1}
+    fogColor: {r: 0.09649798, g: 0.09649798, b: 0.09649798, a: 1}
+    fogLightScatterIntensity: 0.1
+    skyFogMaxDepth: 186.3
+    skyFogElevation: 1000
+    groundFogMaxDepth: 0.001
+    groundFogElevation: -1000
+  opaqueFogShader: {fileID: 4800000, guid: 6585989a07fec5c4590670bf30df6c5f, type: 3}

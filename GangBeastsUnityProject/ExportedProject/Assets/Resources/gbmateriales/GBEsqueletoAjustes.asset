@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8c790e679a829910d0ff1ad42dee4bf, type: 3}
+  m_Name: GBEsqueletoAjustes
+  m_EditorClassIdentifier:
+  probarEnElJuego: 0
+  piezas:
+  - pieza: Craneo
+    tamano: 1
+    grosor: 1
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Cuello
+    tamano: 1
+    grosor: 1
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Pecho
+    tamano: 1.06
+    grosor: 1
+    desplazamientoCm: {x: 0, y: -6, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Columna
+    tamano: 1
+    grosor: 1.68
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Pelvis
+    tamano: 1
+    grosor: 0.7
+    desplazamientoCm: {x: 0, y: 3.5, z: 1.2}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Humero
+    tamano: 1
+    grosor: 1
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Antebrazo
+    tamano: 1
+    grosor: 0.8
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Mano
+    tamano: 1
+    grosor: 1
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Femur
+    tamano: 1
+    grosor: 1
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0
+  - pieza: Tibia
+    tamano: 1
+    grosor: 1.42
+    desplazamientoCm: {x: 0, y: 0, z: 0}
+    giro: {x: 0, y: 0, z: 0}
+    ocultar: 0

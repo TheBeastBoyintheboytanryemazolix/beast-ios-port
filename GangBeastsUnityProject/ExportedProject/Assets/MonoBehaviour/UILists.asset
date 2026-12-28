@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dba0b40f7068272d0a3f051ef279607, type: 3}
+  m_Name: UILists
+  m_EditorClassIdentifier:
+  _assets:
+  - Asset:
+      m_AssetGUID: e7a8d739b6b426b4b8c0a029a9a8d21d
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: UICamera
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 5c6104bdf220f914eb973eee6cedd8fa
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CoinScreen/CoinScreenEntry
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 0f6ae7e7bd68ff6489343fcd11ad58da
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CoinScreen/UIDummies/UIBeastFaceDummy
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: c7a4f8a39b7684a469065021aafea67d
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CoinScreen/UIDummies/UIFilledStarDummy
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 7455b9e068ccd824d94d03b62ab88763
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: CoinScreen/UIDummies/UIEmptyStarDummy
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: d819695142e78194b807ce81b71d5287
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: NameBar
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: cce899cec1debd4439d9db701fef20b9
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Coinboard
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 275a0ef54e1b4e349bceb9795e339c15
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: DegradingTextMessage
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: a3c1d90788b4e4e488a2883d592e83f4
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: Modal/ImageModal
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 93f184357c75cfa428e8e1f43678221e
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: ModalConfirmDeny
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 992a56ea389d8664ca8887d601f0e738
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: ModalVROrientationCorrecter
+    _loadType: 2
+  - Asset:
+      m_AssetGUID: 97c73ff408b37784a80ae3fb27f5b451
+      m_SubObjectName:
+      m_SubObjectType:
+    Key: VoipUI
+    _loadType: 2

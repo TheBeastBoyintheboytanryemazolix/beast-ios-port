@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: BuoyMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: c1fc22c83a2351647bafa14eb6395639, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 6c80047f3d4c5884ba1063e37877c42e, type: 3}
+    bSide: {fileID: 8300000, guid: 1be6367f4dae89b419ede8ad6342a986, type: 3}
+    drums: {fileID: 8300000, guid: 3e4fe1c717bdbde49897896b8d6bef01, type: 3}
+    warpA: {fileID: 8300000, guid: 089dcafe6b01ca64fa4e6260b6a1ae6e, type: 3}
+    warpB: {fileID: 8300000, guid: 3054ec3f80309914f8a0354dc889c1fb, type: 3}
+    ambience: {fileID: 8300000, guid: c356d1809c9396941bda74237917fd0f, type: 3}
+  sceneName:

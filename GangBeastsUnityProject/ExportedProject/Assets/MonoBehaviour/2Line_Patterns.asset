@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecb807bc337ba056277534d704a3e3e8, type: 3}
+  m_Name: 2Line_Patterns
+  m_EditorClassIdentifier:
+  _options:
+  - Mode: -1
+    MinGangs: 1
+    MaxGangs: 1
+    SpawnOptions: 00000000010000000200000003000000
+  - Mode: 65
+    MinGangs: 1
+    MaxGangs: 8
+    SpawnOptions: 00000000010000000200000003000000
+  - Mode: 65
+    MinGangs: 1
+    MaxGangs: 2
+    SpawnOptions: 0400000005000000
+  - Mode: 65
+    MinGangs: 1
+    MaxGangs: 2
+    SpawnOptions: 040000000b000000
+  - Mode: 65
+    MinGangs: 1
+    MaxGangs: 2
+    SpawnOptions: 0a0000000b000000
+  - Mode: 65
+    MinGangs: 1
+    MaxGangs: 8
+    SpawnOptions: 06000000070000000800000009000000
+  - Mode: 65
+    MinGangs: 4
+    MaxGangs: 8
+    SpawnOptions: 00000000010000000800000009000000
+  - Mode: 65
+    MinGangs: 8
+    MaxGangs: 8
+    SpawnOptions: 0000000001000000020000000300000006000000070000000800000009000000

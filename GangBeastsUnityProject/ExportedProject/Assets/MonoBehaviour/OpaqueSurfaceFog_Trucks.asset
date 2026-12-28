@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63736cb8e9c2074e7ea9dd0a997f4470, type: 3}
+  m_Name: OpaqueSurfaceFog_Trucks
+  m_EditorClassIdentifier:
+  m_Active: 1
+  opaqueFogSettings:
+    skyColor: {r: 0, g: 0, b: 0, a: 1}
+    fogColor: {r: 1, g: 0.44, b: 0.44, a: 1}
+    fogLightScatterIntensity: 1
+    skyFogMaxDepth: 763.3
+    skyFogElevation: 50
+    groundFogMaxDepth: 200
+    groundFogElevation: -10
+  opaqueFogShader: {fileID: 4800000, guid: 9e31318e1b25a614e8f946279e26e5d7, type: 3}

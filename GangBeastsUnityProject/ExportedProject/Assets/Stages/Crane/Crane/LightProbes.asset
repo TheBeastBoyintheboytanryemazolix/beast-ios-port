@@ -1,0 +1,707 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!258 &25800000
+LightProbes:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: (Clone)
+  m_Data:
+    m_Tetrahedralization:
+      m_Tetrahedra:
+      - indices[0]: 1
+        indices[1]: 7
+        indices[2]: 0
+        indices[3]: 5
+        neighbors[0]: 4
+        neighbors[1]: 7
+        neighbors[2]: 6
+        neighbors[3]: 1
+        matrix:
+          e00: 0.5
+          e01: 0
+          e02: -0.49751243
+          e03: 0
+          e10: -0
+          e11: -0.5
+          e12: -0
+          e13: 0
+          e20: 0
+          e21: 0
+          e22: 0.49751243
+          e23: 0
+        isValid: 0
+      - indices[0]: 1
+        indices[1]: 0
+        indices[2]: 7
+        indices[3]: 3
+        neighbors[0]: 3
+        neighbors[1]: 9
+        neighbors[2]: 8
+        neighbors[3]: 0
+        matrix:
+          e00: 0
+          e01: 0.5
+          e02: -0.49751243
+          e03: 0
+          e10: 0
+          e11: 0
+          e12: 0.49751243
+          e13: 0
+          e20: -0.5
+          e21: -0
+          e22: -0
+          e23: 0
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 0
+        indices[2]: 4
+        indices[3]: 6
+        neighbors[0]: 10
+        neighbors[1]: 11
+        neighbors[2]: 5
+        neighbors[3]: 4
+        matrix:
+          e00: -0
+          e01: -0
+          e02: -0.49751243
+          e03: 0
+          e10: 0.5
+          e11: 0
+          e12: 0
+          e13: 0
+          e20: -0.5
+          e21: 0.5
+          e22: 0
+          e23: 0
+        isValid: 0
+      - indices[0]: 0
+        indices[1]: 7
+        indices[2]: 3
+        indices[3]: 2
+        neighbors[0]: 12
+        neighbors[1]: 13
+        neighbors[2]: 5
+        neighbors[3]: 1
+        matrix:
+          e00: 0
+          e01: 0.5
+          e02: 0
+          e03: 0
+          e10: -0.5
+          e11: -0
+          e12: -0
+          e13: 0
+          e20: 0.5
+          e21: 0
+          e22: -0.49751243
+          e23: 0
+        isValid: 0
+      - indices[0]: 0
+        indices[1]: 7
+        indices[2]: 4
+        indices[3]: 5
+        neighbors[0]: 14
+        neighbors[1]: 15
+        neighbors[2]: 0
+        neighbors[3]: 2
+        matrix:
+          e00: 0.5
+          e01: 0
+          e02: 0
+          e03: 0
+          e10: -0
+          e11: -0.5
+          e12: -0
+          e13: 0
+          e20: -0.5
+          e21: -0
+          e22: 0.49751243
+          e23: 0
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 2
+        indices[2]: 0
+        indices[3]: 6
+        neighbors[0]: 17
+        neighbors[1]: 2
+        neighbors[2]: 16
+        neighbors[3]: 3
+        matrix:
+          e00: -0
+          e01: -0
+          e02: -0.49751243
+          e03: 0
+          e10: 0.5
+          e11: -0.5
+          e12: 0
+          e13: 0
+          e20: 0
+          e21: 0.5
+          e22: 0
+          e23: 0
+        isValid: 0
+      - indices[0]: 1
+        indices[1]: 5
+        indices[2]: 7
+        indices[3]: -1
+        neighbors[0]: 14
+        neighbors[1]: 9
+        neighbors[2]: 7
+        neighbors[3]: 0
+        matrix:
+          e00: 0
+          e01: -8.9406974E-08
+          e02: 1.7320508
+          e03: 2.5461156
+          e10: 0
+          e11: -1.5485742E-07
+          e12: 6.0000005
+          e13: -0.17999883
+          e20: 0
+          e21: 0
+          e22: 5.1961527
+          e23: -2.7539608
+        isValid: 0
+      - indices[0]: 0
+        indices[1]: 5
+        indices[2]: 1
+        indices[3]: -1
+        neighbors[0]: 6
+        neighbors[1]: 8
+        neighbors[2]: 15
+        neighbors[3]: 0
+        matrix:
+          e00: 0
+          e01: -1.7320508
+          e02: 0
+          e03: 14.402002
+          e10: 0
+          e11: -6.0150003
+          e12: 0
+          e13: 40.96965
+          e20: 0
+          e21: -5.2221336
+          e22: 0
+          e23: 32.95166
+        isValid: 0
+      - indices[0]: 1
+        indices[1]: 3
+        indices[2]: 0
+        indices[3]: -1
+        neighbors[0]: 13
+        neighbors[1]: 7
+        neighbors[2]: 9
+        neighbors[3]: 1
+        matrix:
+          e00: -1.7320508
+          e01: 0
+          e02: -0
+          e03: -28.500896
+          e10: -6.0150003
+          e11: 0
+          e12: -0
+          e13: -108.021904
+          e20: -5.2221336
+          e21: 0
+          e22: -0
+          e23: -96.40058
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 3
+        indices[2]: 1
+        indices[3]: -1
+        neighbors[0]: 8
+        neighbors[1]: 6
+        neighbors[2]: 12
+        neighbors[3]: 1
+        matrix:
+          e00: -8.940697E-08
+          e01: 0
+          e02: 1.7320507
+          e03: 2.5461128
+          e10: -1.548574E-07
+          e11: 0
+          e12: 6
+          e13: -0.18000254
+          e20: 0
+          e21: 0
+          e22: 5.196152
+          e23: -2.7539606
+        isValid: 0
+      - indices[0]: 0
+        indices[1]: 6
+        indices[2]: 4
+        indices[3]: -1
+        neighbors[0]: 11
+        neighbors[1]: 15
+        neighbors[2]: 17
+        neighbors[3]: 2
+        matrix:
+          e00: 8.940697E-08
+          e01: 0
+          e02: -1.7320507
+          e03: 7.8635116
+          e10: 1.548574E-07
+          e11: 0
+          e12: -6
+          e13: 18.240002
+          e20: 0
+          e21: 0
+          e22: -5.196152
+          e23: 13.198227
+        isValid: 0
+      - indices[0]: 4
+        indices[1]: 6
+        indices[2]: 7
+        indices[3]: -1
+        neighbors[0]: 16
+        neighbors[1]: 14
+        neighbors[2]: 10
+        neighbors[3]: 2
+        matrix:
+          e00: 1.7320508
+          e01: 0
+          e02: 0
+          e03: 38.910522
+          e10: 6.0150003
+          e11: 0
+          e12: 0
+          e13: 126.0819
+          e20: 5.2221336
+          e21: 0
+          e22: 0
+          e23: 106.84485
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 2
+        indices[2]: 3
+        indices[3]: -1
+        neighbors[0]: 13
+        neighbors[1]: 9
+        neighbors[2]: 16
+        neighbors[3]: 3
+        matrix:
+          e00: 0
+          e01: 1.7320508
+          e02: -0
+          e03: -3.9923773
+          e10: 0
+          e11: 6.0150003
+          e12: -0
+          e13: -22.90965
+          e20: 0
+          e21: 5.2221336
+          e22: -0
+          e23: -22.507397
+        isValid: 0
+      - indices[0]: 3
+        indices[1]: 2
+        indices[2]: 0
+        indices[3]: -1
+        neighbors[0]: 17
+        neighbors[1]: 8
+        neighbors[2]: 12
+        neighbors[3]: 3
+        matrix:
+          e00: -1.7320508
+          e01: 0
+          e02: 0
+          e03: -28.500893
+          e10: -6.015001
+          e11: 0
+          e12: 0
+          e13: -108.02191
+          e20: -5.222134
+          e21: -0
+          e22: 0
+          e23: -96.40059
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 5
+        indices[2]: 4
+        indices[3]: -1
+        neighbors[0]: 15
+        neighbors[1]: 11
+        neighbors[2]: 6
+        neighbors[3]: 4
+        matrix:
+          e00: 1.7320508
+          e01: 0
+          e02: 0
+          e03: 38.910522
+          e10: 6.0150003
+          e11: 0
+          e12: 0
+          e13: 126.0819
+          e20: 5.2221336
+          e21: 0
+          e22: 0
+          e23: 106.84485
+        isValid: 0
+      - indices[0]: 4
+        indices[1]: 5
+        indices[2]: 0
+        indices[3]: -1
+        neighbors[0]: 7
+        neighbors[1]: 10
+        neighbors[2]: 14
+        neighbors[3]: 4
+        matrix:
+          e00: 0
+          e01: -1.7320508
+          e02: 0
+          e03: 14.402002
+          e10: 0
+          e11: -6.015001
+          e12: 0
+          e13: 40.969654
+          e20: -0
+          e21: -5.222134
+          e22: 0
+          e23: 32.951664
+        isValid: 0
+      - indices[0]: 7
+        indices[1]: 6
+        indices[2]: 2
+        indices[3]: -1
+        neighbors[0]: 17
+        neighbors[1]: 12
+        neighbors[2]: 11
+        neighbors[3]: 5
+        matrix:
+          e00: 0
+          e01: 1.7320508
+          e02: 0
+          e03: -3.9923773
+          e10: 0
+          e11: 6.0150003
+          e12: 0
+          e13: -22.90965
+          e20: 0
+          e21: 5.2221336
+          e22: 0
+          e23: -22.507397
+        isValid: 0
+      - indices[0]: 2
+        indices[1]: 6
+        indices[2]: 0
+        indices[3]: -1
+        neighbors[0]: 10
+        neighbors[1]: 13
+        neighbors[2]: 16
+        neighbors[3]: 5
+        matrix:
+          e00: 0
+          e01: 8.9406974E-08
+          e02: -1.7320508
+          e03: 7.86351
+          e10: 0
+          e11: 1.5485742E-07
+          e12: -6.0000005
+          e13: 18.24
+          e20: 0
+          e21: -0
+          e22: -5.1961527
+          e23: 13.198228
+        isValid: 0
+      m_HullRays:
+      - {x: 0.57735026, y: 0.57735026, z: 0.5773503}
+      - {x: 0.57735026, y: 0.57735026, z: -0.57735026}
+      - {x: 0.57735026, y: -0.57735026, z: 0.57735026}
+      - {x: 0.57735026, y: -0.57735026, z: -0.57735026}
+      - {x: -0.57735026, y: 0.57735026, z: 0.57735026}
+      - {x: -0.57735026, y: 0.57735026, z: -0.57735026}
+      - {x: -0.57735026, y: -0.57735026, z: 0.57735026}
+      - {x: -0.57735026, y: -0.57735026, z: -0.5773503}
+    m_ProbeSets:
+    - m_Hash:
+        serializedVersion: 2
+        Hash: 5b21953b1cb459fed928c399caa3b35c
+      m_Offset: 0
+      m_Size: 8
+    m_Positions:
+    - {x: -18.46, y: 6.31, z: 2.54}
+    - {x: -18.46, y: 6.31, z: 0.53}
+    - {x: -18.46, y: 4.31, z: 2.54}
+    - {x: -18.46, y: 4.31, z: 0.53}
+    - {x: -20.46, y: 6.31, z: 2.54}
+    - {x: -20.46, y: 6.31, z: 0.53}
+    - {x: -20.46, y: 4.31, z: 2.54}
+    - {x: -20.46, y: 4.31, z: 0.53}
+    m_NonTetrahedralizedProbeSetIndexMap: {}
+  m_BakedCoefficients:
+  - sh[ 0]: 0.16115105
+    sh[ 1]: -0.090658024
+    sh[ 2]: 0.009999061
+    sh[ 3]: 0.014289204
+    sh[ 4]: -0.002882254
+    sh[ 5]: 0.0020941766
+    sh[ 6]: -0.0001568393
+    sh[ 7]: 0.0005072409
+    sh[ 8]: -0.001182865
+    sh[ 9]: 0.122527644
+    sh[10]: 0.015337158
+    sh[11]: 0.015774373
+    sh[12]: 0.01889572
+    sh[13]: 0.0030209573
+    sh[14]: 0.0035252874
+    sh[15]: 0.0023055018
+    sh[16]: 0.006093544
+    sh[17]: 0.0031008944
+    sh[18]: 0.23227371
+    sh[19]: 0.06784857
+    sh[20]: 0.025580062
+    sh[21]: 0.03656426
+    sh[22]: 0.008925142
+    sh[23]: 0.00807984
+    sh[24]: 0.0041265828
+    sh[25]: 0.013599802
+    sh[26]: 0.0048631504
+  - sh[ 0]: 0.1596966
+    sh[ 1]: -0.0925594
+    sh[ 2]: 0.0098386
+    sh[ 3]: 0.016198738
+    sh[ 4]: -0.002896595
+    sh[ 5]: 0.001173118
+    sh[ 6]: -1.8733755E-05
+    sh[ 7]: -0.0002448067
+    sh[ 8]: -0.0014231539
+    sh[ 9]: 0.12168485
+    sh[10]: 0.015557456
+    sh[11]: 0.017185938
+    sh[12]: 0.01960112
+    sh[13]: 0.0031355484
+    sh[14]: 0.0037723477
+    sh[15]: 0.002423612
+    sh[16]: 0.0057535293
+    sh[17]: 0.0030302128
+    sh[18]: 0.23156129
+    sh[19]: 0.06915468
+    sh[20]: 0.028678916
+    sh[21]: 0.037067022
+    sh[22]: 0.009257459
+    sh[23]: 0.009227939
+    sh[24]: 0.0042483364
+    sh[25]: 0.013337259
+    sh[26]: 0.0047630942
+  - sh[ 0]: 0.165061
+    sh[ 1]: -0.0946826
+    sh[ 2]: 0.008052395
+    sh[ 3]: 0.012429667
+    sh[ 4]: -0.0011660749
+    sh[ 5]: 0.0022832223
+    sh[ 6]: 0.00028534833
+    sh[ 7]: 0.0008965498
+    sh[ 8]: -0.00083901186
+    sh[ 9]: 0.11935353
+    sh[10]: 0.013431805
+    sh[11]: 0.01652822
+    sh[12]: 0.019487686
+    sh[13]: 0.0039834
+    sh[14]: 0.003988184
+    sh[15]: 0.0022171526
+    sh[16]: 0.005620104
+    sh[17]: 0.0026488993
+    sh[18]: 0.22530021
+    sh[19]: 0.065189086
+    sh[20]: 0.027679883
+    sh[21]: 0.03867318
+    sh[22]: 0.010495947
+    sh[23]: 0.00882492
+    sh[24]: 0.003930884
+    sh[25]: 0.012780523
+    sh[26]: 0.00393188
+  - sh[ 0]: 0.16319773
+    sh[ 1]: -0.093990386
+    sh[ 2]: 0.009591543
+    sh[ 3]: 0.013090047
+    sh[ 4]: -0.0017436388
+    sh[ 5]: 0.0013595058
+    sh[ 6]: 4.0397048E-05
+    sh[ 7]: 0.00011417384
+    sh[ 8]: -0.00092280726
+    sh[ 9]: 0.1182534
+    sh[10]: 0.0137649905
+    sh[11]: 0.017842274
+    sh[12]: 0.019819075
+    sh[13]: 0.0038480775
+    sh[14]: 0.004178104
+    sh[15]: 0.0023278666
+    sh[16]: 0.004820879
+    sh[17]: 0.0022018428
+    sh[18]: 0.22505692
+    sh[19]: 0.06549089
+    sh[20]: 0.028141323
+    sh[21]: 0.03795489
+    sh[22]: 0.010515842
+    sh[23]: 0.009707041
+    sh[24]: 0.004318748
+    sh[25]: 0.011565271
+    sh[26]: 0.003237038
+  - sh[ 0]: 0.15934652
+    sh[ 1]: -0.090364866
+    sh[ 2]: 0.009798737
+    sh[ 3]: 0.016217036
+    sh[ 4]: -0.0029576959
+    sh[ 5]: 0.0018786454
+    sh[ 6]: -0.00045434543
+    sh[ 7]: 0.00079677225
+    sh[ 8]: -0.0010585019
+    sh[ 9]: 0.12079565
+    sh[10]: 0.014585812
+    sh[11]: 0.016129533
+    sh[12]: 0.019399665
+    sh[13]: 0.003317782
+    sh[14]: 0.0032379718
+    sh[15]: 0.0019394665
+    sh[16]: 0.0069964402
+    sh[17]: 0.0032872274
+    sh[18]: 0.22848345
+    sh[19]: 0.06629901
+    sh[20]: 0.025774302
+    sh[21]: 0.037457436
+    sh[22]: 0.009413518
+    sh[23]: 0.007557577
+    sh[24]: 0.0033821363
+    sh[25]: 0.0147857545
+    sh[26]: 0.005127488
+  - sh[ 0]: 0.15775745
+    sh[ 1]: -0.09148122
+    sh[ 2]: 0.011484072
+    sh[ 3]: 0.01723638
+    sh[ 4]: -0.0033293695
+    sh[ 5]: 0.00086454424
+    sh[ 6]: -0.0005605432
+    sh[ 7]: -0.0002199597
+    sh[ 8]: -0.0012710955
+    sh[ 9]: 0.11996764
+    sh[10]: 0.015625857
+    sh[11]: 0.016482791
+    sh[12]: 0.019254465
+    sh[13]: 0.003260608
+    sh[14]: 0.0036709367
+    sh[15]: 0.002034147
+    sh[16]: 0.0065205004
+    sh[17]: 0.0031510452
+    sh[18]: 0.22818376
+    sh[19]: 0.06811728
+    sh[20]: 0.025763966
+    sh[21]: 0.037013598
+    sh[22]: 0.009891592
+    sh[23]: 0.008996292
+    sh[24]: 0.0036368684
+    sh[25]: 0.014867461
+    sh[26]: 0.0049642017
+  - sh[ 0]: 0.16320066
+    sh[ 1]: -0.094315074
+    sh[ 2]: 0.007854592
+    sh[ 3]: 0.0132260565
+    sh[ 4]: -0.0018621013
+    sh[ 5]: 0.002000569
+    sh[ 6]: -1.671109E-05
+    sh[ 7]: 0.0010627987
+    sh[ 8]: -0.0010851896
+    sh[ 9]: 0.117935166
+    sh[10]: 0.013461737
+    sh[11]: 0.01573722
+    sh[12]: 0.01988714
+    sh[13]: 0.004261276
+    sh[14]: 0.0039443574
+    sh[15]: 0.0020486235
+    sh[16]: 0.0069421357
+    sh[17]: 0.002730322
+    sh[18]: 0.22219756
+    sh[19]: 0.064782284
+    sh[20]: 0.026860608
+    sh[21]: 0.04002104
+    sh[22]: 0.011374982
+    sh[23]: 0.009059438
+    sh[24]: 0.0034588731
+    sh[25]: 0.014884569
+    sh[26]: 0.0041837427
+  - sh[ 0]: 0.16057037
+    sh[ 1]: -0.09230698
+    sh[ 2]: 0.0113828145
+    sh[ 3]: 0.014670096
+    sh[ 4]: -0.0014697284
+    sh[ 5]: 0.0012420963
+    sh[ 6]: -0.0002817777
+    sh[ 7]: -0.00017757011
+    sh[ 8]: -0.0011384367
+    sh[ 9]: 0.117692776
+    sh[10]: 0.012992554
+    sh[11]: 0.01748692
+    sh[12]: 0.021453325
+    sh[13]: 0.004049812
+    sh[14]: 0.0038330096
+    sh[15]: 0.0018308795
+    sh[16]: 0.005053349
+    sh[17]: 0.002494222
+    sh[18]: 0.22280331
+    sh[19]: 0.0629971
+    sh[20]: 0.028618973
+    sh[21]: 0.04149676
+    sh[22]: 0.01066236
+    sh[23]: 0.008907911
+    sh[24]: 0.0032201724
+    sh[25]: 0.011551629
+    sh[26]: 0.0038296222
+  m_BakedLightOcclusion:
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff
+  - m_ProbeOcclusionLightIndex: ffffffffffffffffffffffffffffffff
+    m_Occlusion:
+    - 0
+    - 0
+    - 0
+    - 0
+    m_OcclusionMaskChannel: ffffffff

@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -299433217, guid: 76ad3cbe9d98d83f7de53e0a92768023, type: 3}
+  m_Name: ImagesTable Shared Data
+  m_EditorClassIdentifier:
+  m_TableCollectionName: ImagesTable
+  m_TableCollectionNameGuidString: 12e97fe9e846c457f9bb755370fb6c54
+  m_Entries:
+  - m_Id: 340162528665600
+    m_Key: DISCONNECT_DEFAULT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340311220936704
+    m_Key: MENU_LOC_FLAG_0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340553467158528
+    m_Key: MENU_LOC_FLAG
+    m_Metadata:
+      m_Items: []
+  - m_Id: 162704880244297728
+    m_Key: IMAGE_MODAL_DEFAULT
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items:
+    - rid: 0
+  m_KeyGenerator:
+    rid: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 0
+      type: {class: AssetTypeMetadata, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries:
+        - m_KeyId: 340553467158528
+          m_TableCodes:
+          - en
+        - m_KeyId: 340162528665600
+          m_TableCodes:
+          - en
+          - pt-BR
+          - fr-FR
+          - de-DE
+          - it-IT
+          - es
+          - ja-JP
+          - zh-Hans
+          - zh-TW
+          - ko-KR
+          - en-US
+        - m_KeyId: 340311220936704
+          m_TableCodes:
+          - en
+        - m_KeyId: 162704880244297728
+          m_TableCodes:
+          - fr-FR
+          - en
+          - pt-BR
+          - de-DE
+          - it-IT
+          - es
+          - ja-JP
+          - zh-Hans
+          - zh-TW
+          - ko-KR
+          - en-US
+        m_TypeString: UnityEngine.Texture2D, UnityEngine.CoreModule, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 1
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1681908653604

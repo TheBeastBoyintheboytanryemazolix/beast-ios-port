@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: IceSurfaceAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 3
+  hardTriggerThreshold: 6
+  softImpactVolumeModifier: 0.3
+  hardImpactVolumeModifier: 0.5
+  minSoftImpactPitchModifier: 1
+  maxSoftImpactPitchModifier: 1.2
+  minHardImpactPitchModifier: 0.6
+  maxHardImpactPitchModifier: 0.99
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: c2327c546cd939b418f093428121f0ea, type: 3}
+  - {fileID: 8300000, guid: aa0f507b93aaa814f87f5df05cb1d9ac, type: 3}
+  - {fileID: 8300000, guid: c96121899ed0b77409de7736b562a9f9, type: 3}
+  - {fileID: 8300000, guid: f2f2f36cf86dfe0438df09e276b99fde, type: 3}
+  - {fileID: 8300000, guid: 492e60c1c17341e4086df21b8e3c3b3b, type: 3}
+  - {fileID: 8300000, guid: d13172c1f04032b4e9835b46645d3ee3, type: 3}
+  - {fileID: 8300000, guid: 8b4a2bbb42759c345a7fd7e75063a4ca, type: 3}
+  - {fileID: 8300000, guid: a1a14c075f2504d4586cb5a73090cf7c, type: 3}
+  - {fileID: 8300000, guid: 1a34a3624946766458d5f82e3c187a4a, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: c2327c546cd939b418f093428121f0ea, type: 3}
+  - {fileID: 8300000, guid: aa0f507b93aaa814f87f5df05cb1d9ac, type: 3}
+  - {fileID: 8300000, guid: c96121899ed0b77409de7736b562a9f9, type: 3}
+  - {fileID: 8300000, guid: f2f2f36cf86dfe0438df09e276b99fde, type: 3}
+  - {fileID: 8300000, guid: 492e60c1c17341e4086df21b8e3c3b3b, type: 3}
+  - {fileID: 8300000, guid: d13172c1f04032b4e9835b46645d3ee3, type: 3}
+  - {fileID: 8300000, guid: 8b4a2bbb42759c345a7fd7e75063a4ca, type: 3}
+  - {fileID: 8300000, guid: a1a14c075f2504d4586cb5a73090cf7c, type: 3}
+  - {fileID: 8300000, guid: 1a34a3624946766458d5f82e3c187a4a, type: 3}

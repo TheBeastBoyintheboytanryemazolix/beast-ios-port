@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: TowersMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 1ac60c2e8cf93d847bd6f0bca885463f, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: d7980975556edde40a50044eb43c51f5, type: 3}
+    bSide: {fileID: 8300000, guid: f4bfe78a45587f147b7eb440987d497a, type: 3}
+    drums: {fileID: 8300000, guid: 802c964922fe61e4598f21a4386c48c1, type: 3}
+    warpA: {fileID: 8300000, guid: ce39aa1bdf44fc4438bda8ee6f4ee9cd, type: 3}
+    warpB: {fileID: 8300000, guid: e63a0a08fb8c5fe4bb32fe525b82fe4d, type: 3}
+    ambience: {fileID: 8300000, guid: d1fefdbbeb5deee47a36bfff4280354b, type: 3}
+  sceneName:

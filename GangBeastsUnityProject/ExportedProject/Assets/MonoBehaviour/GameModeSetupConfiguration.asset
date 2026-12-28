@@ -1,0 +1,146 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f8e36a0a5ceb415f8f858a6f8b8b6bf1, type: 3}
+  m_Name: GameModeSetupConfiguration
+  m_EditorClassIdentifier:
+  _mapModes:
+    AvailableMaps:
+    - MapName: Alley
+      Enabled: 1
+      AllowedModesLocal: 16
+      AllowedModesOnline: 16
+    - MapName: Aquarium
+      Enabled: 1
+      AllowedModesLocal: 463
+      AllowedModesOnline: 463
+    - MapName: Billboard
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Blimp
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Buoy
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Chute
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Containers
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Crane
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Elevators
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Girders
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Gondola
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Grind
+      Enabled: 1
+      AllowedModesLocal: 463
+      AllowedModesOnline: 463
+    - MapName: Incinerator
+      Enabled: 1
+      AllowedModesLocal: 463
+      AllowedModesOnline: 463
+    - MapName: Lighthouse
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Ring
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Rooftop
+      Enabled: 1
+      AllowedModesLocal: 463
+      AllowedModesOnline: 463
+    - MapName: Subway
+      Enabled: 1
+      AllowedModesLocal: 463
+      AllowedModesOnline: 463
+    - MapName: Towers
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Train
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Trawler
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Trucks
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Vents
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+    - MapName: Wheel
+      Enabled: 1
+      AllowedModesLocal: 459
+      AllowedModesOnline: 459
+  _playerSetup:
+    PlayerSetup:
+    - mode: 4
+      publicNeeds:
+        minPlayers: 1
+        maxPlayers: 4
+        minTeams: 0
+        maxTeams: 0
+      hasPrivate: 0
+      hasWirelessNeeds: 0
+      privateNeeds:
+        minPlayers: 0
+        maxPlayers: 0
+        minTeams: 0
+        maxTeams: 0
+      wirelessNeeds:
+        minPlayers: 0
+        maxPlayers: 0
+        minTeams: 0
+        maxTeams: 0
+    - mode: 80
+      publicNeeds:
+        minPlayers: 1
+        maxPlayers: 8
+        minTeams: 0
+        maxTeams: 0
+      hasPrivate: 0
+      hasWirelessNeeds: 1
+      privateNeeds:
+        minPlayers: 0
+        maxPlayers: 0
+        minTeams: 0
+        maxTeams: 2
+      wirelessNeeds:
+        minPlayers: 1
+        maxPlayers: 8
+        minTeams: 2
+        maxTeams: 0

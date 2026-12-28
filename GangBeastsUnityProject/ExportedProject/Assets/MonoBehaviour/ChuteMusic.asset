@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: ChuteMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: 12e5eb06a1fdf064dacd879b52f657a3, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: 328b6b4f944cf8f48988f41b9fb64e8b, type: 3}
+    bSide: {fileID: 8300000, guid: 4ad47757c8cca7541ad6dc63d4aa5ac3, type: 3}
+    drums: {fileID: 8300000, guid: 52198e9c2a8d9d544bc5d80a050b96e0, type: 3}
+    warpA: {fileID: 8300000, guid: 871e001cfedaac44a9c63efcd41d47d2, type: 3}
+    warpB: {fileID: 8300000, guid: cb71c08a06b7c4d4db4fadedc79ac0f2, type: 3}
+    ambience: {fileID: 8300000, guid: 0bdf595cdfec54b4584209e20b5b7415, type: 3}
+  sceneName:

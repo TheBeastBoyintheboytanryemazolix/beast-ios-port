@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 129a62fb9528f7aa800ef2eabe5e8ba0, type: 3}
+  m_Name: BillboardMusic
+  m_EditorClassIdentifier:
+  audioMixer: {fileID: 24100000, guid: cf6fe03677bb6cb48b62d2c6394cf2f3, type: 2}
+  musicData:
+    maxVolume: 0.15
+    aSide: {fileID: 8300000, guid: c0bfbd399f3812e41abf08ca3cd16f22, type: 3}
+    bSide: {fileID: 8300000, guid: 47efe7fdaa20bcf4fb36a012b83e8eb9, type: 3}
+    drums: {fileID: 8300000, guid: 104f914a2d2765e4a9d42e07bbb6b248, type: 3}
+    warpA: {fileID: 8300000, guid: 9faeaca7abc34d8449a81644ad3ddeb0, type: 3}
+    warpB: {fileID: 8300000, guid: 97809c2c2f0e6584899a119b826cea8d, type: 3}
+    ambience: {fileID: 8300000, guid: 305c48b53f02fd1418119835aa5cc76f, type: 3}
+  sceneName:

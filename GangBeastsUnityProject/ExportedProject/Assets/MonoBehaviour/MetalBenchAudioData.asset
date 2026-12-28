@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbaee6357733653a3c9b54c3336608bb, type: 3}
+  m_Name: MetalBenchAudioData
+  m_EditorClassIdentifier:
+  enableCooldownDelay: 0
+  softTriggerThreshold: 6
+  hardTriggerThreshold: 10
+  softImpactVolumeModifier: 0.04
+  hardImpactVolumeModifier: 0.05
+  minSoftImpactPitchModifier: 1.5
+  maxSoftImpactPitchModifier: 1.5
+  minHardImpactPitchModifier: 1.5
+  maxHardImpactPitchModifier: 1.5
+  softDirectImpactSound:
+  - {fileID: 8300000, guid: 87d531615200bc34d9435299e4451622, type: 3}
+  - {fileID: 8300000, guid: 427a78323c444b749bbd193f29ad6079, type: 3}
+  - {fileID: 8300000, guid: 5dae5af366b673c4e84ef64d6798020c, type: 3}
+  - {fileID: 8300000, guid: 1d7a32dcd7d5a8c459debb608687fef4, type: 3}
+  hardDirectImpactSound:
+  - {fileID: 8300000, guid: 9460ae40d96faf942bb330e5bbd38794, type: 3}
+  - {fileID: 8300000, guid: 171820f9ce043e444b62165bfc3bd462, type: 3}
+  - {fileID: 8300000, guid: b0a9912b6fbcdc74085f20945beade9b, type: 3}
+  - {fileID: 8300000, guid: 200a8cd59ed7f884b9602dd07b6ce6b2, type: 3}
