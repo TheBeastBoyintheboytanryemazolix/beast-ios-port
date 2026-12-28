@@ -1,5 +1,4 @@
 using System;
-using GB.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -82,7 +81,7 @@ namespace GB.Data.Loading
 		{
 			if (_assetsCache != null)
 			{
-				Resources.Release(_assetsCache);
+				GB.Core.Resources.Release(_assetsCache);
 			}
 
 			_cache = null;
@@ -130,7 +129,7 @@ namespace GB.Data.Loading
 
 			_loading = true;
 			object data;
-			_loadProgress = Resources.LoadLoadedAsset(_assetsCache, Key, out data, OnLoaded);
+			_loadProgress = GB.Core.Resources.LoadLoadedAsset(_assetsCache, Key, out data, OnLoaded);
 			_cache = data as IDataCache;
 
 			if (_loadProgress == null)
@@ -146,7 +145,7 @@ namespace GB.Data.Loading
 				_loading = false;
 				if (_status == AsyncOperationStatus.Succeeded && _cache == null)
 				{
-					_cache = _loadProgress is Resources.LoadItem item ? item.Result as IDataCache : null;
+					_cache = _loadProgress is GB.Core.Resources.LoadItem item ? item.Result as IDataCache : null;
 				}
 				FinishLoading();
 			}
