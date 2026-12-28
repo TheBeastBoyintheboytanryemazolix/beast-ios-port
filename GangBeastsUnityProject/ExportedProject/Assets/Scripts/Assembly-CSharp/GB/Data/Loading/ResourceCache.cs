@@ -1,4 +1,5 @@
 using System;
+using GB.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -24,13 +25,9 @@ namespace GB.Data.Loading
 		private Action OnLoadedFinished;
 
 		public AssetReference AssetsCache => _assetsCache;
-
 		public IDataCache Cache => _cache;
-
 		public int Count => _cache != null ? _cache.Count : 0;
-
 		public AsyncOperationStatus Status => _status;
-
 		public bool IsDone => _status != AsyncOperationStatus.None;
 
 		public AssetReference this[int index]
@@ -51,10 +48,7 @@ namespace GB.Data.Loading
 			}
 		}
 
-		public bool Loading()
-		{
-			return _loading;
-		}
+		public bool Loading() => _loading;
 
 		private void EnsureLoaded()
 		{
@@ -67,34 +61,15 @@ namespace GB.Data.Loading
 		private void OnLoaded(AsyncOperationStatus status, AssetReference item, object data)
 		{
 			_status = status;
+			_cache = status == AsyncOperationStatus.Succeeded ? data as IDataCache : null;
 			_loading = false;
 
-			if (status == AsyncOperationStatus.Succeeded && data != null)
+			if (status != AsyncOperationStatus.Succeeded)
 			{
-				_cache = data as IDataCache;
-				_loadProgress = data as ICompleteTracker;
-
-				if (data is ILoadedAsset loadedAsset)
-				{
-					_loading = true;
-					loadedAsset.LoadData(FinishLoading);
-					return;
-				}
-			}
-			else
-			{
-				_cache = null;
-				_loadProgress = null;
 				Debug.LogError("ResourceCache failed to load '" + Key + "' from Addressables reference '" +
 					(item != null ? item.RuntimeKey.ToString() : "<null>") + "'.");
 			}
 
-			FinishLoading();
-		}
-
-		private void FinishLoading()
-		{
-			_loading = false;
 			Action callback = OnLoadedFinished;
 			OnLoadedFinished = null;
 			if (callback != null)
@@ -107,13 +82,14 @@ namespace GB.Data.Loading
 		{
 			if (_assetsCache != null)
 			{
-				_assetsCache.ReleaseAsset();
+				Resources.Release(_assetsCache);
 			}
 
 			_cache = null;
 			_loadProgress = null;
 			_status = AsyncOperationStatus.None;
 			_loading = false;
+			OnLoadedFinished = null;
 		}
 
 		public T GetData<T>(string key) where T : class
@@ -132,26 +108,17 @@ namespace GB.Data.Loading
 		{
 			if (_loading)
 			{
-				if (OnComplete != null)
-				{
-					OnLoadedFinished += OnComplete;
-				}
+				if (OnComplete != null) OnLoadedFinished += OnComplete;
 				return;
 			}
 
 			if (_status != AsyncOperationStatus.None)
 			{
-				if (OnComplete != null)
-				{
-					OnComplete();
-				}
+				if (OnComplete != null) OnComplete();
 				return;
 			}
 
-			if (OnComplete != null)
-			{
-				OnLoadedFinished += OnComplete;
-			}
+			if (OnComplete != null) OnLoadedFinished += OnComplete;
 
 			if (_assetsCache == null)
 			{
@@ -162,33 +129,39 @@ namespace GB.Data.Loading
 			}
 
 			_loading = true;
-			AsyncOperationHandle<ScriptableObject> handle;
-			try
-			{
-				handle = _assetsCache.LoadAssetAsync<ScriptableObject>();
-			}
-			catch (Exception exception)
+			object data;
+			_loadProgress = Resources.LoadLoadedAsset(_assetsCache, Key, out data, OnLoaded);
+			_cache = data as IDataCache;
+
+			if (_loadProgress == null)
 			{
 				_status = AsyncOperationStatus.Failed;
 				_loading = false;
-				Debug.LogException(exception);
+				Debug.LogError("ResourceCache '" + Key + "' could not create a shared Addressables load operation.");
 				FinishLoading();
-				return;
 			}
-
-			handle.Completed += operation =>
+			else if (_loadProgress.IsDone && _status == AsyncOperationStatus.None)
 			{
-				OnLoaded(operation.Status, _assetsCache, operation.Result);
-			};
+				_status = _loadProgress.Status;
+				_loading = false;
+				if (_status == AsyncOperationStatus.Succeeded && _cache == null)
+				{
+					_cache = _loadProgress is Resources.LoadItem item ? item.Result as IDataCache : null;
+				}
+				FinishLoading();
+			}
+		}
+
+		private void FinishLoading()
+		{
+			_loading = false;
+			Action callback = OnLoadedFinished;
+			OnLoadedFinished = null;
+			if (callback != null) callback();
 		}
 
 		public void Unload()
 		{
-			if (_cache is ILoadedAsset loadedAsset)
-			{
-				loadedAsset.Unload();
-			}
-
 			Release();
 		}
 
@@ -198,13 +171,7 @@ namespace GB.Data.Loading
 			{
 				return Mathf.Clamp01(_loadProgress.PercentComplete());
 			}
-
-			if (_status == AsyncOperationStatus.Succeeded && !_loading)
-			{
-				return 1f;
-			}
-
-			return 0f;
+			return _status == AsyncOperationStatus.Succeeded ? 1f : 0f;
 		}
 	}
 }
