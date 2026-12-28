@@ -409,19 +409,45 @@ namespace Costumes
 
 		public int AddUserCostume(CostumeSaveEntry costumeSaveEntry, bool allowlocked = false)
 		{
-			return 0;
+			if (costumeSaveEntry == null) return -1;
+			CostumeSaveEntry vetted = VettCostumeSaveEntry(costumeSaveEntry, true, !allowlocked, true);
+			if (vetted == null) return -1;
+			if (_userCostumes == null) _userCostumes = new List<CostumeSaveEntry>();
+			for (int i = 0; i < _userCostumes.Count; i++)
+			{
+				if (CostumeSaveEntry.Match(_userCostumes[i], vetted, true)) return i;
+			}
+			_userCostumes.Add(vetted);
+			return _userCostumes.Count - 1;
 		}
 
 		public void AddUserCostumes(List<CostumeSaveEntry> costumeSaveObjects, bool allowlocked = false)
 		{
+			if (costumeSaveObjects == null) return;
+			for (int i = 0; i < costumeSaveObjects.Count; i++)
+			{
+				AddUserCostume(costumeSaveObjects[i], allowlocked);
+			}
 		}
 
 		private void AddUserCostumeSave(CostumeSaveEntry save, string name = null)
 		{
+			if (save == null) return;
+			CostumeSaveEntry copy = new CostumeSaveEntry(save);
+			if (!string.IsNullOrEmpty(name)) copy.Name = name;
+			AddUserCostume(copy, true);
 		}
 
 		public void AddUserCostumeSaveAt(int index, CostumeSaveEntry save, string name = null)
 		{
+			if (save == null) return;
+			if (_userCostumes == null) _userCostumes = new List<CostumeSaveEntry>();
+			CostumeSaveEntry copy = new CostumeSaveEntry(save);
+			if (!string.IsNullOrEmpty(name)) copy.Name = name;
+			copy = VettCostumeSaveEntry(copy, true, false, true);
+			if (copy == null) return;
+			index = Mathf.Clamp(index, 0, _userCostumes.Count);
+			_userCostumes.Insert(index, copy);
 		}
 
 		private void AddUserCostumeInstance(string name, Actor costumeInstance)
@@ -434,50 +460,107 @@ namespace Costumes
 
 		public void UpdateUserCostumeAt(int index, CostumeSaveEntry costumeSaveEntry)
 		{
+			if (_userCostumes == null || index < 0 || index >= _userCostumes.Count || costumeSaveEntry == null) return;
+			_userCostumes[index] = VettCostumeSaveEntry(costumeSaveEntry, true, false, true);
 		}
 
 		public void DeleteUserCostumeAt(int index)
 		{
+			if (_userCostumes != null && index >= 0 && index < _userCostumes.Count)
+			{
+				_userCostumes.RemoveAt(index);
+			}
 		}
 
 		public CostumeSaveEntry GetRandomCostume()
 		{
-			return null;
+			int count = CostumeCount;
+			return count > 0 ? GetCostumeEntry(UnityEngine.Random.Range(0, count)) : null;
 		}
 
 		public CostumeSaveEntry GetCostumeEntry(int costumeIndex)
 		{
-			return null;
+			int userCount = _userCostumes != null ? _userCostumes.Count : 0;
+			int presetCount = _presetCostumes != null ? _presetCostumes.Count : 0;
+			int total = userCount + presetCount;
+			if (total == 0) return null;
+			int index = costumeIndex % total;
+			if (index < 0) index += total;
+			if (index < userCount) return _userCostumes[index];
+			return _presetCostumes[index - userCount];
 		}
 
 		public int GetCostumeEntryIndex(ushort[] costumeArticals)
 		{
-			return 0;
+			return GetCostumeEntryIndex(new CostumeSaveEntry(costumeArticals));
 		}
 
 		public int GetCostumeEntryIndex(NetCostumeArticle[] costumeArticals)
 		{
-			return 0;
+			return GetCostumeEntryIndex(new CostumeSaveEntry(costumeArticals));
+		}
+
+		private int GetCostumeEntryIndex(CostumeSaveEntry search)
+		{
+			if (search == null) return -1;
+			for (int i = 0; i < CostumeCount; i++)
+			{
+				if (CostumeSaveEntry.Match(GetCostumeEntry(i), search, true)) return i;
+			}
+			return -1;
 		}
 
 		public List<CostumeSaveEntry> VettCostumeSaveEntryList(List<CostumeSaveEntry> costumeSaveEntries, bool removeDubbleSloted = true, bool isUnlocked = true, bool isEnabled = true)
 		{
-			return null;
+			List<CostumeSaveEntry> result = new List<CostumeSaveEntry>();
+			if (costumeSaveEntries == null) return result;
+			for (int i = 0; i < costumeSaveEntries.Count; i++)
+			{
+				CostumeSaveEntry vetted = VettCostumeSaveEntry(costumeSaveEntries[i], removeDubbleSloted, isUnlocked, isEnabled);
+				if (vetted != null) result.Add(vetted);
+			}
+			return result;
 		}
 
 		public CostumeSaveEntry VettCostumeSaveEntry(CostumeSaveEntry costumeSaveEntry, bool removeDubbleSloted = true, bool isUnlocked = true, bool isEnabled = true)
 		{
-			return null;
+			if (costumeSaveEntry == null) return null;
+			CostumeSaveEntry result = new CostumeSaveEntry(costumeSaveEntry);
+			List<CostumeSaveEntry.CostumeSaveItem> items = UnlockedCostumeSaveItems(
+				costumeSaveEntry.CostumeSaveItemList, isUnlocked, isEnabled);
+			if (removeDubbleSloted) items = RemoveDubbleSlotedCostumeSaveItems(items);
+			result.CostumeSaveItemList = items;
+			return result;
 		}
 
 		public List<CostumeSaveEntry.CostumeSaveItem> UnlockedCostumeSaveItems(List<CostumeSaveEntry.CostumeSaveItem> costumeSaveItems, bool isUnlocked = false, bool isEnabled = false)
 		{
-			return null;
+			List<CostumeSaveEntry.CostumeSaveItem> result = new List<CostumeSaveEntry.CostumeSaveItem>();
+			if (costumeSaveItems == null || m_CostumeDatabase == null) return result;
+			for (int i = 0; i < costumeSaveItems.Count; i++)
+			{
+				CostumeSaveEntry.CostumeSaveItem item = costumeSaveItems[i];
+				CostumeObject costume = m_CostumeDatabase.GetCostumeObjectWithID(item.ItemId, isEnabled, isUnlocked);
+				if (costume != null) result.Add(item);
+			}
+			return result;
 		}
 
 		public List<CostumeSaveEntry.CostumeSaveItem> RemoveDubbleSlotedCostumeSaveItems(List<CostumeSaveEntry.CostumeSaveItem> costumeSaveItems)
 		{
-			return null;
+			List<CostumeSaveEntry.CostumeSaveItem> result = new List<CostumeSaveEntry.CostumeSaveItem>();
+			if (costumeSaveItems == null || m_CostumeDatabase == null) return result;
+			HashSet<int> occupiedSlots = new HashSet<int>();
+			for (int i = 0; i < costumeSaveItems.Count; i++)
+			{
+				CostumeSaveEntry.CostumeSaveItem item = costumeSaveItems[i];
+				CostumeObject costume = m_CostumeDatabase.GetCostumeObjectWithID(item.ItemId);
+				if (costume == null) continue;
+				int slot = (int)costume.PrimaryPart;
+				if (slot != 0 && !occupiedSlots.Add(slot)) continue;
+				result.Add(item);
+			}
+			return result;
 		}
 	}
 }
