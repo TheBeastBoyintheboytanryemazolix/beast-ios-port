@@ -170,35 +170,32 @@ namespace GB.Data.Loading
 		{
 			int totalStep = Mathf.Max(0, endStep - startStep);
 
-			if (IsDownloadSuccessfully)
+			while (!IsDownloadSuccessfully)
 			{
-				if (LoadingBar != null) LoadingBar.UpdateLoad(endStep);
-				yield break;
-			}
-
-			if (IsDownloading)
-			{
-				while (IsDownloading)
+				if (IsDownloading)
 				{
-					yield return null;
+					while (IsDownloading) yield return null;
 				}
-			}
-			else
-			{
-				yield return StartDownload(startStep, totalStep);
+				else
+				{
+					yield return StartDownload(startStep, totalStep);
+				}
+
+				if (IsDownloadSuccessfully) break;
+
+				Debug.LogError("Addressables dependency download failed (status: " + DownloadingStatus + ").");
+				if (LoadingBar == null)
+				{
+					yield break;
+				}
+
+				bool retryRequested = false;
+				LoadingBar.ActivateRetryUI(() => retryRequested = true);
+				while (!retryRequested) yield return null;
+				DownloadingStatus = AsyncOperationStatus.None;
 			}
 
-			if (IsDownloadSuccessfully)
-			{
-				if (LoadingBar != null) LoadingBar.UpdateLoad(endStep);
-				yield break;
-			}
-
-			Debug.LogError("Addressables dependency download failed (status: " + DownloadingStatus + ").");
-			if (LoadingBar != null)
-			{
-				LoadingBar.ActivateRetryUI(() => Reset());
-			}
+			if (LoadingBar != null) LoadingBar.UpdateLoad(endStep);
 		}
 
 		private IEnumerator StartDownload(int startStep, int totalStep)
