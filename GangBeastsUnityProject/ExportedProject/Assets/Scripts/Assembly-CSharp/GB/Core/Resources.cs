@@ -155,16 +155,28 @@ namespace GB.Core
 					operation.Result is ILoadedAsset loadedAsset)
 				{
 					Result = operation.Result;
-					loadedAsset.LoadData(() => CompleteLoadedOperation(operation));
+					loadedAsset.LoadData(() => CompleteLoadedOperation(operation, loadedAsset));
 					return;
 				}
 
 				base.OnLoadedFinished(operation);
 			}
 
-			private void CompleteLoadedOperation(AsyncOperationHandle operation)
+			private void CompleteLoadedOperation(AsyncOperationHandle operation, ILoadedAsset loadedAsset)
 			{
-				base.OnLoadedFinished(operation);
+				AsyncOperationStatus loadedStatus = loadedAsset.Status;
+				_finishedLoading = loadedStatus == AsyncOperationStatus.None ? operation.Status : loadedStatus;
+				Result = _finishedLoading == AsyncOperationStatus.Succeeded ? operation.Result : null;
+
+				OnLoaded callback = itemLoaded;
+				itemLoaded = null;
+				if (callback != null)
+				{
+					callback(_finishedLoading, Reference, Result);
+				}
+
+				Action<LoadItem> done = completed;
+				if (done != null) done(this);
 			}
 
 			internal override void Unload()
