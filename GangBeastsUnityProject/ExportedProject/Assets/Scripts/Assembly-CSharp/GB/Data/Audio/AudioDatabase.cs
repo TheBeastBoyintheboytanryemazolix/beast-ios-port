@@ -17,8 +17,8 @@ namespace GB.Data.Audio
 
 			public Element(string keyValue, AudioDatabaseItem audioValue)
 			{
-				key = null;
-				audio = null;
+				key = keyValue;
+				audio = audioValue;
 			}
 		}
 
@@ -32,10 +32,24 @@ namespace GB.Data.Audio
 
 		public void OnBeforeSerialize()
 		{
+			_serializer = new List<Element>();
+			if (Default == null) return;
+			foreach (KeyValuePair<string, AudioDatabaseItem> pair in Default)
+			{
+				_serializer.Add(new Element(pair.Key, pair.Value));
+			}
 		}
 
 		public void OnAfterDeserialize()
 		{
+			Default = new Dictionary<string, AudioDatabaseItem>(StringComparer.Ordinal);
+			if (_serializer == null) return;
+			for (int i = 0; i < _serializer.Count; i++)
+			{
+				Element element = _serializer[i];
+				if (string.IsNullOrEmpty(element.key) || element.audio == null) continue;
+				Default[element.key] = element.audio;
+			}
 		}
 	}
 }
