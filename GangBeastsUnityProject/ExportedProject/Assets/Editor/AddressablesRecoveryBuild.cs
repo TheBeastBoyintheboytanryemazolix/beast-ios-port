@@ -1,0 +1,260 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text.RegularExpressions;
+using UnityEditor;
+using UnityEditor.AddressableAssets;
+using UnityEditor.AddressableAssets.Build;
+using UnityEditor.AddressableAssets.Settings;
+using UnityEditor.AddressableAssets.Settings.GroupSchemas;
+using UnityEngine;
+
+namespace GangBeasts.CI
+{
+    /// <summary>
+    /// Reconstructs the missing Addressables catalog from the recovered Unity
+    /// project. The Android export retained the original AssetBundle assignments
+    /// and serialized AssetReference GUIDs, but not Addressables settings.
+    /// </summary>
+    public static class AddressablesRecoveryBuild
+    {
+        private static readonly Regex AssetReferenceGuid =
+            new Regex(@"m_AssetGUID:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+
+        private static readonly HashSet<string> SerializedExtensions =
+            new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ".asset", ".prefab", ".unity", ".mat", ".controller", ".anim",
+                ".overrideController", ".spriteatlas", ".renderTexture",
+                ".lighting", ".terrainlayer", ".physicMaterial", ".preset"
+            };
+
+        private static AddressableAssetGroup CreateGroup(
+            AddressableAssetSettings settings,
+            string groupName,
+            AddressableAssetGroup template)
+        {
+            AddressableAssetGroup group = settings.FindGroup(groupName);
+            if (group == null)
+            {
+                group = settings.CreateGroup(
+                    groupName,
+                    false,
+                    false,
+                    false,
+                    template != null ? template.Schemas : null,
+                    typeof(BundledAssetGroupSchema),
+                    typeof(ContentUpdateGroupSchema));
+            }
+
+            BundledAssetGroupSchema bundled = group.GetSchema<BundledAssetGroupSchema>();
+            if (bundled == null)
+            {
+                bundled = group.AddSchema<BundledAssetGroupSchema>();
+            }
+            bundled.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether;
+
+            if (group.GetSchema<ContentUpdateGroupSchema>() == null)
+            {
+                group.AddSchema<ContentUpdateGroupSchema>();
+            }
+
+            return group;
+        }
+
+        private static string SafeGroupName(string value)
+        {
+            return "Recovered_" + Regex.Replace(value, @"[^A-Za-z0-9_-]", "_");
+        }
+
+        private static bool IsSerializedAsset(string path)
+        {
+            return SerializedExtensions.Contains(Path.GetExtension(path));
+        }
+
+        private static void AddReferenceEntries(
+            AddressableAssetSettings settings,
+            AddressableAssetGroup defaultGroup,
+            HashSet<string> guids,
+            ref int added,
+            ref int missing)
+        {
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (string.IsNullOrEmpty(path))
+                {
+                    missing++;
+                    Debug.LogWarning("[GangBeasts Addressables] Unresolved serialized AssetReference GUID: " + guid);
+                    continue;
+                }
+
+                if (settings.FindAssetEntry(guid) == null)
+                {
+                    settings.CreateOrMoveEntry(guid, defaultGroup);
+                    added++;
+                }
+            }
+        }
+
+        public static void Build()
+        {
+            AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
+            if (settings == null)
+            {
+                throw new InvalidOperationException("Unity Addressables settings could not be created.");
+            }
+
+            settings.BuildAddressablesWithPlayerBuild = false;
+            settings.BuildRemoteCatalog = false;
+
+            AddressableAssetGroup defaultGroup = settings.DefaultGroup;
+            if (defaultGroup == null)
+            {
+                defaultGroup = CreateGroup(settings, "Recovered_Default", null);
+                settings.DefaultGroup = defaultGroup;
+            }
+            else
+            {
+                CreateGroup(settings, defaultGroup.Name, defaultGroup);
+            }
+
+            string[] allPaths = AssetDatabase.GetAllAssetPaths();
+            var bundleGroups = new Dictionary<string, AddressableAssetGroup>(StringComparer.Ordinal);
+            var importersToClear = new List<AssetImporter>();
+            int bundleEntries = 0;
+
+            // Preserve the original bundle boundaries by translating each
+            // recovered AssetBundle name into a local Addressables group.
+            foreach (string path in allPaths)
+            {
+                if (!path.StartsWith("Assets/", StringComparison.Ordinal) ||
+                    AssetDatabase.IsValidFolder(path))
+                {
+                    continue;
+                }
+
+                AssetImporter importer = AssetImporter.GetAtPath(path);
+                if (importer == null || string.IsNullOrEmpty(importer.assetBundleName))
+                {
+                    continue;
+                }
+
+                string bundleKey = importer.assetBundleName + "|" + importer.assetBundleVariant;
+                if (!bundleGroups.TryGetValue(bundleKey, out AddressableAssetGroup group))
+                {
+                    group = CreateGroup(settings, SafeGroupName(bundleKey), defaultGroup);
+                    bundleGroups.Add(bundleKey, group);
+                }
+
+                string guid = AssetDatabase.AssetPathToGUID(path);
+                if (!string.IsNullOrEmpty(guid))
+                {
+                    settings.CreateOrMoveEntry(guid, group);
+                    bundleEntries++;
+                    importersToClear.Add(importer);
+                }
+            }
+
+            // AssetReferences are serialized as m_AssetGUID in scenes,
+            // prefabs and ScriptableObjects. Add every resolved target so
+            // GUID-based loads work without the original Android catalog.
+            var referencedGuids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            string[] serializedFiles = Directory.GetFiles(
+                Application.dataPath, "*", SearchOption.AllDirectories);
+            foreach (string file in serializedFiles)
+            {
+                if (!IsSerializedAsset(file))
+                {
+                    continue;
+                }
+
+                string text;
+                try
+                {
+                    text = File.ReadAllText(file);
+                }
+                catch (Exception exception)
+                {
+                    Debug.LogWarning("[GangBeasts Addressables] Could not scan " + file + ": " + exception.Message);
+                    continue;
+                }
+
+                MatchCollection matches = AssetReferenceGuid.Matches(text);
+                foreach (Match match in matches)
+                {
+                    referencedGuids.Add(match.Groups[1].Value.ToLowerInvariant());
+                }
+            }
+
+            int referenceEntries = 0;
+            int missingReferences = 0;
+            AddReferenceEntries(
+                settings, defaultGroup, referencedGuids,
+                ref referenceEntries, ref missingReferences);
+
+            // CostumeDatabase.Load() resolves the "Costume" label, while the
+            // native startup downloader requests the two database labels.
+            string[] costumeGuids = AssetDatabase.FindAssets("t:CostumeObject");
+            if (costumeGuids.Length == 0)
+            {
+                throw new InvalidOperationException(
+                    "No CostumeObject ScriptableObjects were found; refusing to build an empty costume catalog.");
+            }
+
+            foreach (string guid in costumeGuids)
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null)
+                {
+                    entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                }
+
+                entry.SetLabel("Costume", true, true);
+                entry.SetLabel("CostumeDatabase", true, true);
+                entry.SetLabel("CostumeBundleDatabase", true, true);
+            }
+
+            // The original project stored these assets as legacy AssetBundles.
+            // Their contents are now represented by Addressables groups above.
+            AssetDatabase.StartAssetEditing();
+            try
+            {
+                foreach (AssetImporter importer in importersToClear)
+                {
+                    if (importer != null)
+                    {
+                        importer.SetAssetBundleNameAndVariant(string.Empty, string.Empty);
+                    }
+                }
+            }
+            finally
+            {
+                AssetDatabase.StopAssetEditing();
+            }
+
+            EditorUtility.SetDirty(settings);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+            Debug.Log(
+                "[GangBeasts Addressables] Rebuilt catalog inputs: " +
+                bundleEntries + " legacy-bundle assets, " +
+                bundleGroups.Count + " bundle groups, " +
+                referenceEntries + " direct AssetReference entries, " +
+                costumeGuids.Length + " CostumeObject entries, " +
+                missingReferences + " unresolved optional references.");
+
+            AddressablesPlayerBuildResult result;
+            AddressableAssetSettings.BuildPlayerContent(out result);
+            if (result == null || !string.IsNullOrEmpty(result.Error))
+            {
+                throw new InvalidOperationException(
+                    "Addressables content build failed: " +
+                    (result == null ? "no build result" : result.Error));
+            }
+
+            Debug.Log("[GangBeasts Addressables] Local iOS catalog and content bundles built successfully.");
+        }
+    }
+}
