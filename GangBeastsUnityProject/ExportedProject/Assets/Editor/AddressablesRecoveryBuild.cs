@@ -19,7 +19,7 @@ namespace GangBeasts.CI
     public static class AddressablesRecoveryBuild
     {
         private static readonly Regex AssetReferenceGuid =
-            new Regex(@"m_AssetGUID:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+            new Regex(@"m_AssetGUID:\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
 
         private static readonly HashSet<string> SerializedExtensions =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase)
