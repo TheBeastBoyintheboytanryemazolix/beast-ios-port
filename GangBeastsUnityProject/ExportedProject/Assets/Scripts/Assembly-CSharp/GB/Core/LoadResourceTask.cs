@@ -79,20 +79,17 @@ namespace GB.Core
 				if (global != null && global.Resources != null &&
 					(global.Resources.Loading || global.Resources.Status == AsyncOperationStatus.None))
 				{
-					// The global ResourceCache may still be completing its own
-					// Addressables load. Retry key resolution on the next coroutine tick.
+					// Give the shared Core-Data cache time to resolve keys stored in
+					// DataList. Keys absent from that list are loaded by address below.
 					_started = false;
 					return;
 				}
-
-				_status = AsyncOperationStatus.Failed;
-				Debug.LogError("LoadResourceTask could not resolve Addressables key '" +
-					(_key ?? "<null>") + "' to an AssetReference.");
-				return;
 			}
 
 			object data;
-			_loadProgress = Resources.Load<T>(_reference, _key, out data, OnLoaded);
+			_loadProgress = _reference != null
+				? Resources.Load<T>(_reference, _key, out data, OnLoaded)
+				: Resources.Load<T>(_key, out data, OnLoaded);
 			if (data is T loaded)
 			{
 				_data = loaded;
