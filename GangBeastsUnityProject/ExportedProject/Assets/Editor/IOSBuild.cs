@@ -16,6 +16,173 @@ namespace GangBeasts.CI
     /// </summary>
     public static class IOSBuild
     {
+        private static object ReadCecilMember(object instance, string name)
+        {
+            if (instance == null) return null;
+            var type = instance.GetType();
+            var property = type.GetProperty(name, BindingFlags.Public | BindingFlags.Instance);
+            if (property != null) return property.GetValue(instance, null);
+            var field = type.GetField(name, BindingFlags.Public | BindingFlags.Instance);
+            return field == null ? null : field.GetValue(instance);
+        }
+
+        private static System.Collections.IEnumerable CecilItems(object instance, string name)
+        {
+            return ReadCecilMember(instance, name) as System.Collections.IEnumerable;
+        }
+
+        private static string CecilName(object instance)
+        {
+            try
+            {
+                var value = ReadCecilMember(instance, "FullName");
+                return value == null ? instance.GetType().FullName : value.ToString();
+            }
+            catch
+            {
+                return instance == null ? "<null>" : instance.GetType().FullName;
+            }
+        }
+
+        private static void ScanCecilAttributes(object provider, string assemblyPath, string owner, ref int badCount)
+        {
+            var attributes = CecilItems(provider, "CustomAttributes");
+            if (attributes == null) return;
+            foreach (var attribute in attributes)
+            {
+                var attributeName = CecilName(ReadCecilMember(attribute, "AttributeType"));
+                try
+                {
+                    // These lazy Cecil properties force decoding of constructor and
+                    // named arguments, which is where UnityLinker currently crashes.
+                    ReadCecilMember(attribute, "HasConstructorArguments");
+                    var constructorArguments = CecilItems(attribute, "ConstructorArguments");
+                    if (constructorArguments != null)
+                        foreach (var argument in constructorArguments)
+                        {
+                            ReadCecilMember(argument, "Type");
+                            ReadCecilMember(argument, "Value");
+                        }
+                    var fields = CecilItems(attribute, "Fields");
+                    if (fields != null)
+                        foreach (var argument in fields)
+                        {
+                            ReadCecilMember(argument, "Type");
+                            ReadCecilMember(argument, "Argument");
+                        }
+                    var properties = CecilItems(attribute, "Properties");
+                    if (properties != null)
+                        foreach (var argument in properties)
+                        {
+                            ReadCecilMember(argument, "Type");
+                            ReadCecilMember(argument, "Argument");
+                        }
+                }
+                catch (Exception exception)
+                {
+                    badCount++;
+                    Debug.LogError("[GangBeasts CI][BAD CUSTOM ATTRIBUTE] assembly=" + assemblyPath +
+                                   "; owner=" + owner + "; attribute=" + attributeName +
+                                   "; exception=" + exception);
+                }
+            }
+        }
+
+        private static void ScanCecilType(object typeDefinition, string assemblyPath, ref int badCount)
+        {
+            ScanCecilAttributes(typeDefinition, assemblyPath, CecilName(typeDefinition), ref badCount);
+            string[] members = { "Fields", "Properties", "Events", "Methods", "GenericParameters", "NestedTypes" };
+            foreach (var memberName in members)
+            {
+                var items = CecilItems(typeDefinition, memberName);
+                if (items == null) continue;
+                foreach (var item in items)
+                {
+                    ScanCecilAttributes(item, assemblyPath, CecilName(item), ref badCount);
+                    if (memberName == "Methods")
+                    {
+                        var parameters = CecilItems(item, "Parameters");
+                        if (parameters != null)
+                            foreach (var parameter in parameters)
+                                ScanCecilAttributes(parameter, assemblyPath, CecilName(parameter), ref badCount);
+                        var returnType = ReadCecilMember(item, "MethodReturnType");
+                        ScanCecilAttributes(returnType, assemblyPath, CecilName(item) + " return", ref badCount);
+                    }
+                    if (memberName == "NestedTypes")
+                        ScanCecilType(item, assemblyPath, ref badCount);
+                }
+            }
+        }
+
+        private static void DiagnoseUnityLinkerCustomAttributes()
+        {
+            try
+            {
+                var managedDirectory = Path.GetFullPath(Path.Combine("Temp", "StagingArea", "Data", "Managed"));
+                Debug.Log("[GangBeasts CI] Linker metadata diagnostic directory: " + managedDirectory);
+                if (!Directory.Exists(managedDirectory))
+                {
+                    Debug.LogWarning("[GangBeasts CI] Linker staging directory is absent; cannot scan managed attributes.");
+                    return;
+                }
+
+                var deployDirectory = "/opt/unity/Editor/Data/il2cpp/build/deploy";
+                var cecilPath = Directory.Exists(deployDirectory)
+                    ? Directory.GetFiles(deployDirectory, "Mono.Cecil.dll", SearchOption.AllDirectories).FirstOrDefault()
+                    : null;
+                if (string.IsNullOrEmpty(cecilPath))
+                {
+                    Debug.LogWarning("[GangBeasts CI] Mono.Cecil.dll was not found under " + deployDirectory);
+                    return;
+                }
+
+                Debug.Log("[GangBeasts CI] Loading linker Cecil: " + cecilPath);
+                var cecilAssembly = Assembly.LoadFrom(cecilPath);
+                var assemblyDefinitionType = cecilAssembly.GetType("Mono.Cecil.AssemblyDefinition", true);
+                var readAssembly = assemblyDefinitionType.GetMethod(
+                    "ReadAssembly", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(string) }, null);
+                if (readAssembly == null)
+                {
+                    Debug.LogWarning("[GangBeasts CI] Mono.Cecil AssemblyDefinition.ReadAssembly(string) was not found.");
+                    return;
+                }
+
+                var dlls = Directory.GetFiles(managedDirectory, "*.dll", SearchOption.TopDirectoryOnly);
+                var scanned = 0;
+                var badCount = 0;
+                foreach (var dll in dlls.OrderBy(value => value, StringComparer.OrdinalIgnoreCase))
+                {
+                    object definition = null;
+                    try
+                    {
+                        definition = readAssembly.Invoke(null, new object[] { dll });
+                        var module = ReadCecilMember(definition, "MainModule");
+                        ScanCecilAttributes(module, dll, "<module>", ref badCount);
+                        var types = CecilItems(module, "Types");
+                        if (types != null)
+                            foreach (var type in types)
+                                ScanCecilType(type, dll, ref badCount);
+                        scanned++;
+                    }
+                    catch (Exception exception)
+                    {
+                        Debug.LogWarning("[GangBeasts CI][ASSEMBLY SCAN ERROR] " + dll + ": " + exception);
+                    }
+                    finally
+                    {
+                        var disposable = definition as IDisposable;
+                        if (disposable != null) disposable.Dispose();
+                    }
+                }
+                Debug.Log("[GangBeasts CI] UnityLinker custom-attribute scan complete: assemblies=" +
+                          scanned + "; malformed attributes=" + badCount);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogWarning("[GangBeasts CI] Custom-attribute diagnostic itself failed: " + exception);
+            }
+        }
+
         public static void Build()
         {
             try
@@ -158,6 +325,7 @@ namespace GangBeasts.CI
             catch (Exception exception)
             {
                 Debug.LogException(exception);
+                DiagnoseUnityLinkerCustomAttributes();
                 EditorApplication.Exit(1);
             }
         }
