@@ -699,7 +699,7 @@ namespace GB.Setup
 			if (globalCreator.Status != AsyncOperationStatus.Succeeded || globalCreator.Result == null)
 			{
 				_needsToReload = true;
-				Debug.LogError("GlobalSceneLoader failed to instantiate the Global prefab.", globalCreator.OperationException);
+				Debug.LogError("GlobalSceneLoader failed to instantiate the Global prefab: " + globalCreator.OperationException);
 				yield break;
 			}
 
