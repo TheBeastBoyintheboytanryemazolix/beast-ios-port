@@ -1,5 +1,4 @@
 using System;
-using GB.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -47,7 +46,7 @@ namespace GB.Data.Loading
 		{
 			if (_assetsCache != null)
 			{
-				Resources.Release(_assetsCache);
+				GB.Core.Resources.Release(_assetsCache);
 			}
 
 			_data = null;
@@ -93,10 +92,10 @@ namespace GB.Data.Loading
 			switch (_loadType)
 			{
 				case ResourceLoadType.ScriptableObject:
-					progress = Resources.Load<ScriptableObject>(_assetsCache, Key, out data, OnLoaded);
+					progress = GB.Core.Resources.Load<ScriptableObject>(_assetsCache, Key, out data, OnLoaded);
 					break;
 				case ResourceLoadType.GameObject:
-					progress = Resources.Load<GameObject>(_assetsCache, Key, out data, OnLoaded);
+					progress = GB.Core.Resources.Load<GameObject>(_assetsCache, Key, out data, OnLoaded);
 					break;
 				default:
 					_loading = false;
