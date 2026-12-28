@@ -75,6 +75,16 @@ namespace GB.Core
 
 			if (_reference == null)
 			{
+				Global global = Global.Instance;
+				if (global != null && global.Resources != null &&
+					(global.Resources.Loading || global.Resources.Status == AsyncOperationStatus.None))
+				{
+					// The global ResourceCache may still be completing its own
+					// Addressables load. Retry key resolution on the next coroutine tick.
+					_started = false;
+					return;
+				}
+
 				_status = AsyncOperationStatus.Failed;
 				Debug.LogError("LoadResourceTask could not resolve Addressables key '" +
 					(_key ?? "<null>") + "' to an AssetReference.");
