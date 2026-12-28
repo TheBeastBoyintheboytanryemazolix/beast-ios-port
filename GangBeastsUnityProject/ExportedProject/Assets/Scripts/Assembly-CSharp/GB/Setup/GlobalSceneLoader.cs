@@ -915,6 +915,25 @@ namespace GB.Setup
 
 		private void OnDestroy()
 		{
+			if (_resourceList != null)
+			{
+				for (int i = 0; i < _resourceList.Count; i++)
+				{
+					if (_resourceList[i] != null) _resourceList[i].Release();
+				}
+			}
+
+			if (_resourceItemsList != null)
+			{
+				for (int i = 0; i < _resourceItemsList.Count; i++)
+				{
+					if (_resourceItemsList[i] != null) _resourceItemsList[i].Release();
+				}
+			}
+
+			if (_downloader != null) _downloader.Reset();
+			_startResourcesLoaded = false;
+			if (Instance == this) Instance = null;
 		}
 
 		private IEnumerator Start()
