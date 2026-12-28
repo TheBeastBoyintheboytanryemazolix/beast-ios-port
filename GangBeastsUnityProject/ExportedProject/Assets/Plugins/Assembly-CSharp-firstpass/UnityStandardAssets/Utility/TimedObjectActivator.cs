@@ -357,23 +357,14 @@ namespace UnityStandardAssets.Utility
 		private void Awake()
 		{
 		}
-
-		[IteratorStateMachine(typeof(_003CActivate_003Ed__8))]
-		[IteratorStateMachine(typeof(_003CActivate_003Ed__5))]
 		private IEnumerator Activate(Entry entry)
 		{
 			return null;
 		}
-
-		[IteratorStateMachine(typeof(_003CDeactivate_003Ed__9))]
-		[IteratorStateMachine(typeof(_003CDeactivate_003Ed__6))]
 		private IEnumerator Deactivate(Entry entry)
 		{
 			return null;
 		}
-
-		[IteratorStateMachine(typeof(_003CReloadLevel_003Ed__10))]
-		[IteratorStateMachine(typeof(_003CReloadLevel_003Ed__7))]
 		private IEnumerator ReloadLevel(Entry entry)
 		{
 			return null;
