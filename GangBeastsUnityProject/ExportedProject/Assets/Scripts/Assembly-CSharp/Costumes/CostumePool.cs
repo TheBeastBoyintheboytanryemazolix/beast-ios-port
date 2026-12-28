@@ -401,10 +401,30 @@ namespace Costumes
 
 		private IEnumerator LoadPlayerDataStepped()
 		{
-			// Save-data migration and cloud synchronization are handled by the
-			// platform save bootstrapper. Keep this coroutine frame-stepped so
-			// the pool does not report ready before the load callback returns.
-			yield return null;
+			// Native IL2CPP reads the local costume save list, vets each entry,
+			// and adds it to the in-memory user-costume list one entry per frame.
+			// It does not substitute a one-frame delay for this migration.
+			SaveLoad saveLoad = SaveLoad.I;
+			CostumeSaveLoad costumeSaveLoad = saveLoad != null ? saveLoad.CostumeSaveLoad : null;
+			List<CostumeSaveEntry> saveData = costumeSaveLoad != null
+				? costumeSaveLoad.GetCostumeSaveList()
+				: null;
+
+			if (_userCostumes == null)
+			{
+				_userCostumes = new List<CostumeSaveEntry>();
+			}
+
+			if (saveData != null)
+			{
+				for (int i = 0; i < saveData.Count; i++)
+				{
+					CostumeSaveEntry vetted = VettCostumeSaveEntry(saveData[i], true, true, true);
+					_userCostumes.Add(vetted);
+					yield return null;
+				}
+			}
+
 			_playerLoading = null;
 		}
 
