@@ -180,8 +180,72 @@ namespace GB.Core
 		{
 		}
 
+		private T FindGlobalComponent<T>(T current) where T : Component
+		{
+			if (current != null) return current;
+			return GetComponentInChildren<T>(true);
+		}
+
 		public void Awake()
 		{
+			if (Initialised) return;
+
+			// The native Global prefab creates its persistent networking object
+			// during Awake; several global services live on child objects.
+			if (NetworkObjRef == null && NetworkObjectPrefab != null)
+			{
+				NetworkObjRef = Instantiate(NetworkObjectPrefab, transform, false);
+				NetworkObjRef.name = NetworkObjectPrefab.name;
+			}
+
+			_Model = FindGlobalComponent(_Model);
+			_UIDirector = FindGlobalComponent(_UIDirector);
+			_UNetManager = FindGlobalComponent(_UNetManager);
+			_inputStorage = FindGlobalComponent(_inputStorage);
+			_GlobalCam = FindGlobalComponent(_GlobalCam);
+			_Platform = FindGlobalComponent(_Platform);
+			_Debug = FindGlobalComponent(_Debug);
+
+			Graphics = FindGlobalComponent(Graphics);
+			Costumes = FindGlobalComponent(Costumes);
+			ThreadHandler = FindGlobalComponent(ThreadHandler);
+			UIManager = FindGlobalComponent(UIManager);
+			LevelLoadSystem = FindGlobalComponent(LevelLoadSystem);
+			ActorDeathAudioHandler = FindGlobalComponent(ActorDeathAudioHandler);
+			cameraTrackingHandler = FindGlobalComponent(cameraTrackingHandler);
+			CoinScreenHandler = FindGlobalComponent(CoinScreenHandler);
+			UIinputHandler = FindGlobalComponent(UIinputHandler);
+			buttonController = FindGlobalComponent(buttonController);
+			_localizationLoader = FindGlobalComponent(_localizationLoader);
+			_sceneLoader = FindGlobalComponent(_sceneLoader);
+			_resourceLoader = FindGlobalComponent(_resourceLoader);
+
+			if (NetworkObjRef != null)
+			{
+				if (_Model == null) _Model = NetworkObjRef.GetComponentInChildren<NetModel>(true);
+				if (_UNetManager == null) _UNetManager = NetworkObjRef.GetComponentInChildren<NetworkManager>(true);
+				DontDestroyOnLoad(NetworkObjRef);
+			}
+
+			if (uiCamera == null)
+			{
+				Transform uiCameraTransform = transform.Find("UIAdditionalCamera");
+				if (uiCameraTransform != null) uiCamera = uiCameraTransform.GetComponent<Camera>();
+				if (uiCamera == null) uiCamera = GetComponentInChildren<Camera>(true);
+			}
+
+			if (BoundUIParent == null)
+			{
+				Transform bound = transform.Find("UI/BoundUIParent");
+				if (bound != null) BoundUIParent = bound as RectTransform;
+			}
+
+			DontDestroyOnLoad(gameObject);
+			SceneManager.activeSceneChanged -= SceneManager_activeSceneChanged;
+			SceneManager.activeSceneChanged += SceneManager_activeSceneChanged;
+			AudioLoader.Initialise();
+			GlobalSceneLoader.RegisterDeferredActivator(this);
+			Initialised = true;
 		}
 
 		private void OnDestroy()
