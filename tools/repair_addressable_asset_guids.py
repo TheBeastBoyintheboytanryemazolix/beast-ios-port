@@ -152,7 +152,7 @@ def main():
             folded_stem = stem.casefold()
             for (candidate_stem, extension), paths in index.items():
                 suffix = candidate_stem[len(folded_stem) + 1:] if candidate_stem.startswith(folded_stem + "_") else ""
-                is_numeric_export_variant = bool(re.fullmatch(r"\\d+(?:_\\d+)*", suffix))
+                is_numeric_export_variant = bool(re.fullmatch(r"\d+(?:_\d+)*", suffix))
                 if extension in CACHE_EXTENSIONS[cache_name] and (
                     candidate_stem == folded_stem or is_numeric_export_variant
                 ):
