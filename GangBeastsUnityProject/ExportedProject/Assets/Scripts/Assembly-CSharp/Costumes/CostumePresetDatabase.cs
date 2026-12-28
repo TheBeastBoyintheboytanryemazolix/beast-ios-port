@@ -43,7 +43,7 @@ namespace Costumes
 			{
 				Unlocked = true,
 				Unlockable = false,
-				CostumeSaveEntry = new CostumeSaveEntry(costumeSaveEntry)
+				CostumeSaveEntry = costumeSaveEntry
 			});
 		}
 
@@ -64,7 +64,7 @@ namespace Costumes
 				CostumePreset preset = CostumePresets[i];
 				if (preset != null && preset.Unlocked && preset.CostumeSaveEntry != null)
 				{
-					result.Add(new CostumeSaveEntry(preset.CostumeSaveEntry));
+					result.Add(preset.CostumeSaveEntry);
 				}
 			}
 			return result;
@@ -79,7 +79,7 @@ namespace Costumes
 				if (preset != null && preset.CostumeSaveEntry != null &&
 					string.Equals(preset.CostumeSaveEntry.Name, name, StringComparison.Ordinal))
 				{
-					return new CostumeSaveEntry(preset.CostumeSaveEntry);
+					return preset.CostumeSaveEntry;
 				}
 			}
 			return null;
