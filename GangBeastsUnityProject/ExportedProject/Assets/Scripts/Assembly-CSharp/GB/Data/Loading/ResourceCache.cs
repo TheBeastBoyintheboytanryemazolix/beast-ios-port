@@ -77,7 +77,7 @@ namespace GB.Data.Loading
 				if (data is ILoadedAsset loadedAsset)
 				{
 					_loading = true;
-					loadedAsset.LoadData(OnLoadedFinished);
+					loadedAsset.LoadData(FinishLoading);
 					return;
 				}
 			}
@@ -130,14 +130,27 @@ namespace GB.Data.Loading
 
 		public void LoadData(Action OnComplete = null)
 		{
+			if (_loading)
+			{
+				if (OnComplete != null)
+				{
+					OnLoadedFinished += OnComplete;
+				}
+				return;
+			}
+
+			if (_status != AsyncOperationStatus.None)
+			{
+				if (OnComplete != null)
+				{
+					OnComplete();
+				}
+				return;
+			}
+
 			if (OnComplete != null)
 			{
 				OnLoadedFinished += OnComplete;
-			}
-
-			if (_loading || _status != AsyncOperationStatus.None)
-			{
-				return;
 			}
 
 			if (_assetsCache == null)
