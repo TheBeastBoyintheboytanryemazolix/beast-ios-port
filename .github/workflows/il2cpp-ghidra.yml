@@ -91,7 +91,7 @@ jobs:
             -analysisTimeoutPerFile 1800 \
             -scriptPath tools \
             -postScript ExportStartupDecomp.java \
-              analysis-output/startup-method-index.txt \
+              analysis-output/startup-method-ranges.txt \
               analysis-output/startup-decompiled.cs \
             -deleteProject
           test -s analysis-output/startup-decompiled.cs
