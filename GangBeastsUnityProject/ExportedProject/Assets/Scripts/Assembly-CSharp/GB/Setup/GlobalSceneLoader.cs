@@ -568,6 +568,22 @@ namespace GB.Setup
 
 		private void Awake()
 		{
+			// The native Awake installs this component as the global loader before
+			// other startup components register their asynchronous activators.
+			Instance = this;
+
+			if (m_DefferedActivators == null)
+			{
+				m_DefferedActivators = new List<IDeferredActivator>();
+			}
+			if (m_AsyncResourceLoaders == null)
+			{
+				m_AsyncResourceLoaders = new List<IAsyncResourceLoader>();
+			}
+			if (m_PostAsyncLoadingActivators == null)
+			{
+				m_PostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
+			}
 		}
 
 		private void OnDestroy()
