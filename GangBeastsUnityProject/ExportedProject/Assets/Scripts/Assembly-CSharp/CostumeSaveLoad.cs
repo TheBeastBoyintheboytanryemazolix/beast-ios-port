@@ -13,15 +13,21 @@ public class CostumeSaveLoad
 
 	public CostumeSaveLoad(SaveLoad saveLoad, CostumeSaveDatabase costumeSaveDatabase)
 	{
+		Reload(saveLoad, costumeSaveDatabase);
 	}
 
 	public void Reload(SaveLoad saveLoad, CostumeSaveDatabase costumeSaveDatabase)
 	{
+		_saveLoad = saveLoad;
+		_monoBehaviour = saveLoad;
+		_costumeSaveDatabase = costumeSaveDatabase;
 	}
 
 	public List<CostumeSaveEntry> GetCostumeSaveList()
 	{
-		return null;
+		// Native IL2CPP returns CostumeSaveDatabase.CostumeSaveList directly
+		// whenever the database has been loaded.
+		return _costumeSaveDatabase != null ? _costumeSaveDatabase.CostumeSaveList : null;
 	}
 
 	public CostumeSaveEntry GetCostumeSaveAtIndex(int index)
