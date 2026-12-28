@@ -39,8 +39,8 @@ jobs:
           set -euo pipefail
           PROJECT="GangBeastsUnityProject/ExportedProject"
           grep -Fxq 'm_EditorVersion: 2021.3.45f2' "$PROJECT/ProjectSettings/ProjectVersion.txt"
-          test -f "$PROJECT/Assets/Plugins/Unity.Addressables.dll"
-          test -f "$PROJECT/Assets/Plugins/Unity.ResourceManager.dll"
+          grep -Fq '"com.unity.addressables"' "$PROJECT/Packages/manifest.json"
+          grep -Fq '"com.unity.render-pipelines.universal"' "$PROJECT/Packages/manifest.json"
           test -f "$PROJECT/Assets/Scripts/Assembly-CSharp/GB/Data/Loading/AddressableDataCache.cs"
           test -f "$PROJECT/Assets/Scripts/Assembly-CSharp/GB/Data/Loading/ResourceCache.cs"
           echo "Selected export and reconstructed cache sources verified."
