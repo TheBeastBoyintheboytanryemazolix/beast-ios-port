@@ -1,6 +1,5 @@
 using GB.Data.Loading;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -14,12 +13,12 @@ namespace GB.Game.Data
 
 		public void Register()
 		{
-			if (_footballObject != null) ClientScene.RegisterPrefab(_footballObject);
+			if (_footballObject != null) NetObjectRegistery.Register(_footballObject);
 		}
 
 		public void Unregister()
 		{
-			if (_footballObject != null) ClientScene.UnregisterPrefab(_footballObject);
+			if (_footballObject != null) NetObjectRegistery.Unregister(_footballObject);
 		}
 	}
 }

@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using UnityEngine.Networking;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace GB.Data.Loading
@@ -51,7 +50,7 @@ namespace GB.Data.Loading
 			for (int i = 0; i < _spawnables.Length; i++)
 			{
 				GameObject prefab = _spawnables[i].Item;
-				if (prefab != null) ClientScene.RegisterPrefab(prefab);
+				if (prefab != null) NetObjectRegistery.Register(prefab);
 			}
 		}
 
@@ -61,7 +60,7 @@ namespace GB.Data.Loading
 			for (int i = 0; i < _spawnables.Length; i++)
 			{
 				GameObject prefab = _spawnables[i].Item;
-				if (prefab != null) ClientScene.UnregisterPrefab(prefab);
+				if (prefab != null) NetObjectRegistery.Unregister(prefab);
 			}
 		}
 

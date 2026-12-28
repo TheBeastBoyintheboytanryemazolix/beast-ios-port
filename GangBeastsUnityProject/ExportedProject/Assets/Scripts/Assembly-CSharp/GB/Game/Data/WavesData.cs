@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using GB.Data.Loading;
 using GB.Networking.Utils.Spawn;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -64,7 +63,7 @@ namespace GB.Game.Data
 			for (int i = 0; i < beastTypePref.Count; i++)
 			{
 				GameObject prefab = beastTypePref[i];
-				if (prefab != null) ClientScene.RegisterPrefab(prefab);
+				if (prefab != null) NetObjectRegistery.Register(prefab);
 			}
 		}
 
@@ -74,7 +73,7 @@ namespace GB.Game.Data
 			for (int i = 0; i < beastTypePref.Count; i++)
 			{
 				GameObject prefab = beastTypePref[i];
-				if (prefab != null) ClientScene.UnregisterPrefab(prefab);
+				if (prefab != null) NetObjectRegistery.Unregister(prefab);
 			}
 		}
 	}

@@ -1,6 +1,5 @@
 using GB.Data.Loading;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -19,12 +18,12 @@ namespace GB.Game.Data
 
 		public void Register()
 		{
-			if (_flagObject != null) ClientScene.RegisterPrefab(_flagObject);
+			if (_flagObject != null) NetObjectRegistery.Register(_flagObject);
 		}
 
 		public void Unregister()
 		{
-			if (_flagObject != null) ClientScene.UnregisterPrefab(_flagObject);
+			if (_flagObject != null) NetObjectRegistery.Unregister(_flagObject);
 		}
 	}
 }

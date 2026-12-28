@@ -1,6 +1,5 @@
 using GB.Data.Loading;
 using UnityEngine;
-using UnityEngine.Networking;
 
 namespace GB.Game.Data
 {
@@ -14,12 +13,12 @@ namespace GB.Game.Data
 
 		public void Register()
 		{
-			if (_hillObject != null) ClientScene.RegisterPrefab(_hillObject);
+			if (_hillObject != null) NetObjectRegistery.Register(_hillObject);
 		}
 
 		public void Unregister()
 		{
-			if (_hillObject != null) ClientScene.UnregisterPrefab(_hillObject);
+			if (_hillObject != null) NetObjectRegistery.Unregister(_hillObject);
 		}
 	}
 }
