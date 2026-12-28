@@ -6,6 +6,9 @@ using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using Costumes;
+using GB.Setup;
+using GB.Core.Bootstrappers;
 
 public class StartupLoader : MonoBehaviour
 {
