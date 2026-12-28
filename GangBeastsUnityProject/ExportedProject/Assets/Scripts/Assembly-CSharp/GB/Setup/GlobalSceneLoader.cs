@@ -876,7 +876,65 @@ namespace GB.Setup
 		[IteratorStateMachine(typeof(_003CDisplaySplashScreen_003Ed__52))]
 		private IEnumerator DisplaySplashScreen(int splash, ScreenWaitingCheckDelegate isWaitingCheck)
 		{
-			return null;
+			_skipping = false;
+			if (_logos == null || splash < 0 || splash >= _logos.Count || _logoImage == null)
+			{
+				yield break;
+			}
+
+			LogoSplash logo = _logos[splash];
+			if (logo.logoImage == null)
+			{
+				yield break;
+			}
+
+			_logoImage.texture = logo.logoImage;
+			Color imageColor = _logoImage.color;
+			imageColor.r = 1f;
+			imageColor.g = 1f;
+			imageColor.b = 1f;
+			imageColor.a = 0f;
+			_logoImage.color = imageColor;
+
+			float time = 0f;
+			while (logo.fadeInTime > 0f && time < logo.fadeInTime)
+			{
+				float alpha = Mathf.Clamp01(time / logo.fadeInTime);
+				imageColor.a = alpha;
+				_logoImage.color = imageColor;
+				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				yield return null;
+			}
+
+			imageColor.a = 1f;
+			_logoImage.color = imageColor;
+			time = 0f;
+
+			while (time < logo.showTime || (_skipping == false && !AnyButtonCheck()))
+			{
+				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				yield return null;
+			}
+
+			// A splash may be dismissed only when its associated loading task
+			// reports that it is no longer waiting.
+			while (isWaitingCheck != null && isWaitingCheck())
+			{
+				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				yield return null;
+			}
+
+			time = 0f;
+			while (logo.fadeOutTime > 0f && time < logo.fadeOutTime)
+			{
+				imageColor.a = 1f - Mathf.Clamp01(time / logo.fadeOutTime);
+				_logoImage.color = imageColor;
+				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				yield return null;
+			}
+
+			imageColor.a = 0f;
+			_logoImage.color = imageColor;
 		}
 
 		private void Awake()
