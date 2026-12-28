@@ -705,6 +705,33 @@ namespace GB.Setup
 
 			// Global prefab components register their deferred activators from Awake.
 
+			_deferredActivatorsStarted = true;
+			if (m_DefferedActivators != null)
+			{
+				for (int i = 0; i < m_DefferedActivators.Count; i++)
+				{
+					IDeferredActivator activator = m_DefferedActivators[i];
+					if (activator != null) activator.BeginDeferredActivation();
+				}
+
+				bool waiting;
+				do
+				{
+					waiting = false;
+					for (int i = 0; i < m_DefferedActivators.Count; i++)
+					{
+						IDeferredActivator activator = m_DefferedActivators[i];
+						if (activator != null && !activator.HasFinishedDeferredActivation())
+						{
+							waiting = true;
+							break;
+						}
+					}
+					if (waiting) yield return null;
+				}
+				while (waiting);
+			}
+
 			if (_loadBar != null) _loadBar.UpdateLoad(100);
 		}
 
@@ -806,32 +833,6 @@ namespace GB.Setup
 				while (waiting);
 			}
 
-			_deferredActivatorsStarted = true;
-			if (m_DefferedActivators != null)
-			{
-				for (int i = 0; i < m_DefferedActivators.Count; i++)
-				{
-					IDeferredActivator activator = m_DefferedActivators[i];
-					if (activator != null) activator.BeginDeferredActivation();
-				}
-
-				bool waiting;
-				do
-				{
-					waiting = false;
-					for (int i = 0; i < m_DefferedActivators.Count; i++)
-					{
-						IDeferredActivator activator = m_DefferedActivators[i];
-						if (activator != null && !activator.HasFinishedDeferredActivation())
-						{
-							waiting = true;
-							break;
-						}
-					}
-					if (waiting) yield return null;
-				}
-				while (waiting);
-			}
 		}
 
 		private IEnumerator LoadMenu()
