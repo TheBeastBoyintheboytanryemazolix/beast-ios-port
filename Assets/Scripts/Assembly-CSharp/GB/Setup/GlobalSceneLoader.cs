@@ -421,72 +421,54 @@ namespace GB.Setup
 
 		private List<IPostAsyncLoadingActivator> m_PostAsyncLoadingActivators;
 
-		public bool StartResourcesLoaded => _startResourcesLoaded;
+		public bool StartResourcesLoaded => false;
 
 		private void RegisterDeferredActivatorInternal(IDeferredActivator activator)
 		{
-			if (activator == null) return;
-			if (m_DefferedActivators == null) m_DefferedActivators = new List<IDeferredActivator>();
-			if (!m_DefferedActivators.Contains(activator)) m_DefferedActivators.Add(activator);
 		}
 
 		private void RegisterAsyncResourceLoaderInternal(IAsyncResourceLoader loader)
 		{
-			if (loader == null) return;
-			if (m_AsyncResourceLoaders == null) m_AsyncResourceLoaders = new List<IAsyncResourceLoader>();
-			if (!m_AsyncResourceLoaders.Contains(loader)) m_AsyncResourceLoaders.Add(loader);
 		}
 
 		private void RegisterPostAsyncLoadingActivatorInternal(IPostAsyncLoadingActivator activator)
 		{
-			if (activator == null) return;
-			if (m_PostAsyncLoadingActivators == null) m_PostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
-			if (!m_PostAsyncLoadingActivators.Contains(activator)) m_PostAsyncLoadingActivators.Add(activator);
 		}
 
 		private void UnregisterDeferredActivatorInternal(IDeferredActivator activator)
 		{
-			if (m_DefferedActivators != null) m_DefferedActivators.Remove(activator);
 		}
 
 		private void UnregisterAsyncResourceLoaderInternal(IAsyncResourceLoader loader)
 		{
-			if (m_AsyncResourceLoaders != null) m_AsyncResourceLoaders.Remove(loader);
 		}
 
 		private void UnregisterPostAsyncLoadingActivatorInternal(IPostAsyncLoadingActivator activator)
 		{
-			if (m_PostAsyncLoadingActivators != null) m_PostAsyncLoadingActivators.Remove(activator);
 		}
 
 		public static void RegisterDeferredActivator(IDeferredActivator activator)
 		{
-			if (Instance != null) Instance.RegisterDeferredActivatorInternal(activator);
 		}
 
 		public static void RegisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
-			if (Instance != null) Instance.RegisterAsyncResourceLoaderInternal(loader);
 		}
 
 		public static void RegisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
-			if (Instance != null) Instance.RegisterPostAsyncLoadingActivatorInternal(activator);
 		}
 
 		public static void UnregisterDeferredActivator(IDeferredActivator activator)
 		{
-			if (Instance != null) Instance.UnregisterDeferredActivatorInternal(activator);
 		}
 
 		public static void UnregisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
-			if (Instance != null) Instance.UnregisterAsyncResourceLoaderInternal(loader);
 		}
 
 		public static void UnregisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
-			if (Instance != null) Instance.UnregisterPostAsyncLoadingActivatorInternal(activator);
 		}
 
 		[IteratorStateMachine(typeof(_003CLoadGlobal_003Ed__33))]
@@ -521,24 +503,12 @@ namespace GB.Setup
 
 		private void Awake()
 		{
-			Instance = this;
-			if (m_DefferedActivators == null) m_DefferedActivators = new List<IDeferredActivator>();
-			if (m_AsyncResourceLoaders == null) m_AsyncResourceLoaders = new List<IAsyncResourceLoader>();
-			if (m_PostAsyncLoadingActivators == null) m_PostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
-			_startResourcesLoaded = false;
 		}
 
 		[IteratorStateMachine(typeof(_003CStart_003Ed__39))]
 		private IEnumerator Start()
 		{
 			return null;
-		}
-
-		private void OnDestroy()
-		{
-			if (Instance == this) Instance = null;
-			globalLoader = null;
-			menuLoader = null;
 		}
 
 		private bool IsBlocked()
@@ -548,12 +518,6 @@ namespace GB.Setup
 
 		private bool IsWaitingOnAsyncResourceLoading()
 		{
-			if (m_AsyncResourceLoaders == null) return false;
-			for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
-			{
-				IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
-				if (loader != null && !loader.HasFinishedAsyncLoading()) return true;
-			}
 			return false;
 		}
 
