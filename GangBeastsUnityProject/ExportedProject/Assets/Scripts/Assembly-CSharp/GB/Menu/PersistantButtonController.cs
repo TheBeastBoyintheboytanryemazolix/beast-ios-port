@@ -416,7 +416,7 @@ namespace GB.Menu
 				leftPrefabTask.Status != AsyncOperationStatus.Succeeded)
 			{
 				_hasErrors = true;
-				Debug.LogError("Persistent button configuration failed to load. MenuConfig=" +
+				UnityEngine.Debug.LogError("Persistent button configuration failed to load. MenuConfig=" +
 					menuConfigTask.Status + ", right prefab=" + rightPrefabTask.Status +
 					", left prefab=" + leftPrefabTask.Status);
 				yield break;
