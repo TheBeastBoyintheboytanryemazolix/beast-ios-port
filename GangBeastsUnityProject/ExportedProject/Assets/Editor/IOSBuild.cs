@@ -322,6 +322,18 @@ namespace GangBeasts.CI
                     throw new InvalidOperationException("Unity iOS Xcode export failed: " + result);
                 }
 
+                var addressablesCatalogs = Directory.GetFiles(outputPath, "catalog*.json", SearchOption.AllDirectories);
+                var addressablesBundles = Directory.GetFiles(outputPath, "*.bundle", SearchOption.AllDirectories);
+                if (addressablesCatalogs.Length == 0 || addressablesBundles.Length == 0)
+                {
+                    throw new InvalidOperationException(
+                        "iOS export is missing embedded Addressables content. Catalogs=" +
+                        addressablesCatalogs.Length + "; bundles=" + addressablesBundles.Length);
+                }
+                Debug.Log("[GangBeasts CI] Embedded Addressables content verified: " +
+                          addressablesCatalogs.Length + " catalog(s), " +
+                          addressablesBundles.Length + " bundle(s).");
+
                 Debug.Log("[GangBeasts CI] iOS Xcode project exported successfully. Size: " +
                           report.summary.totalSize + " bytes; duration: " + report.summary.totalTime);
 
