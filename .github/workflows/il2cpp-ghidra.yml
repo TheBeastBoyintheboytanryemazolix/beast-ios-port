@@ -93,7 +93,7 @@ jobs:
             -import GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \
             -overwrite \
             -max-cpu 4 \
-            -analysisTimeoutPerFile 1800 \
+            -noanalysis \
             -scriptPath tools \
             -postScript ExportStartupDecomp.java \
               analysis-output/startup-method-ranges.txt \
