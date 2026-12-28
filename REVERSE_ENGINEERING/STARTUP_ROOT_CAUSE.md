@@ -71,3 +71,22 @@ Native `StartupLoader.Ready()` is a readiness aggregator, not a constant. The Lo
 ## Safety of changes
 
 Do not replace async loaders with immediate success, do not fabricate GUID mappings, and do not delete or replace the selected export's Assets, Packages, or ProjectSettings. Keep reconstruction changes on this investigation branch until they compile and can be validated against the Unity 2021.3.45f2 project.
+
+
+## Additional dependency verification
+
+The selected project's `Packages/manifest.json` does not declare `com.unity.addressables`, but the project does contain imported `Assets/Plugins/Unity.Addressables.dll` and `Assets/Plugins/Unity.ResourceManager.dll`. Therefore, the absence of a manifest entry alone is not proof that Addressables types are unavailable to the compiler; do not blindly add a package version or replace these DLLs.
+
+The selected project's `ProjectVersion.txt` confirms Unity `2021.3.45f2`.
+
+### ResourceCache native details
+
+The native field layout confirms:
+- `_loading` at offset `0x20`.
+- resolved `IDataCache _cache` at `0x28`.
+- Addressables operation handle at `0x30`.
+- `AsyncOperationStatus _status` at `0x38`.
+- progress tracker at `0x40`.
+- completion callback at `0x48`.
+
+Native `ResourceCache.LoadData` prevents duplicate requests, starts loading its configured `_assetsCache` reference, stores the resulting cache/progress operation, and completes the callback only after the load path resolves. `ResourceLoader.Awake` invokes this load when its configured ResourceCache is neither already loading nor already complete. The `ResourceLoader` indexed/keyed accessors trigger `ResourceCache.LoadData` if the cache has not yet resolved, then forward the request to the resolved `IDataCache`.
