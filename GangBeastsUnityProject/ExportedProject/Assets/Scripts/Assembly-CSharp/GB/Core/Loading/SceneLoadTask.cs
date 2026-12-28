@@ -98,63 +98,154 @@ namespace GB.Core.Loading
 
 		private bool _customLoading;
 
-		public SceneData SceneData => null;
+		public SceneData SceneData => _sceneData;
 
-		public AsyncOperationStatus Status => AsyncOperationStatus.None;
+		public AsyncOperationStatus Status => _status;
 
-		public bool IsDone => false;
+		public bool IsDone => _status != AsyncOperationStatus.None && !Loading && (Activated || !NeedsActivated);
 
-		public bool Loading => false;
+		public bool Loading => (_dataLoading != null && !_dataLoading.IsDone) || (_sceneLoading.IsValid() && !_sceneLoading.IsDone) || (_activateLoading != null && !_activateLoading.isDone) || (_customLoading && _customSceneOp != null && !_customSceneOp.isDone);
 
-		public bool Activated => false;
+		public bool Activated => _activateOnLoad || (_activateLoading != null && _activateLoading.isDone) || (_sceneLoading.IsValid() && _sceneLoading.IsDone && _sceneInstance.Scene.IsValid() && _sceneInstance.Scene.isLoaded);
 
-		public bool NeedsActivated => false;
+		public bool NeedsActivated => !_activateOnLoad && _sceneLoading.IsValid() && _sceneLoading.IsDone && _status == AsyncOperationStatus.Succeeded && !Activated;
 
 		internal SceneLoadTask(OnLoaded onComplete, LoadSceneMode loadMode = LoadSceneMode.Single, bool activateOnLoad = true, int priority = 100)
 		{
+			_onComplete = onComplete;
+			_loadMode = loadMode;
+			_activateOnLoad = activateOnLoad;
+			_priority = priority;
+			_status = AsyncOperationStatus.None;
 		}
 
 		internal void LoadSceneWithData(AssetReference sceneDataRef, string key)
 		{
+			_sceneDataRef = sceneDataRef;
+			if (sceneDataRef == null)
+			{
+				_status = AsyncOperationStatus.Failed;
+				_onComplete?.Invoke(this);
+				return;
+			}
+
+			object data;
+			_dataLoading = GB.Core.Resources.LoadLoadedAsset(sceneDataRef, key, out data, OnDataLoaded);
+			_sceneData = data as SceneData;
+			if (_dataLoading == null)
+			{
+				_status = AsyncOperationStatus.Failed;
+				_onComplete?.Invoke(this);
+			}
 		}
 
 		internal void LoadScene(AssetReference sceneRef, string key)
 		{
+			_sceneLoadRef = sceneRef;
+			if (sceneRef == null)
+			{
+				_status = AsyncOperationStatus.Failed;
+				_onComplete?.Invoke(this);
+				return;
+			}
+
+			try
+			{
+				_sceneLoading = Addressables.LoadSceneAsync(sceneRef, _loadMode, _activateOnLoad, _priority);
+				_sceneLoading.Completed += OnSceneLoadCompleted;
+			}
+			catch (Exception exception)
+			{
+				_status = AsyncOperationStatus.Failed;
+				Debug.LogException(exception);
+				_onComplete?.Invoke(this);
+			}
 		}
 
 		private void OnDataLoaded(AsyncOperationStatus status, AssetReference item, object data)
 		{
+			if (status != AsyncOperationStatus.Succeeded || !(data is SceneData))
+			{
+				_status = status == AsyncOperationStatus.None ? AsyncOperationStatus.Failed : status;
+				_onComplete?.Invoke(this);
+				return;
+			}
+
+			_sceneData = (SceneData)data;
+			LoadScene(_sceneData.SceneRef, _sceneDataRef != null ? _sceneDataRef.RuntimeKey.ToString() : string.Empty);
 		}
 
 		private void OnSceneLoadCompleted(AsyncOperationHandle<SceneInstance> obj)
 		{
+			_status = obj.Status;
+			if (obj.Status == AsyncOperationStatus.Succeeded)
+			{
+				_sceneInstance = obj.Result;
+			}
+			else
+			{
+				Debug.LogError("Addressables scene load failed: " + obj.OperationException);
+			}
+			_onComplete?.Invoke(this);
 		}
 
 		internal void LoadCustomMap(GBCustomMaps.Map map, MonoBehaviour runner)
 		{
 		}
 
-		[IteratorStateMachine(typeof(_003CNotifyWhenReadyToActivate_003Ed__33))]
 		private IEnumerator NotifyWhenReadyToActivate()
 		{
-			return null;
+			while (_sceneLoading.IsValid() && !_sceneLoading.IsDone && _sceneLoading.PercentComplete < 0.9f)
+			{
+				yield return null;
+			}
+			if (NeedsActivated)
+			{
+				ActivateScene();
+			}
 		}
 
 		private void OnCustomSceneCompleted(AsyncOperation op)
 		{
+			_customSceneOp = op;
+			_customLoading = false;
+			_status = AsyncOperationStatus.Succeeded;
+			_onComplete?.Invoke(this);
 		}
 
 		public void ActivateScene()
 		{
+			if (!NeedsActivated) return;
+			_activateLoading = _sceneInstance.ActivateAsync();
+			if (_activateLoading != null)
+			{
+				_activateLoading.completed += OnActivated;
+			}
 		}
 
 		private void OnActivated(AsyncOperation obj)
 		{
+			_activateLoading = obj;
 		}
 
 		public float PercentComplete()
 		{
-			return 0f;
+			if (_customLoading && _customSceneOp != null)
+			{
+				return Mathf.Clamp01(_customSceneOp.progress);
+			}
+
+			if (_sceneLoading.IsValid())
+			{
+				return Mathf.Clamp01(_sceneLoading.PercentComplete);
+			}
+
+			if (_dataLoading != null)
+			{
+				return Mathf.Clamp01(_dataLoading.PercentComplete());
+			}
+
+			return IsDone ? 1f : 0f;
 		}
 	}
 }
