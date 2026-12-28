@@ -166,7 +166,6 @@ namespace GB.Data.Loading
 			DownloadingStatus = AsyncOperationStatus.None;
 		}
 
-		[IteratorStateMachine(typeof(_003CDownload_003Ed__16))]
 		public IEnumerator Download(int startStep, int endStep)
 		{
 			int totalStep = Mathf.Max(0, endStep - startStep);
@@ -202,7 +201,6 @@ namespace GB.Data.Loading
 			}
 		}
 
-		[IteratorStateMachine(typeof(_003CStartDownload_003Ed__17))]
 		private IEnumerator StartDownload(int startStep, int totalStep)
 		{
 			IsDownloading = true;
