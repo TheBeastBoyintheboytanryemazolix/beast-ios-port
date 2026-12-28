@@ -31,16 +31,17 @@ namespace GB.Data.Loading
 		[SerializeField]
 		private SpawnInfo[] _spawnables;
 
-		public GameObject WinItem => null;
+		public GameObject WinItem => _winItem;
 
-		public SpawnInfo[] Spawnables => null;
+		public SpawnInfo[] Spawnables => _spawnables;
 
-		public bool IsDone => false;
+		public bool IsDone => true;
 
-		public AsyncOperationStatus Status => AsyncOperationStatus.None;
+		public AsyncOperationStatus Status => AsyncOperationStatus.Succeeded;
 
 		public void LoadData(Action OnComplete = null)
 		{
+			if (OnComplete != null) OnComplete();
 		}
 
 		public void Register()
@@ -62,7 +63,7 @@ namespace GB.Data.Loading
 
 		public float PercentComplete()
 		{
-			return 0f;
+			return 1f;
 		}
 	}
 }

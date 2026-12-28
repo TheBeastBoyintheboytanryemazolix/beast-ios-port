@@ -7,6 +7,7 @@ using UnityEditor.AddressableAssets;
 using UnityEditor.AddressableAssets.Settings;
 using UnityEditor.AddressableAssets.Settings.GroupSchemas;
 using UnityEngine;
+using GB.Data.Loading;
 
 namespace GangBeasts.CI
 {
@@ -71,6 +72,153 @@ namespace GangBeasts.CI
             return SerializedExtensions.Contains(Path.GetExtension(path));
         }
 
+        private static void RecoverSceneDataReferences()
+        {
+            const string sceneListPath = "Assets/MonoBehaviour/SceneList.asset";
+            const string recoveryFolder = "Assets/MonoBehaviour/RecoveredSceneData";
+
+            AddressableDataCache sceneList =
+                AssetDatabase.LoadAssetAtPath<AddressableDataCache>(sceneListPath);
+            if (sceneList == null)
+            {
+                throw new InvalidOperationException(
+                    "Could not find the recovered SceneList AddressableDataCache at " + sceneListPath);
+            }
+
+            if (!AssetDatabase.IsValidFolder(recoveryFolder))
+            {
+                AssetDatabase.CreateFolder("Assets/MonoBehaviour", "RecoveredSceneData");
+            }
+
+            SerializedObject sceneListObject = new SerializedObject(sceneList);
+            SerializedProperty assets = sceneListObject.FindProperty("_assets");
+            if (assets == null || !assets.isArray)
+            {
+                throw new InvalidOperationException("SceneList has no serialized _assets array.");
+            }
+
+            int recovered = 0;
+            for (int i = 0; i < assets.arraySize; i++)
+            {
+                SerializedProperty entry = assets.GetArrayElementAtIndex(i);
+                SerializedProperty keyProperty = entry.FindPropertyRelative("Key");
+                SerializedProperty assetProperty = entry.FindPropertyRelative("Asset");
+                SerializedProperty guidProperty =
+                    assetProperty != null ? assetProperty.FindPropertyRelative("m_AssetGUID") : null;
+
+                string key = keyProperty != null ? keyProperty.stringValue : null;
+                string currentGuid = guidProperty != null ? guidProperty.stringValue : null;
+                if (string.IsNullOrEmpty(key) || guidProperty == null)
+                {
+                    throw new InvalidOperationException(
+                        "SceneList entry " + i + " is missing its key or AssetReference GUID.");
+                }
+
+                string currentPath = AssetDatabase.GUIDToAssetPath(currentGuid);
+                if (!string.IsNullOrEmpty(currentPath) &&
+                    !currentPath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (AssetDatabase.LoadAssetAtPath<SceneData>(currentPath) != null)
+                    {
+                        continue;
+                    }
+
+                    throw new InvalidOperationException(
+                        "SceneList key '" + key + "' resolves to '" + currentPath +
+                        "', which is neither a scene nor a SceneData asset.");
+                }
+
+                string scenePath = currentPath;
+                if (string.IsNullOrEmpty(scenePath))
+                {
+                    string[] candidates = AssetDatabase.FindAssets(key);
+                    for (int candidateIndex = 0; candidateIndex < candidates.Length; candidateIndex++)
+                    {
+                        string candidatePath = AssetDatabase.GUIDToAssetPath(candidates[candidateIndex]);
+                        if (candidatePath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase) &&
+                            string.Equals(
+                                Path.GetFileNameWithoutExtension(candidatePath),
+                                key,
+                                StringComparison.OrdinalIgnoreCase))
+                        {
+                            scenePath = candidatePath;
+                            break;
+                        }
+                    }
+                }
+
+                if (string.IsNullOrEmpty(scenePath) ||
+                    !scenePath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidOperationException(
+                        "Could not resolve the actual Unity scene for SceneList key '" + key + "'.");
+                }
+
+                string sceneGuid = AssetDatabase.AssetPathToGUID(scenePath);
+                if (string.IsNullOrEmpty(sceneGuid))
+                {
+                    throw new InvalidOperationException("Scene has no GUID: " + scenePath);
+                }
+
+                string safeKey = Regex.Replace(key, @"[^A-Za-z0-9_-]", "_");
+                string sceneDataPath = recoveryFolder + "/SceneData_" + safeKey + ".asset";
+                SceneData sceneData = AssetDatabase.LoadAssetAtPath<SceneData>(sceneDataPath);
+                if (sceneData == null)
+                {
+                    if (AssetDatabase.LoadAssetAtPath<UnityEngine.Object>(sceneDataPath) != null)
+                    {
+                        throw new InvalidOperationException(
+                            "Recovered SceneData path is occupied by a different asset: " + sceneDataPath);
+                    }
+
+                    sceneData = ScriptableObject.CreateInstance<SceneData>();
+                    sceneData.name = "SceneData_" + safeKey;
+                    AssetDatabase.CreateAsset(sceneData, sceneDataPath);
+                }
+
+                SerializedObject sceneDataObject = new SerializedObject(sceneData);
+                SerializedProperty sceneReference = sceneDataObject.FindProperty("_sceneRef");
+                SerializedProperty sceneReferenceGuid =
+                    sceneReference != null ? sceneReference.FindPropertyRelative("m_AssetGUID") : null;
+                if (sceneReferenceGuid == null)
+                {
+                    throw new InvalidOperationException(
+                        "SceneData has no serialized _sceneRef AssetReference: " + sceneDataPath);
+                }
+
+                sceneReferenceGuid.stringValue = sceneGuid;
+                SerializedProperty subObjectName =
+                    sceneReference.FindPropertyRelative("m_SubObjectName");
+                if (subObjectName != null) subObjectName.stringValue = string.Empty;
+                SerializedProperty subObjectType =
+                    sceneReference.FindPropertyRelative("m_SubObjectType");
+                if (subObjectType != null) subObjectType.stringValue = string.Empty;
+                sceneDataObject.ApplyModifiedPropertiesWithoutUndo();
+                EditorUtility.SetDirty(sceneData);
+
+                string sceneDataGuid = AssetDatabase.AssetPathToGUID(sceneDataPath);
+                if (string.IsNullOrEmpty(sceneDataGuid))
+                {
+                    throw new InvalidOperationException("Recovered SceneData has no GUID: " + sceneDataPath);
+                }
+
+                guidProperty.stringValue = sceneDataGuid;
+                recovered++;
+                Debug.Log(
+                    "[GangBeasts Addressables] Wrapped SceneList key '" + key +
+                    "' -> " + scenePath + " as " + sceneDataPath);
+            }
+
+            sceneListObject.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(sceneList);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+
+            Debug.Log(
+                "[GangBeasts Addressables] Recovered " + recovered +
+                " SceneData wrappers in SceneList; existing valid SceneData entries were preserved.");
+        }
+
         private static void AddReferenceEntries(
             AddressableAssetSettings settings,
             AddressableAssetGroup defaultGroup,
@@ -98,6 +246,8 @@ namespace GangBeasts.CI
 
         public static void Build()
         {
+            RecoverSceneDataReferences();
+
             AddressableAssetSettings settings = AddressableAssetSettingsDefaultObject.GetSettings(true);
             if (settings == null)
             {
