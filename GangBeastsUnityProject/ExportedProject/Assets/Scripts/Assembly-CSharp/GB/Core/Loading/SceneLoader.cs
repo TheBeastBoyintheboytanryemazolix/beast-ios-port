@@ -148,6 +148,10 @@ namespace GB.Core.Loading
 
 		private bool _isDefaultSceneLoading;
 
+		private bool _sceneListFailed;
+
+		private bool _defaultSceneFailed;
+
 		public string CurrentScene => _currentScene;
 
 		public string CurrentKey => _currentKey;
@@ -280,7 +284,7 @@ namespace GB.Core.Loading
 
 		public void BeginAsyncLoading()
 		{
-			if (_sceneList == null && !_isSceneListLoading && _sceneDataRef != null)
+			if (_sceneList == null && !_isSceneListLoading && !_sceneListFailed && _sceneDataRef != null)
 			{
 				_isSceneListLoading = true;
 				object data;
@@ -294,7 +298,7 @@ namespace GB.Core.Loading
 				return;
 			}
 
-			if (_sceneList != null && _defaultSceneData == null && !_isDefaultSceneLoading && _defaultSceneRef != null)
+			if (_sceneList != null && _defaultSceneData == null && !_isDefaultSceneLoading && !_defaultSceneFailed && _defaultSceneRef != null)
 			{
 				_isDefaultSceneLoading = true;
 				object data;
@@ -319,6 +323,7 @@ namespace GB.Core.Loading
 		private void OnSceneListComplete(AsyncOperationStatus result, AssetReference assetRef, object data)
 		{
 			_sceneList = result == AsyncOperationStatus.Succeeded ? data as IDataCache : null;
+			_sceneListFailed = _sceneList == null;
 			_isSceneListLoading = false;
 			if (_sceneList == null)
 			{
@@ -329,6 +334,7 @@ namespace GB.Core.Loading
 		private void OnDefaultSceneComplete(AsyncOperationStatus result, AssetReference assetRef, object data)
 		{
 			_defaultSceneData = result == AsyncOperationStatus.Succeeded ? data as SceneData : null;
+			_defaultSceneFailed = _defaultSceneData == null;
 			_isDefaultSceneLoading = false;
 			if (_defaultSceneData == null)
 			{
@@ -341,6 +347,10 @@ namespace GB.Core.Loading
 			if (_isSceneListLoading || _isDefaultSceneLoading)
 			{
 				return false;
+			}
+			if (_sceneListFailed || _defaultSceneFailed)
+			{
+				return true;
 			}
 			if (_sceneList == null)
 			{
@@ -359,11 +369,8 @@ namespace GB.Core.Loading
 			{
 				return false;
 			}
-			if (_sceneDataRef != null && _sceneList == null)
-			{
-				return true;
-			}
-			return _defaultSceneRef != null && _defaultSceneData == null;
+			return _sceneListFailed || _defaultSceneFailed ||
+				(_defaultSceneData != null && _defaultSceneData.Status == AsyncOperationStatus.Failed);
 		}
 	}
 }
