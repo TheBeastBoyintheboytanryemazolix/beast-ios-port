@@ -77,9 +77,9 @@ jobs:
           set -euo pipefail
           sudo apt-get update
           sudo apt-get install -y binutils-aarch64-linux-gnu
-          python3 tools/il2cpp_startup_disasm.py \\
-            GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \\
-            analysis-output/dump.cs \\
+          python3 tools/il2cpp_startup_disasm.py \
+            GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \
+            analysis-output/dump.cs \
             analysis-output/startup-disassembly.txt
           test -s analysis-output/startup-disassembly.txt
           sed -n '1,100p' analysis-output/startup-disassembly.txt
