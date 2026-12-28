@@ -902,26 +902,26 @@ namespace GB.Setup
 				float alpha = Mathf.Clamp01(time / logo.fadeInTime);
 				imageColor.a = alpha;
 				_logoImage.color = imageColor;
-				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				if (!IsBlocked()) time += Time.deltaTime;
 				yield return null;
 			}
 
 			imageColor.a = 1f;
 			_logoImage.color = imageColor;
 			time = 0f;
-
-			while (time < logo.showTime || (_skipping == false && !AnyButtonCheck()))
+			if (logo.showTime > 0f)
 			{
-				if (!IsBlocked()) time += Time.unscaledDeltaTime;
-				yield return null;
-			}
-
-			// A splash may be dismissed only when its associated loading task
-			// reports that it is no longer waiting.
-			while (isWaitingCheck != null && isWaitingCheck())
-			{
-				if (!IsBlocked()) time += Time.unscaledDeltaTime;
-				yield return null;
+				while (true)
+				{
+					if (!IsBlocked()) time += Time.deltaTime;
+					if (time >= logo.showTime && AnyButtonCheck())
+					{
+						// A splash remains visible while its associated loading task
+						// reports that it is still waiting.
+						if (isWaitingCheck == null || !isWaitingCheck()) break;
+					}
+					yield return null;
+				}
 			}
 
 			time = 0f;
@@ -929,7 +929,7 @@ namespace GB.Setup
 			{
 				imageColor.a = 1f - Mathf.Clamp01(time / logo.fadeOutTime);
 				_logoImage.color = imageColor;
-				if (!IsBlocked()) time += Time.unscaledDeltaTime;
+				if (!IsBlocked()) time += Time.deltaTime;
 				yield return null;
 			}
 
