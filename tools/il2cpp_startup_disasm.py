@@ -33,6 +33,9 @@ classes = [
     "StartupLoader",
     "GraphicsManager",
     "PersistantButtonController",
+    # Include the full scene-data and spawn-list implementations: these are
+    # dependencies of SceneLoader.BeginAsyncLoading and must be checked against
+    # the Android IL2CPP build, not reconstructed from signatures alone.
     "SceneLoader",
     "SceneData",
     "SpawnList",
