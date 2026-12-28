@@ -462,7 +462,7 @@ namespace GB.Setup
 
 		public static bool FastLoadMode => false;
 
-		public bool StartResourcesLoaded => false;
+		public bool StartResourcesLoaded => _startResourcesLoaded;
 
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
@@ -568,6 +568,20 @@ namespace GB.Setup
 
 		private bool IsWaitingOnAsyncResourceLoading()
 		{
+			if (m_AsyncResourceLoaders == null)
+			{
+				return false;
+			}
+
+			for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+			{
+				IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
+				if (loader != null && !loader.HasFinishedAsyncLoading())
+				{
+					return true;
+				}
+			}
+
 			return false;
 		}
 
