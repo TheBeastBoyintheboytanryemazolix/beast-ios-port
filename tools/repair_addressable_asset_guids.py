@@ -66,10 +66,10 @@ TEXT_ASSET_EXTENSIONS = {
     ".asset", ".prefab", ".unity", ".mat", ".controller",
     ".anim", ".overrideController", ".spriteatlas", ".renderTexture",
 }
-GUID_RE = re.compile(r"^guid:\\s*([0-9a-fA-F]{32})\\s*$", re.MULTILINE)
-BUNDLE_RE = re.compile(r"^\\s*assetBundleName:\\s*(.*?)\\s*$", re.MULTILINE)
+GUID_RE = re.compile(r"^guid:\s*([0-9a-fA-F]{32})\s*$", re.MULTILINE)
+BUNDLE_RE = re.compile(r"^\s*assetBundleName:\s*(.*?)\s*$", re.MULTILINE)
 ENTRY_RE = re.compile(
-    r"m_AssetGUID:\\s*([0-9a-fA-F]{32})[\\s\\S]{0,500}?\\bKey:\\s*([^\\r\\n]+)"
+    r"m_AssetGUID:\s*([0-9a-fA-F]{32})[\s\S]{0,500}?\bKey:\s*([^\r\n]+)"
 )
 
 
@@ -86,7 +86,7 @@ def read_meta(asset_path: Path):
 
 
 def normalized_key(value: str) -> str:
-    value = value.strip().strip('"').strip("'").replace("\\\\", "/")
+    value = value.strip().strip('"').strip("'").replace("\\", "/")
     return value.rstrip("/").split("/")[-1]
 
 
@@ -280,7 +280,7 @@ def main():
     if args.report:
         report_path = Path(args.report)
         report_path.parent.mkdir(parents=True, exist_ok=True)
-        report_path.write_text("\\n".join(report_lines) + "\\n", encoding="utf-8")
+        report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
     # A few unresolved entries are expected in this extraction: optional
     # DebugData and costume database bundles that are not present as assets.
