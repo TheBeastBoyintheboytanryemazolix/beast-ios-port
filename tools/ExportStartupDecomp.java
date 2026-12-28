@@ -18,7 +18,7 @@ import java.util.regex.Pattern;
 public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
     private boolean wanted(String name) {
         String[] keys = {
-            "GlobalSceneLoader.", "MonoSingleton.", "MonoSingleton<", "Global.", "GlobalCamera.", "DontDestroyOnLoad.", "GB.Core.Global.", "GB.Core.GlobalCamera.", "GB.Misc.DontDestroyOnLoad.", "StartupLoader.", "GlobalManager.",
+            "GlobalSceneLoader.", "MonoSingleton.", "MonoSingleton<", "Global.", "GlobalCamera.", "DontDestroyOnLoad.", "GB.Core.Global.", "GB.Core.GlobalCamera.", "GB.Misc.DontDestroyOnLoad.", "StartupLoader.", "GraphicsManager.", "PersistantButtonController.", "SceneLoader.", "LoadScreenSystem.", "AudioResourceLoader.", "LocalizationLoader.", "UnityInputSystemManager.", "ResourceLoader.", "GlobalManager.", "GlobalManager.",
             "Resources.", "ResourceCache.", "ResourceObject.", "ResourceLoader.",
             "StringResourceCache.", "AddressableDataCache.", "AssetsDownloader.",
             "AudioResourceLoader.", "AudioLoader.", "SceneLoader.",
