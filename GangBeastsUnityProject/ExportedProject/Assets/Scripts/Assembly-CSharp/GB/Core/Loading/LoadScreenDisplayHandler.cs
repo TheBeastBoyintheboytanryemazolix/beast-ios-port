@@ -60,19 +60,46 @@ namespace GB.Core.Loading
 
 		public bool IsLoading { get; private set; }
 
-		public List<ICompleteTracker> LoadTasks => null;
+		public List<ICompleteTracker> LoadTasks => _loadingTasks;
+
+		public AssetReference LoadingScreenArchiveRef => _LoadingScreenArchieve;
 
 		public void LoadConfig()
 		{
+			if (_screenArchieve != null || IsLoading) return;
+			if (_LoadingScreenArchieve == null)
+			{
+				Debug.LogError("LoadScreenDisplayHandler has no LoadingScreenArchive AssetReference.");
+				return;
+			}
+
+			IsLoading = true;
+			if (_loadingTasks == null) _loadingTasks = new List<ICompleteTracker>();
+			object data;
+			ICompleteTracker task = GB.Core.Resources.Load<LoadingScreenArchive>(
+				_LoadingScreenArchieve, "LoadingScreenArchive", out data, OnArchieveLoaded);
+			if (data is LoadingScreenArchive archive) _screenArchieve = archive;
+			if (task != null) _loadingTasks.Add(task);
+			else
+			{
+				IsLoading = false;
+				Debug.LogError("LoadScreenDisplayHandler could not start loading its archive.");
+			}
 		}
 
 		private void OnArchieveLoaded(AsyncOperationStatus status, AssetReference item, object data)
 		{
+			_screenArchieve = status == AsyncOperationStatus.Succeeded ? data as LoadingScreenArchive : null;
+			IsLoading = false;
+			if (_screenArchieve == null)
+			{
+				Debug.LogError("LoadScreenDisplayHandler failed to load LoadingScreenArchive. Status: " + status);
+			}
 		}
 
 		public bool HasLoadedConfig()
 		{
-			return false;
+			return _screenArchieve != null;
 		}
 
 		private void Start()
