@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Audio;
 using GB.Game.Data;
 using GB.Networking.Utils.Spawn;
@@ -27,7 +26,6 @@ namespace GB.Data.Loading
 		private bool _loading;
 		private bool _loaded;
 		private Action _onCompleted;
-		private Action _onGameModeCompleted;
 		private ICompleteTracker _overrideLoad;
 
 		public SceneAudioConfig AudioConfig => _audioConfig;
@@ -92,66 +90,18 @@ namespace GB.Data.Loading
 
 		private void OnInternalLoad()
 		{
-			List<ILoadedAsset> children = new List<ILoadedAsset>(8);
-			AddLoadedAsset(children, _spawnList);
-			AddLoadedAsset(children, _spawnPattern);
-			AddLoadedAsset(children, _audioConfig);
-			AddLoadedAsset(children, _wavesData);
-			AddLoadedAsset(children, _rumbleData);
-			AddLoadedAsset(children, _footballData);
-			AddLoadedAsset(children, _captureTheFlagData);
-			AddLoadedAsset(children, _kingOfTheHillData);
+			// Native SceneData registers the scene's network prefab dependencies
+			// before completing the load. These are registrations, not child
+			// Addressables loads: SpawnList.LoadData is intentionally a no-op.
+			if (_spawnList != null) _spawnList.Register();
+			if (_wavesData != null) _wavesData.Register();
+			if (_rumbleData != null) _rumbleData.Register();
+			if (_footballData != null) _footballData.Register();
+			if (_kingOfTheHillData != null) _kingOfTheHillData.Register();
+			if (_captureTheFlagData != null) _captureTheFlagData.Register();
 
-			if (children.Count == 0)
-			{
-				FinishGameModeLoad();
-				return;
-			}
-
-			int pending = children.Count;
-			_onGameModeCompleted = () =>
-			{
-				pending--;
-				if (pending <= 0)
-				{
-					FinishGameModeLoad();
-				}
-			};
-
-			for (int i = 0; i < children.Count; i++)
-			{
-				children[i].LoadData(_onGameModeCompleted);
-			}
-		}
-
-		private static void AddLoadedAsset(List<ILoadedAsset> list, object asset)
-		{
-			ILoadedAsset loadedAsset = asset as ILoadedAsset;
-			if (loadedAsset != null && !list.Contains(loadedAsset))
-			{
-				list.Add(loadedAsset);
-			}
-		}
-
-		private bool HasLoadErrors()
-		{
-			if (_overrideLoad != null && _overrideLoad.Status == AsyncOperationStatus.Failed) return true;
-			return HasFailed(_spawnList) || HasFailed(_spawnPattern) || HasFailed(_audioConfig) ||
-				HasFailed(_wavesData) || HasFailed(_rumbleData) || HasFailed(_footballData) ||
-				HasFailed(_captureTheFlagData) || HasFailed(_kingOfTheHillData);
-		}
-
-		private static bool HasFailed(object asset)
-		{
-			ICompleteTracker tracker = asset as ICompleteTracker;
-			return tracker != null && tracker.Status == AsyncOperationStatus.Failed;
-		}
-
-		private void FinishGameModeLoad()
-		{
 			_loading = false;
 			_loaded = true;
-			_onGameModeCompleted = null;
 
 			Action callback = _onCompleted;
 			_onCompleted = null;
@@ -161,66 +111,25 @@ namespace GB.Data.Loading
 		public float PercentComplete()
 		{
 			if (_loaded) return 1f;
-
-			float total = 0f;
-			int count = 0;
-
-			if (_overrideLoad != null)
-			{
-				total += _overrideLoad.PercentComplete();
-				count++;
-			}
-
-			AddProgress(ref total, ref count, _spawnList);
-			AddProgress(ref total, ref count, _spawnPattern);
-			AddProgress(ref total, ref count, _audioConfig);
-			AddProgress(ref total, ref count, _wavesData);
-			AddProgress(ref total, ref count, _rumbleData);
-			AddProgress(ref total, ref count, _footballData);
-			AddProgress(ref total, ref count, _captureTheFlagData);
-			AddProgress(ref total, ref count, _kingOfTheHillData);
-
-			return count == 0 ? (_loading ? 0f : 1f) : Mathf.Clamp01(total / count);
-		}
-
-		private static void AddProgress(ref float total, ref int count, object asset)
-		{
-			ICompleteTracker tracker = asset as ICompleteTracker;
-			if (tracker != null)
-			{
-				total += tracker.PercentComplete();
-				count++;
-			}
+			return _overrideLoad != null ? _overrideLoad.PercentComplete() : 0f;
 		}
 
 		public void Unload()
 		{
-			if (_overridesRef != null)
-			{
-				GB.Core.Resources.Release(_overridesRef);
-			}
+			if (_spawnList != null) _spawnList.Unregister();
+			if (_wavesData != null) _wavesData.Unregister();
+			if (_rumbleData != null) _rumbleData.Unregister();
+			if (_footballData != null) _footballData.Unregister();
+			if (_kingOfTheHillData != null) _kingOfTheHillData.Unregister();
+			if (_captureTheFlagData != null) _captureTheFlagData.Unregister();
 
-			UnloadChild(_spawnList);
-			UnloadChild(_spawnPattern);
-			UnloadChild(_audioConfig);
-			UnloadChild(_wavesData);
-			UnloadChild(_rumbleData);
-			UnloadChild(_footballData);
-			UnloadChild(_captureTheFlagData);
-			UnloadChild(_kingOfTheHillData);
+			if (_overridesRef != null) GB.Core.Resources.Release(_overridesRef);
 
 			_overrideData = null;
 			_overrideLoad = null;
 			_loading = false;
 			_loaded = false;
 			_onCompleted = null;
-			_onGameModeCompleted = null;
-		}
-
-		private static void UnloadChild(object asset)
-		{
-			ILoadedAsset loadedAsset = asset as ILoadedAsset;
-			if (loadedAsset != null) loadedAsset.Unload();
 		}
 
 		public bool Loading()
