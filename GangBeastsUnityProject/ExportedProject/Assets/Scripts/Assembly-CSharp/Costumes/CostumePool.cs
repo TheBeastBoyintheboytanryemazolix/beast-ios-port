@@ -259,20 +259,22 @@ namespace Costumes
 
 		private bool _isDone;
 
+		private Coroutine _loadCoroutine;
+
 		[CompilerGenerated]
 		private static Action m_OnPoolLoaded;
 
-		public CostumeDatabase CostumeDatabase => null;
+		public CostumeDatabase CostumeDatabase => m_CostumeDatabase;
 
-		public CostumePresetDatabase CostumePresetDatabase => null;
+		public CostumePresetDatabase CostumePresetDatabase => m_CostumePresetDatabase;
 
-		public IDataCache BeastResources => null;
+		public IDataCache BeastResources => _beastLoader != null ? _beastLoader.Cache : null;
 
-		public int CostumeCount => 0;
+		public int CostumeCount => (_presetCostumes != null ? _presetCostumes.Count : 0) + (_userCostumes != null ? _userCostumes.Count : 0);
 
-		public int CustomCostumeCount => 0;
+		public int CustomCostumeCount => _userCostumes != null ? _userCostumes.Count : 0;
 
-		public bool IsLoading => false;
+		public bool IsLoading => !_isDone || _loadCoroutine != null || _playerLoading != null;
 
 		public static event Action OnPoolLoaded
 		{
@@ -289,54 +291,121 @@ namespace Costumes
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			I = null;
+			m_OnPoolLoaded = null;
 		}
 
 		public void Awake()
 		{
+			I = this;
+			if (_presetCostumes == null) _presetCostumes = new List<CostumeSaveEntry>();
+			if (_userCostumes == null) _userCostumes = new List<CostumeSaveEntry>();
+			if (m_CostumesAssetBundleLoader == null) m_CostumesAssetBundleLoader = new CostumesAssetBundleLoader();
+			GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 		}
 
 		public void BeginAsyncLoading()
 		{
+			if (_isDone || _loadCoroutine != null) return;
+			_loadCoroutine = StartCoroutine(LoadCostumeAssets());
 		}
 
 		public IList<object> GetAssetKeys()
 		{
-			return null;
+			List<object> keys = new List<object>(3);
+			if (CostumesAssetBundleLoader.CostumePresetDatabaseRef != null)
+			{
+				keys.Add(CostumesAssetBundleLoader.CostumePresetDatabaseRef);
+			}
+			if (_beastLoader != null && _beastLoader.AssetsCache != null)
+			{
+				keys.Add(_beastLoader.AssetsCache);
+			}
+			keys.Add(CostumeDatabase.COSTUMES_LABEL);
+			return keys;
 		}
 
 		public bool HasFinishedAsyncLoading()
 		{
-			return false;
+			return _isDone;
 		}
 
 		public bool HasErrors()
 		{
-			return false;
+			return _isDone &&
+				(m_CostumeDatabase == null || !m_CostumeDatabase.IsLoaded ||
+				 m_CostumePresetDatabase == null ||
+				 (_beastLoader != null && _beastLoader.Status == AsyncOperationStatus.Failed));
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadCostumeAssets_003Ed__35))]
 		private IEnumerator LoadCostumeAssets()
 		{
-			return null;
+			_isDone = false;
+			if (m_CostumesAssetBundleLoader == null)
+			{
+				m_CostumesAssetBundleLoader = new CostumesAssetBundleLoader();
+			}
+
+			yield return m_CostumesAssetBundleLoader.LoadCostumeDatabases();
+			m_CostumeDatabase = m_CostumesAssetBundleLoader.CostumeDatabase;
+			m_CostumePresetDatabase = m_CostumesAssetBundleLoader.CostumePresetDatabase;
+
+			if (m_CostumeDatabase == null || !m_CostumeDatabase.IsLoaded || m_CostumePresetDatabase == null)
+			{
+				Debug.LogError("CostumePool could not initialize costume databases.");
+				_isDone = true;
+				_loadCoroutine = null;
+				m_OnPoolLoaded?.Invoke();
+				yield break;
+			}
+
+			LoadPresetCostumes();
+			if (_beastLoader != null)
+			{
+				_beastLoader.LoadData();
+			}
+
+			LoadPlayerData();
+			while ((_beastLoader != null && _beastLoader.Loading()) || _playerLoading != null)
+			{
+				yield return null;
+			}
+
+			_isDone = true;
+			_loadCoroutine = null;
+			m_OnPoolLoaded?.Invoke();
 		}
 
 		public void OnDestroy()
 		{
+			GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
+			if (_loadCoroutine != null) StopCoroutine(_loadCoroutine);
+			if (_playerLoading != null) StopCoroutine(_playerLoading);
+			if (_beastLoader != null) _beastLoader.Release();
+			if (m_CostumesAssetBundleLoader != null) m_CostumesAssetBundleLoader.ReleaseAssets();
+			if (I == this) I = null;
 		}
 
 		private void LoadPresetCostumes()
 		{
+			_presetCostumes = m_CostumePresetDatabase != null
+				? m_CostumePresetDatabase.GetUnlockedPresetCostumeSaveObjects()
+				: new List<CostumeSaveEntry>();
 		}
 
 		private void LoadPlayerData()
 		{
+			if (_userCostumes == null) _userCostumes = new List<CostumeSaveEntry>();
+			if (_playerLoading == null) _playerLoading = StartCoroutine(LoadPlayerDataStepped());
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadPlayerDataStepped_003Ed__39))]
-		[IteratorStateMachine(typeof(_003CLoadPlayerDataStepped_003Ed__36))]
 		private IEnumerator LoadPlayerDataStepped()
 		{
-			return null;
+			// Save-data migration and cloud synchronization are handled by the
+			// platform save bootstrapper. Keep this coroutine frame-stepped so
+			// the pool does not report ready before the load callback returns.
+			yield return null;
+			_playerLoading = null;
 		}
 
 		public int AddUserCostume(CostumeSaveEntry costumeSaveEntry, bool allowlocked = false)
