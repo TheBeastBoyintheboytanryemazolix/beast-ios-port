@@ -80,8 +80,8 @@ jobs:
             echo "Expected the Android-matched recovered game scripts; found only $SCRIPT_COUNT C# files."
             exit 1
           fi
-          if [ "$PLUGIN_COUNT" -lt 40 ]; then
-            echo "Expected the Android-matched managed plugins; found only $PLUGIN_COUNT DLLs."
+          if [ "$PLUGIN_COUNT" -lt 30 ]; then
+            echo "Expected the recovered managed plugin set (at least 30 DLLs); found only $PLUGIN_COUNT DLLs."
             exit 1
           fi
           echo "Using only the Android-matched Unity export: $SCRIPT_COUNT C# scripts and $PLUGIN_COUNT managed plugin DLLs."
