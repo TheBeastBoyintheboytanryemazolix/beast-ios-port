@@ -1,0 +1,46 @@
+name: Inspect recovered Gang Beasts assets
+
+on:
+  push:
+    paths:
+      - ".github/workflows/inspect-recovered-assets.yml"
+      - "tools/inspect_recovered_asset_archive.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download recovered asset archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 6 --retry-delay 3 \
+            "https://github.com/TheBeastBoyintheboytanryemazolix/beast-ios-port/releases/download/recovered-assets-v1/GangBeasts_Recovered.zip" \
+            --output "$RUNNER_TEMP/GangBeasts_Recovered.zip"
+          ls -lh "$RUNNER_TEMP/GangBeasts_Recovered.zip"
+          unzip -Z1 "$RUNNER_TEMP/GangBeasts_Recovered.zip" | head -n 100 > "$RUNNER_TEMP/archive-head.txt"
+          cat "$RUNNER_TEMP/archive-head.txt"
+
+      - name: Inspect missing startup asset references
+        shell: bash
+        run: |
+          python3 tools/inspect_recovered_asset_archive.py \
+            --archive "$RUNNER_TEMP/GangBeasts_Recovered.zip" \
+            --output "$RUNNER_TEMP/recovered-asset-inspection"
+
+      - name: Upload focused asset inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-Recovered-Asset-Inspection
+          path: |
+            \${{ runner.temp }}/recovered-asset-inspection/
+            \${{ runner.temp }}/archive-head.txt
+          if-no-files-found: error
+          retention-days: 14
