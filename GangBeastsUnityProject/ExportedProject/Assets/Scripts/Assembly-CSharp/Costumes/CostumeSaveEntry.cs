@@ -56,6 +56,7 @@ namespace Costumes
 			Version = entryStruct.Version;
 			Name = entryStruct.Name;
 			Voice = entryStruct.Voice;
+			CloudData = new CostumeCloudSaveLoad.CostumeCloudData(entryStruct.CloudData);
 			CostumeSaveItemList = entryStruct.CostumeSaveItems != null
 				? new List<CostumeSaveItem>(entryStruct.CostumeSaveItems)
 				: new List<CostumeSaveItem>();
@@ -120,7 +121,8 @@ namespace Costumes
 		{
 			if (B == null) return false;
 			if (A.Version != B.Version || !string.Equals(A.Name, B.Name, StringComparison.Ordinal) ||
-				!string.Equals(A.Voice, B.Voice, StringComparison.Ordinal)) return false;
+				!string.Equals(A.Voice, B.Voice, StringComparison.Ordinal) ||
+				!CostumeSaveEntryStruct.CostumeCloudDataStruct.Equal(A.CloudData, B.CloudData)) return false;
 			CostumeSaveItem[] items = A.CostumeSaveItems ?? new CostumeSaveItem[0];
 			List<CostumeSaveItem> other = B.CostumeSaveItemList ?? new List<CostumeSaveItem>();
 			if (items.Length != other.Count) return false;
