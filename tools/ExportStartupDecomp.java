@@ -22,6 +22,7 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
             "Resources.", "ResourceCache.", "ResourceObject.", "ResourceLoader.",
             "StringResourceCache.", "AddressableDataCache.", "AssetsDownloader.",
             "AudioResourceLoader.", "AudioLoader.", "SceneLoader.",
+            "PersistantButtonController.", "LoadScreenSystem.",
             "LocalizationLoader.", "StringLoader.",
             "CostumePool.", "CostumesAssetBundleLoader.", "CostumeDatabase.",
             "CostumePresetDatabase.", "CostumeObject.",
