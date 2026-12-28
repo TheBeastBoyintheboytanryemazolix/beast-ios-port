@@ -139,6 +139,12 @@ namespace GB.Core.Loading
 			}
 		}
 
+		internal void LoadScene(SceneData sceneData, string key)
+		{
+			_sceneData = sceneData;
+			LoadScene(sceneData != null ? sceneData.SceneRef : null, key);
+		}
+
 		internal void LoadScene(AssetReference sceneRef, string key)
 		{
 			_sceneLoadRef = sceneRef;
