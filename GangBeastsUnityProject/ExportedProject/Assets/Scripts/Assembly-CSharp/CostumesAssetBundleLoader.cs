@@ -5,6 +5,8 @@ using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Costumes;
 using GB.Core;
+using GB.Data.Loading;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.AddressableAssets;
 
 public class CostumesAssetBundleLoader
@@ -151,19 +153,57 @@ public class CostumesAssetBundleLoader
 
 	private static readonly string k_CostumeBundleDatabaseAssetName;
 
-	public static AssetReference CostumePresetDatabaseRef => null;
+	private static readonly AssetReference s_CostumePresetDatabaseRef = new AssetReference("78e01c17aba181f4b8fce6dccfe53939");
+
+	public static AssetReference CostumePresetDatabaseRef => s_CostumePresetDatabaseRef;
 
 	public CostumeDatabase CostumeDatabase { get; private set; }
 
 	public CostumePresetDatabase CostumePresetDatabase { get; private set; }
 
-	[IteratorStateMachine(typeof(_003CLoadCostumeDatabases_003Ed__18))]
 	public IEnumerator LoadCostumeDatabases()
 	{
-		return null;
+		CostumeDatabase database = Costumes.CostumeDatabase.Instance;
+		if (!database.IsLoaded)
+		{
+			yield return database.Load();
+		}
+		CostumeDatabase = database;
+
+		if (CostumePresetDatabase == null)
+		{
+			object data;
+			ICompleteTracker tracker = GB.Core.Resources.Load<CostumePresetDatabase>(
+				CostumePresetDatabaseRef,
+				"CostumePresetDatabase",
+				out data,
+				OnPresetDatabaseLoaded);
+			CostumePresetDatabase = data as CostumePresetDatabase;
+
+			while (tracker != null && !tracker.IsDone)
+			{
+				yield return null;
+			}
+
+			if (tracker == null || tracker.Status != AsyncOperationStatus.Succeeded || CostumePresetDatabase == null)
+			{
+				Debug.LogError("CostumesAssetBundleLoader failed to load CostumePresetDatabase.");
+			}
+		}
+	}
+
+	private void OnPresetDatabaseLoaded(AsyncOperationStatus status, AssetReference item, object data)
+	{
+		CostumePresetDatabase = status == AsyncOperationStatus.Succeeded ? data as CostumePresetDatabase : null;
 	}
 
 	public void ReleaseAssets()
 	{
+		if (CostumePresetDatabaseRef != null)
+		{
+			GB.Core.Resources.Release(CostumePresetDatabaseRef);
+		}
+		CostumePresetDatabase = null;
+		CostumeDatabase = null;
 	}
 }
