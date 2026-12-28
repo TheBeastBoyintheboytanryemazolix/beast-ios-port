@@ -949,6 +949,7 @@ namespace GB.Setup
 				yield break;
 			}
 
+			PlatformBootstrapper.ForceStart(false);
 			yield return LoadAsyncResources();
 			if (_needsToReload)
 			{
