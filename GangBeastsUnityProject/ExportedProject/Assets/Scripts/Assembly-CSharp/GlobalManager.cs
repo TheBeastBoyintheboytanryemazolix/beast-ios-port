@@ -377,7 +377,7 @@ public class GlobalManager : MonoBehaviour
 		if (Actors == null) Actors = new List<Actor>();
 		if (_timeManager == null) _timeManager = GetComponent<TimeManager>();
 		if (playerPool == null) playerPool = GetComponent<PlayerPool>() ?? FindObjectOfType<PlayerPool>();
-		DontDestroyOnLoad(gameObject);
+		firstLoad = true;
 		LoadPrefs();
 	}
 
@@ -395,11 +395,70 @@ public class GlobalManager : MonoBehaviour
 	[IteratorStateMachine(typeof(_003CLoadAudioLevelsRoutine_003Ed__27))]
 	public IEnumerator LoadAudioLevelsRoutine(float masterVal, float musicVal, float ambienceVal, float sfxVal, float vocalVal, float interfaceVal, float fadeTime, float initialFadeValueOverride = -1f)
 	{
-		return null;
+		float initialMaster = VolumeLevels.kMasterVolume;
+		float initialMusic = VolumeLevels.kMusicVolume;
+		float initialAmbience = VolumeLevels.kAmbienceVolume;
+		float initialSFX = VolumeLevels.kSFXVolume;
+		float initialVocal = VolumeLevels.kVocalVolume;
+		float initialInterface = VolumeLevels.kInterfaceVolume;
+
+		if (fadeTime <= 0f)
+		{
+			VolumeLevels.kMasterVolume = masterVal;
+			VolumeLevels.kMusicVolume = musicVal;
+			VolumeLevels.kAmbienceVolume = ambienceVal;
+			VolumeLevels.kSFXVolume = sfxVal;
+			VolumeLevels.kVocalVolume = vocalVal;
+			VolumeLevels.kInterfaceVolume = interfaceVal;
+			yield break;
+		}
+
+		float seconds = 1f / fadeTime;
+		float time = 0f;
+		while (time < 1f)
+		{
+			time = Mathf.Clamp01(time + Time.deltaTime * seconds);
+			float evaluated = audioFadeInCurve != null ? audioFadeInCurve.Evaluate(time) : time;
+
+			float fromMaster = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialMaster;
+			float fromMusic = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialMusic;
+			float fromAmbience = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialAmbience;
+			float fromSFX = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialSFX;
+			float fromVocal = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialVocal;
+			float fromInterface = initialFadeValueOverride >= 0f ? initialFadeValueOverride : initialInterface;
+
+			VolumeLevels.kMasterVolume = Mathf.Lerp(fromMaster, masterVal, evaluated);
+			VolumeLevels.kMusicVolume = Mathf.Lerp(fromMusic, musicVal, evaluated);
+			VolumeLevels.kAmbienceVolume = Mathf.Lerp(fromAmbience, ambienceVal, evaluated);
+			VolumeLevels.kSFXVolume = Mathf.Lerp(fromSFX, sfxVal, evaluated);
+			VolumeLevels.kVocalVolume = Mathf.Lerp(fromVocal, vocalVal, evaluated);
+			VolumeLevels.kInterfaceVolume = Mathf.Lerp(fromInterface, interfaceVal, evaluated);
+			yield return null;
+		}
 	}
 
 	private void LoadPrefs()
 	{
+		statusBars = PlayerPrefs.GetInt("UI\\statusBars", 1) == 1;
+		VolumeLevels.kMusicEnabled = PlayerPrefs.GetInt("Audio\\music", 1) == 1;
+
+		float master = PlayerPrefs.GetFloat("Audio\\masterVolume", 1f);
+		float music = PlayerPrefs.GetFloat("Audio\\musicVolume", 1f);
+		float ambience = PlayerPrefs.GetFloat("Audio\\ambienceVolume", 1f);
+		float sfx = PlayerPrefs.GetFloat("Audio\\sfxVolume", 1f);
+		float vocals = PlayerPrefs.GetFloat("Audio\\vocalsVolume", 1f);
+		float interfaceVolume = PlayerPrefs.GetFloat("Audio\\interfaceVolume", 1f);
+
+		if (loadAudioLevels != null)
+		{
+			StopCoroutine(loadAudioLevels);
+		}
+
+		float initialFade = firstLoad ? 0f : -1f;
+		loadAudioLevels = StartCoroutine(LoadAudioLevelsRoutine(
+			master, music, ambience, sfx, vocals, interfaceVolume,
+			audioLoadFadeInDuration, initialFade));
+		firstLoad = false;
 	}
 
 	private void OnEnable()
@@ -450,8 +509,14 @@ public class GlobalManager : MonoBehaviour
 
 	public void SavePrefs()
 	{
-		PlayerPrefs.SetInt("UI\\statusBars", statusBars ? 1 : 0);
-		PlayerPrefs.SetInt("UI\\hideUI", hideUI ? 1 : 0);
+		PlayerPrefs.SetInt("Audio\\music", VolumeLevels.kMusicEnabled ? 1 : 0);
+		PlayerPrefs.SetInt("Audio\\statusBars", statusBars ? 1 : 0);
+		PlayerPrefs.SetFloat("Audio\\masterVolume", VolumeLevels.kMasterVolume);
+		PlayerPrefs.SetFloat("Audio\\musicVolume", VolumeLevels.kMusicVolume);
+		PlayerPrefs.SetFloat("Audio\\ambienceVolume", VolumeLevels.kAmbienceVolume);
+		PlayerPrefs.SetFloat("Audio\\sfxVolume", VolumeLevels.kSFXVolume);
+		PlayerPrefs.SetFloat("Audio\\vocalsVolume", VolumeLevels.kVocalVolume);
+		PlayerPrefs.SetFloat("Audio\\interfaceVolume", VolumeLevels.kInterfaceVolume);
 		PlayerPrefs.Save();
 	}
 
