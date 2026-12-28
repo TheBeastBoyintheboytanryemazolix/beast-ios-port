@@ -155,10 +155,15 @@ namespace GB.Core
 					operation.Result is ILoadedAsset loadedAsset)
 				{
 					Result = operation.Result;
-					loadedAsset.LoadData(() => base.OnLoadedFinished(operation));
+					loadedAsset.LoadData(() => CompleteLoadedOperation(operation));
 					return;
 				}
 
+				base.OnLoadedFinished(operation);
+			}
+
+			private void CompleteLoadedOperation(AsyncOperationHandle operation)
+			{
 				base.OnLoadedFinished(operation);
 			}
 
