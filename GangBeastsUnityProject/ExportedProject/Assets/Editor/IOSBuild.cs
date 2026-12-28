@@ -118,7 +118,8 @@ namespace GangBeasts.CI
         {
             try
             {
-                var managedDirectory = Path.GetFullPath(Path.Combine("Temp", "StagingArea", "Data", "Managed"));
+                var projectRoot = Directory.GetParent(Application.dataPath).FullName;
+                var managedDirectory = Path.Combine(projectRoot, "Temp", "StagingArea", "Data", "Managed");
                 Debug.Log("[GangBeasts CI] Linker metadata diagnostic directory: " + managedDirectory);
                 if (!Directory.Exists(managedDirectory))
                 {
