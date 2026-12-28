@@ -205,7 +205,7 @@ namespace GB.Data.Loading
 				return 1f;
 			}
 
-			float complete = 0f;
+			float complete = _loadTotal - _loading.Count;
 			for (int i = 0; i < _loading.Count; i++)
 			{
 				complete += _loading[i] != null ? _loading[i].PercentComplete : 1f;
