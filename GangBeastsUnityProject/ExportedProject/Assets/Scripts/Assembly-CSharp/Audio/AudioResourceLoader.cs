@@ -7,6 +7,7 @@ using GB.Core;
 using GB.Setup;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.ResourceManagement.AsyncOperations;
 
 namespace Audio
 {
@@ -153,6 +154,14 @@ namespace Audio
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			OnCurrentAudioDataChanged = null;
+			_mapTracker = null;
+			GlobalMusicData = null;
+			TransitionTimeData = null;
+			UISoundData = null;
+			KOSoundConfig = null;
+			CurrentSceneAudioConfig = null;
+			JukeboxData = null;
 		}
 
 		public bool HasCompletedLoading()
@@ -162,53 +171,116 @@ namespace Audio
 
 		public void Awake()
 		{
+			_isDone = false;
+			GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 		}
 
 		public IList<object> GetAssetKeys()
 		{
-			return null;
+			return new List<object>
+			{
+				AUDIO_ADDRESSABLE_LABEL,
+				AUDIO_CONFIG_ADDRESS,
+				AUDIO_JUKEBOX_ADDRESS
+			};
 		}
 
 		public void BeginAsyncLoading()
 		{
+			if (!_isDone)
+			{
+				StartCoroutine(LoadAudioConfigs());
+			}
 		}
 
 		public bool HasFinishedAsyncLoading()
 		{
-			return false;
+			return _isDone;
 		}
 
 		public bool HasErrors()
 		{
-			return false;
+			return _isDone && _mapTracker == null;
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadAudioConfigs_003Ed__20))]
 		private IEnumerator LoadAudioConfigs()
 		{
-			return null;
+			_isDone = false;
+
+			var audioConfigTask = new LoadResourceTask<AudioConfig>(AUDIO_CONFIG_ADDRESS);
+			yield return audioConfigTask;
+
+			var jukeboxTask = new LoadResourceTask<JukeboxConfig>(AUDIO_JUKEBOX_ADDRESS);
+			yield return jukeboxTask;
+
+			if (jukeboxTask.Status == AsyncOperationStatus.Succeeded)
+			{
+				JukeboxData = jukeboxTask.Result;
+			}
+			else
+			{
+				Debug.LogError("AudioResourceLoader could not load " + AUDIO_JUKEBOX_ADDRESS + ". Status: " + jukeboxTask.Status);
+			}
+
+			if (audioConfigTask.Status == AsyncOperationStatus.Succeeded && audioConfigTask.Result != null)
+			{
+				_mapTracker = audioConfigTask.Result;
+				GlobalMusicData = _mapTracker.globalMusicConfig;
+				TransitionTimeData = _mapTracker.transitionTimeData;
+				UISoundData = _mapTracker.uiDefaultConfig;
+				KOSoundConfig = _mapTracker.koSoundConfig;
+			}
+			else
+			{
+				Debug.LogError("AudioResourceLoader could not load " + AUDIO_CONFIG_ADDRESS + ". Status: " + audioConfigTask.Status);
+			}
+
+			LevelChanged();
+			_isDone = true;
+			Action callback = OnCurrentAudioDataChanged;
+			if (callback != null) callback();
 		}
 
 		public void OnDestroy()
 		{
+			GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
+			GB.Core.Resources.Release(AUDIO_CONFIG_ADDRESS);
+			GB.Core.Resources.Release(AUDIO_JUKEBOX_ADDRESS);
 		}
 
 		public static SceneAudioConfig GetLevelData()
 		{
-			return null;
+			return GetLevelData(SceneManager.GetActiveScene().name);
 		}
 
 		public void LevelChanged()
 		{
+			CurrentSceneAudioConfig = GetLevelData();
 		}
 
 		public static SceneAudioConfig GetLevelData(string levelName)
 		{
+			if (_mapTracker == null || _mapTracker.sceneAudioConfigs == null)
+			{
+				return null;
+			}
+
+			for (int i = 0; i < _mapTracker.sceneAudioConfigs.Count; i++)
+			{
+				SceneAudioConfig config = _mapTracker.sceneAudioConfigs[i];
+				if (config != null && string.Equals(config.sceneName, levelName, StringComparison.OrdinalIgnoreCase))
+				{
+					return config;
+				}
+			}
 			return null;
 		}
 
 		public void LevelChanged(Scene prevScene, Scene newScene)
 		{
+			LevelChanged();
+			Action callback = OnCurrentAudioDataChanged;
+			if (callback != null) callback();
 		}
 	}
 }
