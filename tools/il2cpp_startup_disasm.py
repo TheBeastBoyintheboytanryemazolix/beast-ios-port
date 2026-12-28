@@ -61,11 +61,10 @@ for cls in classes:
     if body is None:
         continue
     pattern = re.compile(
-        r"(?m)^\s*(?:public|private|protected|internal)[^\n]*?\b([A-Za-z_]\w*)\s*"
-        r"\([^;\n]*\)\s*\{\s*\}\s*\n\s*// RVA: 0x([0-9A-Fa-f]+)"
+        r"(?m)// RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n\\s*([^\\n]+?\\([^;\\n]*\\)\\s*\\{\\s*\\})"
     )
     for match in pattern.finditer(body):
-        entries.append((cls, match.group(1), int(match.group(2), 16)))
+        signature = match.group(2).split("(", 1)[0].strip()\n        method = signature.split()[-1]\n        entries.append((cls, method, int(match.group(1), 16)))
 
 # Deduplicate aliases and retain the most informative type/method label.
 unique = {}
