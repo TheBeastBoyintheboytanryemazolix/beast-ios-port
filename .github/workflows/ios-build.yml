@@ -10,6 +10,7 @@ on:
       - 'GangBeastsUnityProject/ExportedProject/**'
       - 'GangBeastsUnityProject/AuxiliaryFiles/**'
       - 'tools/normalize_il2cpp_sources.py'
+      - 'tools/repair_addressable_asset_guids.py'
 
 concurrency:
   group: gang-beasts-ios-${{ github.ref }}
@@ -52,6 +53,15 @@ jobs:
           test -f "$PROJECT/ProjectSettings/EditorBuildSettings.asset"
           test -d "$PROJECT/Assets/Plugins"
           echo "Verified Unity 2021.3.45f2 project at $PROJECT"
+
+      - name: Repair exported Addressables GUID references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/repair_addressable_asset_guids.py \
+            --project GangBeastsUnityProject/ExportedProject \
+            --apply \
+            --report build/addressable-guid-audit-report.txt
 
       - name: Normalize duplicate IL2CPP-exported C# declarations
         shell: bash
