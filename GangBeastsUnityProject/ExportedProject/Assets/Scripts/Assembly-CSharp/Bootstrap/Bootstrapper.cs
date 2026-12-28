@@ -70,7 +70,7 @@ namespace Bootstrap
 			return first;
 		}
 
-		private void Unbootstrap<T>(GameObject go) where T : MonoBehaviour
+		protected void Unbootstrap<T>(GameObject go) where T : MonoBehaviour
 		{
 			if (go == null) return;
 			T[] components = go.GetComponents<T>();
