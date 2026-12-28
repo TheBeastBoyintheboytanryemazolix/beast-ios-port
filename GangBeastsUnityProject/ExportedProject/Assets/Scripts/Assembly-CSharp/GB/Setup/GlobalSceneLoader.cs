@@ -467,54 +467,73 @@ namespace GB.Setup
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			Instance = null;
 		}
 
 		private void RegisterDeferredActivatorInternal(IDeferredActivator activator)
 		{
+			if (activator == null) return;
+			if (m_DefferedActivators == null) m_DefferedActivators = new List<IDeferredActivator>();
+			m_DefferedActivators.Add(activator);
 		}
 
 		private void RegisterAsyncResourceLoaderInternal(IAsyncResourceLoader loader)
 		{
+			if (loader == null) return;
+			if (m_AsyncResourceLoaders == null) m_AsyncResourceLoaders = new List<IAsyncResourceLoader>();
+			m_AsyncResourceLoaders.Add(loader);
 		}
 
 		private void RegisterPostAsyncLoadingActivatorInternal(IPostAsyncLoadingActivator activator)
 		{
+			if (activator == null) return;
+			if (m_PostAsyncLoadingActivators == null) m_PostAsyncLoadingActivators = new List<IPostAsyncLoadingActivator>();
+			m_PostAsyncLoadingActivators.Add(activator);
 		}
 
 		private void UnregisterDeferredActivatorInternal(IDeferredActivator activator)
 		{
+			if (m_DefferedActivators != null && activator != null) m_DefferedActivators.Remove(activator);
 		}
 
 		private void UnregisterAsyncResourceLoaderInternal(IAsyncResourceLoader loader)
 		{
+			if (m_AsyncResourceLoaders != null && loader != null) m_AsyncResourceLoaders.Remove(loader);
 		}
 
 		private void UnregisterPostAsyncLoadingActivatorInternal(IPostAsyncLoadingActivator activator)
 		{
+			if (m_PostAsyncLoadingActivators != null && activator != null) m_PostAsyncLoadingActivators.Remove(activator);
 		}
 
 		public static void RegisterDeferredActivator(IDeferredActivator activator)
 		{
+			if (Instance != null) Instance.RegisterDeferredActivatorInternal(activator);
 		}
 
 		public static void RegisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
+			if (Instance != null) Instance.RegisterAsyncResourceLoaderInternal(loader);
 		}
 
 		public static void RegisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
+			if (Instance != null) Instance.RegisterPostAsyncLoadingActivatorInternal(activator);
 		}
 
 		public static void UnregisterDeferredActivator(IDeferredActivator activator)
 		{
+			if (Instance != null) Instance.UnregisterDeferredActivatorInternal(activator);
 		}
 
 		public static void UnregisterAsyncResourceLoader(IAsyncResourceLoader loader)
 		{
+			if (Instance != null) Instance.UnregisterAsyncResourceLoaderInternal(loader);
 		}
 
 		public static void UnregisterPostAsyncLoadingActivator(IPostAsyncLoadingActivator activator)
 		{
+			if (Instance != null) Instance.UnregisterPostAsyncLoadingActivatorInternal(activator);
 		}
 
 		[IteratorStateMachine(typeof(_003CLoadGlobal_003Ed__48))]
