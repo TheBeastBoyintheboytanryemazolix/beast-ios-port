@@ -314,12 +314,12 @@ namespace Costumes
 
 		public IList<object> GetAssetKeys()
 		{
-			// Native GetAssetKeys returns the two costume database dependency keys
-			// followed by the preset database AssetReference.
+			// Native CostumePool.GetAssetKeys requests the two runtime labels
+			// consumed by CostumeDatabase and ActorCostume, plus the preset DB ref.
 			return new List<object>
 			{
-				"CostumeDatabase",
-				"CostumeBundleDatabase",
+				"Costume",
+				"CostumeItem",
 				CostumesAssetBundleLoader.CostumePresetDatabaseRef
 			};
 		}
