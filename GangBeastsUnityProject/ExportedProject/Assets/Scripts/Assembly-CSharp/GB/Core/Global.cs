@@ -178,6 +178,9 @@ namespace GB.Core
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			Initialised = false;
+			StartupSequenceComplete = false;
+			TimeSinceStartup = 0f;
 		}
 
 		private T FindGlobalComponent<T>(T current) where T : Component
@@ -250,6 +253,8 @@ namespace GB.Core
 
 		private void OnDestroy()
 		{
+			SceneManager.activeSceneChanged -= SceneManager_activeSceneChanged;
+			GlobalSceneLoader.UnregisterDeferredActivator(this);
 		}
 
 		public void BeginDeferredActivation()
@@ -263,8 +268,13 @@ namespace GB.Core
 			return true;
 		}
 
-		private void SceneManager_activeSceneChanged(Scene arg0, Scene arg1)
+		private void SceneManager_activeSceneChanged(Scene previousScene, Scene nextScene)
 		{
+			AudioResourceLoader audioLoader = GetComponentInChildren<AudioResourceLoader>(true);
+			if (audioLoader != null)
+			{
+				audioLoader.LevelChanged(previousScene, nextScene);
+			}
 		}
 
 		private void Update()
