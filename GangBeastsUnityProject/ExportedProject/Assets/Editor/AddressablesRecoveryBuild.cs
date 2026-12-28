@@ -369,6 +369,15 @@ namespace GangBeasts.CI
                 entry.SetLabel("Audio", true, true);
             }
 
+            string[] audioDatabaseGuids = AssetDatabase.FindAssets("t:AudioDatabase");
+            foreach (string guid in audioDatabaseGuids)
+            {
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null) entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                entry.address = "Core/Audio/AudioEvents.asset";
+                entry.SetLabel("Audio", true, true);
+            }
+
             string[] loadingArchiveGuids = AssetDatabase.FindAssets("t:LoadingScreenArchive");
             foreach (string guid in loadingArchiveGuids)
             {
