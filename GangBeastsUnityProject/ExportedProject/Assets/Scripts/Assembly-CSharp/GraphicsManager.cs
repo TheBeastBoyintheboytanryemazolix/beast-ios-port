@@ -82,9 +82,9 @@ public class GraphicsManager : MonoBehaviour, IDeferredActivator
 
 	private bool m_AppliedSettings;
 
-	public static GraphicsManager Instance => null;
+	public static GraphicsManager Instance => _instance != null ? _instance : FindObjectOfType<GraphicsManager>();
 
-	public IDataCache Resources => null;
+	public IDataCache Resources => _resources != null ? _resources.Cache : null;
 
 	public event Action<GraphicsSettings> GFXSettingsUpdate
 	{
@@ -99,28 +99,49 @@ public class GraphicsManager : MonoBehaviour, IDeferredActivator
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private static void ResetStatics()
 	{
+		_instance = null;
+	}
+
+	private void OnGraphicsResourcesLoaded()
+	{
+		if (_resources != null) _tracker = _resources.GetData<GraphicsTracker>("GraphicsTracker");
+		if (settings == null) LoadSettings();
 	}
 
 	private void Awake()
 	{
+		_instance = this;
+		if (_resources != null) _resources.LoadData(OnGraphicsResourcesLoaded);
+		GlobalSceneLoader.RegisterDeferredActivator(this);
 	}
 
 	public void BeginDeferredActivation()
 	{
+		LoadSettings();
 	}
 
 	public bool HasFinishedDeferredActivation()
 	{
-		return false;
+		// Native implementation returns true; settings must not stall boot.
+		return true;
 	}
 
 	private void OnDestroy()
 	{
+		GlobalSceneLoader.UnregisterDeferredActivator(this);
+		if (_instance == this) _instance = null;
+		if (_resources != null) _resources.Release();
 	}
 
 	private SavedSettings DefaultSettings()
 	{
-		return null;
+		return new SavedSettings
+		{
+			Fullscreen = Screen.fullScreen,
+			ScreenWidth = Screen.width,
+			ScreenHeight = Screen.height,
+			Graphics = GetSettingsDataForQuality(QualitySettings.GetQualityLevel())
+		};
 	}
 
 	private void SetupURPFields()
@@ -129,6 +150,12 @@ public class GraphicsManager : MonoBehaviour, IDeferredActivator
 
 	public void LoadSettings()
 	{
+		if (_tracker == null && _resources != null)
+		{
+			_tracker = _resources.GetData<GraphicsTracker>("GraphicsTracker");
+		}
+		if (settings == null) settings = DefaultSettings();
+		ApplySettings(settings);
 	}
 
 	public void PrepSaveSettings()
@@ -153,6 +180,22 @@ public class GraphicsManager : MonoBehaviour, IDeferredActivator
 
 	public void ApplySettings(SavedSettings newSettings)
 	{
+		if (newSettings == null) newSettings = DefaultSettings();
+		settings = newSettings;
+		if (settings == null) { m_AppliedSettings = true; return; }
+		if (settings.ScreenWidth > 0 && settings.ScreenHeight > 0)
+			Screen.SetResolution(settings.ScreenWidth, settings.ScreenHeight, settings.Fullscreen);
+		else Screen.fullScreen = settings.Fullscreen;
+		if (settings.Graphics != null)
+		{
+			QualitySettings.masterTextureLimit = Mathf.Clamp(2 - (int)settings.Graphics.TextureQuality, 0, 2);
+			QualitySettings.anisotropicFiltering = settings.Graphics.AnisotropicFiltering ? AnisotropicFiltering.Enable : AnisotropicFiltering.Disable;
+			QualitySettings.vSyncCount = settings.Graphics.VSync ? 1 : 0;
+			Application.targetFrameRate = settings.Graphics.FramerateCap > 0 ? settings.Graphics.FramerateCap : -1;
+		}
+		m_AppliedSettings = true;
+		Action<GraphicsSettings> callback = m_GFXSettingsUpdate;
+		if (callback != null) callback(settings.Graphics);
 	}
 
 	private static void SetURPField(FieldInfo field, object asset, object value)
@@ -161,6 +204,19 @@ public class GraphicsManager : MonoBehaviour, IDeferredActivator
 
 	public GraphicsSettings GetSettingsDataForQuality(int qualityValue)
 	{
-		return null;
+		if (_tracker == null && _resources != null) _tracker = _resources.GetData<GraphicsTracker>("GraphicsTracker");
+		if (_tracker == null || _tracker.Settings == null || _tracker.Settings.Count == 0) return null;
+		int index = Mathf.Clamp(qualityValue, 0, _tracker.Settings.Count - 1);
+		GraphicsQualityProfile profile = _tracker.Settings[index];
+		if (profile == null) return null;
+		switch (Application.platform)
+		{
+			case RuntimePlatform.OSXPlayer: return profile.Mac ?? profile.PC;
+			case RuntimePlatform.LinuxPlayer: return profile.Linux ?? profile.PC;
+			case RuntimePlatform.PS4: return profile.PS4 ?? profile.PC;
+			case RuntimePlatform.XboxOne: return profile.XboxOne ?? profile.PC;
+			case RuntimePlatform.Switch: return profile.Switch ?? profile.PC;
+			default: return profile.PC ?? profile.Mac ?? profile.Linux;
+		}
 	}
 }
