@@ -47,7 +47,11 @@ namespace GB.Core
 
 			internal virtual void Unload()
 			{
-				if (_loadHandle.IsValid())
+				if (Reference != null)
+				{
+					Reference.ReleaseAsset();
+				}
+				else if (_loadHandle.IsValid())
 				{
 					Addressables.Release(_loadHandle);
 				}
