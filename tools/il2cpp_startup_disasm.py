@@ -117,6 +117,14 @@ index_path = output_path.with_name("startup-method-index.txt")
 index_path.parent.mkdir(parents=True, exist_ok=True)
 index_path.write_text("\n".join(index_lines) + "\n", encoding="utf-8")
 
+range_lines = ["Exact IL2CPP method ranges (end address is exclusive)", ""]
+for cls, method, rva in entries:
+    following = next((value for value in all_rvas if value > rva), rva + 0x1000)
+    stop = max(rva + 4, following)
+    range_lines.append(f"0x{rva:08X} 0x{stop:08X}  {cls}.{method}")
+range_path = output_path.with_name("startup-method-ranges.txt")
+range_path.write_text("\n".join(range_lines) + "\n", encoding="utf-8")
+
 lines = [
     "Gang Beasts Android IL2CPP startup-path disassembly",
     f"Binary: {binary}",
