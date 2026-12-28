@@ -109,11 +109,9 @@ classes = [
 ]
 
 def class_body(name):
-    # Nested generated types are declared by their local identifier in dump.cs.
-    local_name = name.rsplit(".", 1)[-1]
     header = re.compile(
         r"(?m)^[ \t]*(?:(?:public|private|protected|internal|static|sealed|abstract|partial)\s+)*class\s+"
-        + re.escape(local_name) + r"(?=[\s:<])"
+        + re.escape(name) + r"(?=[\s:<])"
     )
     match = header.search(dump)
     if not match:
