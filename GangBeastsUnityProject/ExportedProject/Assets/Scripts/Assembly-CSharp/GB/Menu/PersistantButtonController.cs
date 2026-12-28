@@ -367,31 +367,66 @@ namespace GB.Menu
 
 		private void Awake()
 		{
+			GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 		}
 
 		public void BeginAsyncLoading()
 		{
+			if (_loadRoutine == null)
+			{
+				_hasErrors = false;
+				_loadRoutine = StartCoroutine(LoadConfigs());
+			}
 		}
 
 		public IList<object> GetAssetKeys()
 		{
-			return null;
+			return new List<object>
+			{
+				rightAlignedPrefabPath,
+				leftAlignedPrefabPath,
+				uiConfigPath
+			};
 		}
 
 		public bool HasFinishedAsyncLoading()
 		{
-			return false;
+			return _loadRoutine == null;
 		}
 
 		public bool HasErrors()
 		{
-			return false;
+			return _loadRoutine != null && _hasErrors;
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadConfigs_003Ed__34))]
 		private IEnumerator LoadConfigs()
 		{
-			return null;
+			_hasErrors = false;
+
+			var menuConfigTask = new LoadResourceTask<MenuInputConfig>(uiConfigPath, "MenuInputConfig");
+			var rightPrefabTask = new LoadResourceTask<GameObject>(rightAlignedPrefabPath, "RightAlignedButtonPrefab");
+			var leftPrefabTask = new LoadResourceTask<GameObject>(leftAlignedPrefabPath, "LeftAlignedButtonPrefab");
+
+			yield return menuConfigTask;
+			yield return rightPrefabTask;
+			yield return leftPrefabTask;
+
+			if (menuConfigTask.Status != AsyncOperationStatus.Succeeded ||
+				rightPrefabTask.Status != AsyncOperationStatus.Succeeded ||
+				leftPrefabTask.Status != AsyncOperationStatus.Succeeded)
+			{
+				_hasErrors = true;
+				Debug.LogError("Persistent button configuration failed to load. MenuConfig=" +
+					menuConfigTask.Status + ", right prefab=" + rightPrefabTask.Status +
+					", left prefab=" + leftPrefabTask.Status);
+				yield break;
+			}
+
+			tracker = menuConfigTask.Result;
+			rightAlignedPrefab = rightPrefabTask.Result;
+			leftAlignedPrefab = leftPrefabTask.Result;
+			if (buttons == null) buttons = new List<ElementContainer>();
+			_loadRoutine = null;
 		}
 
 		private void Start()
@@ -400,6 +435,10 @@ namespace GB.Menu
 
 		private void OnDestroy()
 		{
+			GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
+			if (rightAlignedPrefabPath != null) GB.Core.Resources.Release(rightAlignedPrefabPath);
+			if (leftAlignedPrefabPath != null) GB.Core.Resources.Release(leftAlignedPrefabPath);
+			if (uiConfigPath != null) GB.Core.Resources.Release(uiConfigPath);
 		}
 
 		private void Update()
