@@ -104,7 +104,7 @@ namespace GangBeasts.CI
                 throw new InvalidOperationException("Unity Addressables settings could not be created.");
             }
 
-            settings.BuildAddressablesWithPlayerBuild = true;
+            settings.BuildAddressablesWithPlayerBuild = AddressableAssetSettings.PlayerBuildOption.BuildWithPlayer;
             settings.BuildRemoteCatalog = false;
 
             AddressableAssetGroup defaultGroup = settings.DefaultGroup;
