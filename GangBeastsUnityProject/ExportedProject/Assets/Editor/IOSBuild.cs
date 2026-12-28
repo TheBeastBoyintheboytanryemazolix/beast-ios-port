@@ -49,16 +49,27 @@ namespace GangBeasts.CI
                 PlayerSettings.SetApiCompatibilityLevel(BuildTargetGroup.iOS, ApiCompatibilityLevel.NET_Standard);
                 PlayerSettings.SetManagedStrippingLevel(BuildTargetGroup.iOS, ManagedStrippingLevel.Minimal);
 
-                // This recovered Android PlayerSettings file enabled Dedicated Server
-                // optimizations. That mode is not appropriate for the iOS client.
-                PlayerSettings.dedicatedServerOptimizations = false;
+                // Dedicated Server optimizations is not exposed by PlayerSettings
+                // in Unity 2021.3. Use reflection so this build script remains
+                // compatible with the selected editor version.
+                var dedicatedServerProperty = typeof(PlayerSettings).GetProperty(
+                    "dedicatedServerOptimizations", BindingFlags.Public | BindingFlags.Static);
+                var dedicatedServerField = typeof(PlayerSettings).GetField(
+                    "dedicatedServerOptimizations", BindingFlags.Public | BindingFlags.Static);
+                if (dedicatedServerProperty != null && dedicatedServerProperty.CanWrite)
+                    dedicatedServerProperty.SetValue(null, false);
+                else if (dedicatedServerField != null && dedicatedServerField.FieldType == typeof(bool))
+                    dedicatedServerField.SetValue(null, false);
+                var dedicatedServerValue = dedicatedServerProperty != null
+                    ? dedicatedServerProperty.GetValue(null)
+                    : dedicatedServerField != null ? dedicatedServerField.GetValue(null) : null;
 
                 // Do not inject internal IL2CPP command-line switches here. Unity's
                 // SetAdditionalIl2CppArgs API is intended for C++ compiler arguments;
                 // overriding --entry-assembly-name bypasses Unity's assembly selection.
                 PlayerSettings.SetAdditionalIl2CppArgs(string.Empty);
                 Debug.Log("[GangBeasts CI] Dedicated Server optimizations: " +
-                          PlayerSettings.dedicatedServerOptimizations);
+                          (dedicatedServerValue == null ? "not exposed by Unity 2021.3; skipped" : dedicatedServerValue.ToString()));
                 Debug.Log("[GangBeasts CI] Additional IL2CPP arguments cleared: " +
                           string.IsNullOrEmpty(PlayerSettings.GetAdditionalIl2CppArgs()));
                 Debug.Log("[GangBeasts CI] PlayerSettings additional IL2CPP args: " +
