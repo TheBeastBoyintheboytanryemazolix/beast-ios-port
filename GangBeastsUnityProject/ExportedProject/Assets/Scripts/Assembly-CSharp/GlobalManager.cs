@@ -362,6 +362,7 @@ public class GlobalManager : MonoBehaviour
 		if (_executionQueue == null) _executionQueue = new Queue<Action>();
 		if (Actors == null) Actors = new List<Actor>();
 		if (_timeManager == null) _timeManager = GetComponent<TimeManager>();
+		if (playerPool == null) playerPool = GetComponent<PlayerPool>() ?? FindObjectOfType<PlayerPool>();
 		DontDestroyOnLoad(gameObject);
 		LoadPrefs();
 	}
@@ -429,11 +430,12 @@ public class GlobalManager : MonoBehaviour
 
 	private void SceneManager_sceneLoaded(Scene arg0, LoadSceneMode arg1)
 	{
-		if (arg0.name == "Menu" || arg0.name == "MainMenu")
+		bool menuScene = arg0.name == "Menu" || arg0.name == "MainMenu";
+		_canTimeForce = menuScene;
+		if (menuScene)
 		{
 			GameInProgress = false;
 			paused = false;
-			_canTimeForce = true;
 			Time.timeScale = 1f;
 		}
 	}
