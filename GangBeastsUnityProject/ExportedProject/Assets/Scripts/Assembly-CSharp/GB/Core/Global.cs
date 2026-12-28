@@ -135,7 +135,14 @@ namespace GB.Core
 
 		public GlobalCamera GlobalCam => _GlobalCam;
 
-		public PlatformManager Platform => _Platform;
+		public PlatformManager Platform
+		{
+			get
+			{
+				if (_Platform == null) _Platform = new PlatformManager();
+				return _Platform;
+			}
+		}
 
 		public DebugHandler Debug => _Debug;
 
@@ -206,12 +213,13 @@ namespace GB.Core
 			_UNetManager = FindGlobalComponent(_UNetManager);
 			_inputStorage = FindGlobalComponent(_inputStorage);
 			_GlobalCam = FindGlobalComponent(_GlobalCam);
-			_Platform = FindGlobalComponent(_Platform);
 			_Debug = FindGlobalComponent(_Debug);
 
 			Graphics = FindGlobalComponent(Graphics);
 			Costumes = FindGlobalComponent(Costumes);
 			ThreadHandler = FindGlobalComponent(ThreadHandler);
+			EntitlementMenuOverlay = FindGlobalComponent(EntitlementMenuOverlay);
+			BoundUIParent = FindGlobalComponent(BoundUIParent);
 			UIManager = FindGlobalComponent(UIManager);
 			LevelLoadSystem = FindGlobalComponent(LevelLoadSystem);
 			ActorDeathAudioHandler = FindGlobalComponent(ActorDeathAudioHandler);
@@ -235,12 +243,6 @@ namespace GB.Core
 				Transform uiCameraTransform = transform.Find("UIAdditionalCamera");
 				if (uiCameraTransform != null) uiCamera = uiCameraTransform.GetComponent<Camera>();
 				if (uiCamera == null) uiCamera = GetComponentInChildren<Camera>(true);
-			}
-
-			if (BoundUIParent == null)
-			{
-				Transform bound = transform.Find("UI/BoundUIParent");
-				if (bound != null) BoundUIParent = bound as RectTransform;
 			}
 
 			DontDestroyOnLoad(gameObject);
