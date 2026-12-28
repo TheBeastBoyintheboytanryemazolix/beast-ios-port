@@ -276,10 +276,26 @@ namespace GB.Core.Loading
 			}
 		}
 
-		[IteratorStateMachine(typeof(_003CDownloadScenes_003Ed__49))]
 		public IEnumerator DownloadScenes(AssetsDownloader downloader, LoadingBar loadBar, int startLoad, int endLoad)
 		{
-			return null;
+			if (downloader == null || _sceneList == null)
+			{
+				yield break;
+			}
+
+			downloader.LoadingBar = loadBar;
+			downloader.Reset();
+
+			for (int i = 0; i < _sceneList.Count; i++)
+			{
+				AssetReference reference = _sceneList[i];
+				if (reference != null)
+				{
+					downloader.Assets.Add(reference);
+				}
+			}
+
+			yield return downloader.Download(startLoad, endLoad);
 		}
 
 		public void BeginAsyncLoading()
