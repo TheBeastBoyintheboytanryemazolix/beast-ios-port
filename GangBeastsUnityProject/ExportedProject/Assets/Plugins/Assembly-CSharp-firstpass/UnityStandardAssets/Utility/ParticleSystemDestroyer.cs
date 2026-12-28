@@ -130,9 +130,6 @@ namespace UnityStandardAssets.Utility
 		private float m_MaxLifetime;
 
 		private bool m_EarlyStop;
-
-		[IteratorStateMachine(typeof(_003CStart_003Ed__4))]
-		[IteratorStateMachine(typeof(_003CStart_003Ed__5))]
 		private IEnumerator Start()
 		{
 			return null;
