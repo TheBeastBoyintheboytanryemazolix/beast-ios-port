@@ -1,4 +1,5 @@
 using GB.Data.Loading;
+using GB.Core;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
