@@ -29,7 +29,7 @@ public class ExportStartupDecomp extends ghidra.app.script.GhidraScript {
             "GBConfigResourceLoader.", "GBConfigLoader.",
             "PlatformBootstrapper.", "NetworkBootstrapper.",
             "DeviceBootstrapper.", "CameraBootstrapper.",
-            "HostBootstrapper.", "CoreNetBootstrapper."
+            "HostBootstrapper.", "CoreNetBootstrapper.", "SaveLoad.", "SaveDatabase.", "CostumeSaveLoad.", "SystemSaveLoad.", "BasePlatformManager.", "NonePlatformManager.", "PlatformManager.", "LobbyManager.", "GB.Platform.PlatformManager.", "GB.Platform.LobbyManager."
         };
         for (String key : keys) {
             if (name.contains(key)) return true;
