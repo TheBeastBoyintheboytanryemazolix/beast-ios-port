@@ -9,6 +9,7 @@ using UnityEngine.UI;
 using Costumes;
 using GB.Setup;
 using GB.Core.Bootstrappers;
+using CS.CorePlatform;
 
 public class StartupLoader : MonoBehaviour
 {
