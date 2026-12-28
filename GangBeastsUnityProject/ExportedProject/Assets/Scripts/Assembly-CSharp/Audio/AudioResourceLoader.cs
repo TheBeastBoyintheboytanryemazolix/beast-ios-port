@@ -219,7 +219,7 @@ namespace Audio
 			}
 			else
 			{
-				Debug.LogError("AudioResourceLoader could not load " + AUDIO_JUKEBOX_ADDRESS + ". Status: " + jukeboxTask.Status);
+				UnityEngine.Debug.LogError("AudioResourceLoader could not load " + AUDIO_JUKEBOX_ADDRESS + ". Status: " + jukeboxTask.Status);
 			}
 
 			if (audioConfigTask.Status == AsyncOperationStatus.Succeeded && audioConfigTask.Result != null)
@@ -232,7 +232,7 @@ namespace Audio
 			}
 			else
 			{
-				Debug.LogError("AudioResourceLoader could not load " + AUDIO_CONFIG_ADDRESS + ". Status: " + audioConfigTask.Status);
+				UnityEngine.Debug.LogError("AudioResourceLoader could not load " + AUDIO_CONFIG_ADDRESS + ". Status: " + audioConfigTask.Status);
 			}
 
 			LevelChanged();
