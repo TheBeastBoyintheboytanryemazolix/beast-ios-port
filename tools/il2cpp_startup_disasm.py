@@ -13,6 +13,9 @@ dump = dump_path.read_text(encoding="utf-8", errors="replace")
 
 classes = [
     "GlobalSceneLoader",
+    "Global",
+    "GlobalCamera",
+    "DontDestroyOnLoad",
     "GlobalSceneLoader.<>c",
     "GlobalSceneLoader.<Start>d__55",
     "GlobalSceneLoader._003CStart_003Ed__55",
