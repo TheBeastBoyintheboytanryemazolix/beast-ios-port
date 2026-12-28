@@ -23,6 +23,8 @@ namespace GB.Core.Bootstrappers
 
 		private static bool _dataSetup;
 
+		public static bool IsReady => _dataSetup;
+
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
@@ -177,6 +179,11 @@ namespace GB.Core.Bootstrappers
 			{
 				platformCarrier = new GameObject("NonePlatformManager");
 				newplatform = platformCarrier.AddComponent<NonePlatformManager>();
+			}
+			if (newplatform != null)
+			{
+				newplatform.enabled = true;
+				newplatform.PassEntitlement();
 			}
 		}
 
