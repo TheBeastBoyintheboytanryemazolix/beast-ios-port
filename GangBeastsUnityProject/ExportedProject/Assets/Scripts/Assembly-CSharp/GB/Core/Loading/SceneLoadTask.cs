@@ -158,6 +158,12 @@ namespace GB.Core.Loading
 			try
 			{
 				_sceneLoading = Addressables.LoadSceneAsync(sceneRef, _loadMode, _activateOnLoad, _priority);
+				if (!_sceneLoading.IsValid())
+				{
+					_status = AsyncOperationStatus.Failed;
+					_onComplete?.Invoke(this);
+					return;
+				}
 				_sceneLoading.Completed += OnSceneLoadCompleted;
 			}
 			catch (Exception exception)
