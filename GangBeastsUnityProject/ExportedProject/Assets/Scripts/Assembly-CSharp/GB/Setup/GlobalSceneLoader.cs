@@ -34,11 +34,11 @@ namespace GB.Setup
 
 			public LogoSplash(Texture2D _logo, float _fadeIn, float _fadeOut, float _show, float _fadeScale)
 			{
-				fadeInTime = 0f;
-				logoImage = null;
-				showTime = 0f;
-				fadeOutTime = 0f;
-				fadeScale = 0f;
+				fadeInTime = _fadeIn;
+				logoImage = _logo;
+				showTime = _show;
+				fadeOutTime = _fadeOut;
+				fadeScale = _fadeScale;
 			}
 		}
 
