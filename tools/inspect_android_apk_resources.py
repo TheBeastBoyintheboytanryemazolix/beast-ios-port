@@ -13,9 +13,9 @@ import re
 import zipfile
 from pathlib import Path
 
-CATALOG_NAMES = re.compile(r"(^|/)(catalog\\.(json|hash)|settings\\.json|addressables_content_state\\.bin)$", re.I)
+CATALOG_NAMES = re.compile(r"(^|/)(catalog\.(json|hash)|settings\.json|addressables_content_state\.bin)$", re.I)
 ADDRESSABLE_PATH = re.compile(r"(^|/)(aa|addressables)(/|$)", re.I)
-UNITY_DATA = re.compile(r"(^|/)(globalgamemanagers|globalgamemanagers\\.assets|resources\\.assets|boot\\.config|data\\.unity3d)$", re.I)
+UNITY_DATA = re.compile(r"(^|/)(globalgamemanagers|globalgamemanagers\.assets|resources\.assets|boot\.config|data\.unity3d)$", re.I)
 
 
 def main() -> int:
