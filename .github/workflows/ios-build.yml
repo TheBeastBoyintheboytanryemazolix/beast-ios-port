@@ -48,6 +48,61 @@ jobs:
           test -d "$PROJECT/Assets/Plugins"
           echo "Verified Unity 2021.3.45f2 project at $PROJECT"
 
+      - name: Validate recovered IL2CPP analysis inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import struct
+
+          root = Path("GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP")
+          native = root / "libil2cpp.so"
+          metadata = root / "global-metadata.dat"
+          for path in (native, metadata):
+              if not path.is_file():
+                  raise SystemExit(f"Required recovered IL2CPP input is missing: {path}")
+
+          elf = native.read_bytes()[:20]
+          if len(elf) != 20 or elf[:4] != b"\\x7fELF":
+              raise SystemExit(f"{native} is not an ELF shared object")
+          elf_class, elf_data = elf[4], elf[5]
+          machine = struct.unpack_from("<H", elf, 18)[0] if elf_data == 1 else None
+          if elf_class != 2 or elf_data != 1 or machine != 183:
+              raise SystemExit(
+                  f"Unexpected libil2cpp.so target: ELF class={elf_class}, "
+                  f"endianness={elf_data}, machine={machine}; expected 64-bit little-endian AArch64"
+              )
+
+          header = metadata.read_bytes()[:8]
+          if len(header) != 8:
+              raise SystemExit(f"{metadata} is too short to contain an IL2CPP metadata header")
+          magic, version = struct.unpack("<II", header)
+          if magic != 0xFAB11BAF:
+              raise SystemExit(f"Invalid IL2CPP metadata magic: 0x{magic:08x}")
+          if version != 31:
+              raise SystemExit(f"Unexpected IL2CPP metadata version {version}; expected 31")
+
+          digest = hashlib.sha256(native.read_bytes()).hexdigest()
+          print(f"Validated Android IL2CPP analysis input: {native}")
+          print(f"ELF: 64-bit little-endian AArch64; size={native.stat().st_size} bytes")
+          print(f"SHA-256: {digest}")
+          print(f"Validated metadata: {metadata}; version={version}; size={metadata.stat().st_size} bytes")
+          print("Note: the Android ELF is analysis input only; it is not linked into the iOS player.")
+          PY
+          mkdir -p build/il2cpp-analysis
+          sha256sum GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/global-metadata.dat > build/il2cpp-analysis/SHA256SUMS
+
+      - name: Upload IL2CPP analysis input manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: GangBeasts-IL2CPP-Analysis-Manifest
+          path: build/il2cpp-analysis/SHA256SUMS
+          if-no-files-found: warn
+          retention-days: 7
+
       - name: Seed recovered iOS PlayerSettings
         shell: bash
         run: |
