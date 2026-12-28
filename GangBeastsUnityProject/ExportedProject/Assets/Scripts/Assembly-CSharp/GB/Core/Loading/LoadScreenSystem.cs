@@ -176,11 +176,11 @@ namespace GB.Core.Loading
 		[CompilerGenerated]
 		private static Action m_OnLoadingScreenHidden;
 
-		public bool LoadScreenActive => false;
+		public bool LoadScreenActive => loadScreenActive;
 
-		public bool Ocultandose => false;
+		public bool Ocultandose => HideFadeActive;
 
-		public LoadScreenDisplayHandler LoadingScreen => null;
+		public LoadScreenDisplayHandler LoadingScreen => _displayHandlerRef;
 
 		public static event Action PreLoadingScreenShown
 		{
@@ -221,37 +221,58 @@ namespace GB.Core.Loading
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			m_PreLoadingScreenShown = null;
+			m_OnLoadingScreenShown = null;
+			m_OnLoadingScreenHidden = null;
 		}
 
 		private void Awake()
 		{
+			_showPrepPipePrimedActions = new List<IEnumerator>();
+			_displayHandlerRef = GetComponentInChildren<LoadScreenDisplayHandler>(true);
+			GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 		}
 
 		public void BeginAsyncLoading()
 		{
+			if (_displayHandlerRef != null && !_displayHandlerRef.HasLoadedConfig())
+			{
+				_displayHandlerRef.LoadConfig();
+			}
 		}
 
 		public IList<object> GetAssetKeys()
 		{
-			return null;
+			var keys = new List<object> { LOADING_ADDRESSABLE_LABEL };
+			if (_displayHandlerRef != null && _displayHandlerRef.LoadingScreenArchiveRef != null)
+			{
+				keys.Add(_displayHandlerRef.LoadingScreenArchiveRef);
+			}
+			return keys;
 		}
 
 		public bool HasFinishedAsyncLoading()
 		{
-			return false;
+			return _displayHandlerRef != null && !_displayHandlerRef.IsLoading;
 		}
 
 		public bool HasErrors()
 		{
-			return false;
+			return _displayHandlerRef != null && !_displayHandlerRef.IsLoading && !_displayHandlerRef.HasLoadedConfig();
 		}
 
 		private void Start()
 		{
+			if (_displayHandlerRef == null)
+			{
+				_displayHandlerRef = GetComponentInChildren<LoadScreenDisplayHandler>(true);
+			}
+			if (_showPrepPipePrimedActions == null) _showPrepPipePrimedActions = new List<IEnumerator>();
 		}
 
 		private void OnDestroy()
 		{
+			GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
 		}
 
 		public void RepositionImage()
