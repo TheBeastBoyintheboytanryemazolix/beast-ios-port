@@ -3,7 +3,7 @@ name: Validate reconstructed Gang Beasts startup code
 on:
   push:
     branches:
-      - reverse-engineering/addressable-cache
+      - main
     paths:
       - 'GangBeastsUnityProject/ExportedProject/Assets/Scripts/**'
       - '.github/workflows/validate-reconstruction.yml'
