@@ -383,6 +383,14 @@ namespace GB.Core
 		{
 			data = null;
 			AssetReference reference = GetRef(key);
+			if (reference == null)
+			{
+				Global global = Global.Instance;
+				if (global != null && global.Resources != null)
+				{
+					reference = global.Resources[key];
+				}
+			}
 			return LoadLoadedAsset(reference, key, out data, onLoaded);
 		}
 
@@ -396,6 +404,14 @@ namespace GB.Core
 			if (item == null)
 			{
 				AssetReference reference = GetRef(key);
+				if (reference == null)
+				{
+					Global global = Global.Instance;
+					if (global != null && global.Resources != null)
+					{
+						reference = global.Resources[key];
+					}
+				}
 				item = reference != null ? (LoadItem)new LoadObject<T>(reference) : new LoadAddress<T>(key);
 				item.Key = key;
 				Items.Add(item);
