@@ -182,7 +182,7 @@ namespace GB.Core
 		}
 
 		private static int _loading;
-		private static List<LoadItem> _assetList;
+		private static List<LoadItem> _assetList = new List<LoadItem>();
 
 		public static IReadOnlyList<LoadItem> DebugRawAssets => _assetList;
 
