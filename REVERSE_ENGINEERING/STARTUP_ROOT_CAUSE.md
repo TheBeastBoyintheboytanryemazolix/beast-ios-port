@@ -90,3 +90,14 @@ The native field layout confirms:
 - completion callback at `0x48`.
 
 Native `ResourceCache.LoadData` prevents duplicate requests, starts loading its configured `_assetsCache` reference, stores the resulting cache/progress operation, and completes the callback only after the load path resolves. `ResourceLoader.Awake` invokes this load when its configured ResourceCache is neither already loading nor already complete. The `ResourceLoader` indexed/keyed accessors trigger `ResourceCache.LoadData` if the cache has not yet resolved, then forward the request to the resolved `IDataCache`.
+
+
+## Work completed on `reverse-engineering/addressable-cache`
+
+`GB/Data/Loading/ResourceLoader.cs` has been reconstructed from the native behavior:
+- Its cache and indexers delegate to the configured `ResourceCache`.
+- `Awake` starts loading only when the resource exists, is idle, and its status is `AsyncOperationStatus.None`.
+- `OnDestroy` releases the configured resource.
+- Both `GetData` overloads delegate to the configured resource cache.
+
+This is a narrow reconstruction, not a startup fix by itself: `ResourceCache`, `AddressableDataCache`, and the global startup chain still need their implementations. The change is isolated on this branch and has not yet been Unity-compiled or device-tested.
