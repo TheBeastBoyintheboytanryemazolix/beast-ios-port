@@ -40,7 +40,7 @@ jobs:
         with:
           name: GangBeasts-Recovered-Asset-Inspection
           path: |
-            \${{ runner.temp }}/recovered-asset-inspection/
-            \${{ runner.temp }}/archive-head.txt
+            ${{ runner.temp }}/recovered-asset-inspection/
+            ${{ runner.temp }}/archive-head.txt
           if-no-files-found: error
           retention-days: 14

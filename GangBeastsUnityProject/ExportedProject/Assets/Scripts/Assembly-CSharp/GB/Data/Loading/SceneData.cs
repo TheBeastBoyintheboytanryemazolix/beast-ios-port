@@ -39,10 +39,10 @@ namespace GB.Data.Loading
 		public AssetReference SceneRef => _sceneRef;
 		public SpawnList SpawnList => _spawnList;
 		public SpawnPatternCarrier SpawnPattern => _spawnPattern;
-		public bool IsDone => _loaded;
-		public AsyncOperationStatus Status => !_loaded
+		public bool IsDone => !_loading;
+		public AsyncOperationStatus Status => _loading || _spawnList == null
 			? AsyncOperationStatus.None
-			: (HasLoadErrors() ? AsyncOperationStatus.Failed : AsyncOperationStatus.Succeeded);
+			: (_overrideLoad != null ? _overrideLoad.Status : AsyncOperationStatus.Succeeded);
 
 		public void LoadData(Action OnComplete = null)
 		{
@@ -90,6 +90,9 @@ namespace GB.Data.Loading
 
 		private void OnInternalLoad()
 		{
+			if (_overrideLoad != null && !_overrideLoad.IsDone) return;
+			if (_loaded) return;
+
 			// Native SceneData registers the scene's network prefab dependencies
 			// before completing the load. These are registrations, not child
 			// Addressables loads: SpawnList.LoadData is intentionally a no-op.
@@ -100,7 +103,6 @@ namespace GB.Data.Loading
 			if (_kingOfTheHillData != null) _kingOfTheHillData.Register();
 			if (_captureTheFlagData != null) _captureTheFlagData.Register();
 
-			_loading = false;
 			_loaded = true;
 
 			Action callback = _onCompleted;
@@ -108,15 +110,17 @@ namespace GB.Data.Loading
 			if (callback != null) callback();
 		}
 
-		private bool HasLoadErrors()
-		{
-			return _overrideLoad != null && _overrideLoad.Status == AsyncOperationStatus.Failed;
-		}
-
 		public float PercentComplete()
 		{
-			if (_loaded) return 1f;
-			return _overrideLoad != null ? _overrideLoad.PercentComplete() : 0f;
+			float completed = _spawnList != null ? 1f : 0f;
+			float total = _spawnList != null ? 1f : 0f;
+			if (_overrideLoad != null)
+			{
+				completed += _overrideLoad.PercentComplete();
+				total += 1f;
+			}
+			if (total <= 0f) return _loaded ? 1f : 0f;
+			return completed / total;
 		}
 
 		public void Unload()
@@ -139,7 +143,7 @@ namespace GB.Data.Loading
 
 		public bool Loading()
 		{
-			return _loading;
+			return !_loaded;
 		}
 	}
 }

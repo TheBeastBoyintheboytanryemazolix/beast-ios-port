@@ -24,6 +24,14 @@ TARGET_GUIDS = {
 }
 TEXT_SUFFIXES = {".asset", ".meta", ".prefab", ".unity", ".mat", ".controller", ".anim", ".json", ".yaml", ".yml", ".txt"}
 NAME_RE = re.compile(r"(wavedata|rumbledata|footballdata|capturetheflagdata|kingofthehilldata|spawnlist|scenedata|costumepresetdatabase|costumedatabase|costumebundledatabase|gamemodesetupconfiguration|gbconfig)", re.I)
+SCRIPTABLE_CLASSES = {
+    "SceneData", "SpawnList", "WavesData", "RumbleData", "FootballData",
+    "CaptureTheFlagData", "KingOfTheHillData", "SpawnPatternCarrier",
+    "SceneAudioConfig", "CostumeDatabase", "CostumeBundleDatabase",
+    "CostumePresetDatabase", "GameModeSetupConfiguration", "GBConfig",
+    "DataList", "BeastList", "SceneList",
+}
+SCRIPT_GUID_RE = re.compile(r"(?im)m_Script:\s*\{fileID:\s*11500000,\s*guid:\s*([0-9a-f]{32})")
 
 def main() -> int:
     ap = argparse.ArgumentParser()
@@ -42,6 +50,22 @@ def main() -> int:
         named_hits = []
         guid_hits = {g: [] for g in TARGET_GUIDS}
         total_uncompressed = sum(i.file_size for i in infos)
+        script_guid_to_class = {}
+        for info in infos:
+            if not info.filename.lower().endswith(".cs.meta"):
+                continue
+            class_name = Path(info.filename[:-9]).name
+            if class_name not in SCRIPTABLE_CLASSES:
+                continue
+            try:
+                meta_text = zf.read(info).decode("utf-8", errors="ignore")
+            except Exception:
+                continue
+            meta_match = GUID_RE.search(meta_text)
+            if meta_match:
+                script_guid_to_class[meta_match.group(1).lower()] = class_name
+
+        scriptable_object_candidates = []
 
         for info in infos:
             lower = info.filename.lower()
@@ -59,6 +83,14 @@ def main() -> int:
                 m = GUID_RE.search(text)
                 if m:
                     guid_to_meta[m.group(1).lower()] = info.filename
+            script_match = SCRIPT_GUID_RE.search(text)
+            if script_match:
+                class_name = script_guid_to_class.get(script_match.group(1).lower())
+                if class_name:
+                    scriptable_object_candidates.append({"path": info.filename, "class": class_name, "size": info.file_size})
+                    selected_paths.add(info.filename)
+                    if info.filename + ".meta" in by_name:
+                        selected_paths.add(info.filename + ".meta")
             found = {m.group(1).lower() for m in GUID_ANY_RE.finditer(text)}
             matched = sorted(found.intersection(TARGET_GUIDS))
             if matched:
@@ -67,6 +99,22 @@ def main() -> int:
                     guid_hits[guid].append(info.filename)
 
         selected_paths = set()
+        folder_tokens = (
+            "/Assets/MonoBehaviour/",
+            "/Assets/Costumes/BundleAssets/ScriptableObjects/",
+            "/Assets/Costumes/BundleAssets/Materials/",
+            "/Assets/AddressableAssetsData/",
+        )
+        folder_suffixes = {".asset", ".meta", ".mat", ".json", ".txt", ".yaml", ".yml"}
+        for info in infos:
+            normalized = "/" + info.filename.replace("\\", "/")
+            if any(token in normalized for token in folder_tokens):
+                if Path(info.filename.lower()).suffix in folder_suffixes:
+                    selected_paths.add(info.filename)
+                    if not info.filename.lower().endswith(".meta") and info.filename + ".meta" in by_name:
+                        selected_paths.add(info.filename + ".meta")
+            if info.filename.lower().endswith("/projectsettings/projectversion.txt"):
+                selected_paths.add(info.filename)
         for guid, meta_path in guid_to_meta.items():
             if guid in TARGET_GUIDS:
                 selected_paths.add(meta_path)
@@ -95,6 +143,7 @@ def main() -> int:
             "guid_to_meta": {g: guid_to_meta.get(g) for g in TARGET_GUIDS},
             "guid_references": {g: {"meaning": meaning, "found_in": guid_hits[g]} for g, meaning in TARGET_GUIDS.items()},
             "named_asset_candidates": named_hits,
+            "scriptable_object_candidates": scriptable_object_candidates,
             "text_reference_hits": text_hits,
             "selected_files": extracted,
         }
@@ -111,6 +160,7 @@ def main() -> int:
             "selected_count": len(extracted),
             "guid_to_meta": report["guid_to_meta"],
             "named_asset_candidates": named_hits[:80],
+            "scriptable_object_candidates": scriptable_object_candidates[:120],
         }, indent=2))
     return 0
 
