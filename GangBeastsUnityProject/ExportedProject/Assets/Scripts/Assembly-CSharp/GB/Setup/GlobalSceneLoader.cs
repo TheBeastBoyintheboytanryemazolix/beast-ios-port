@@ -648,10 +648,108 @@ namespace GB.Setup
 			if (_loadBar != null) _loadBar.UpdateLoad(100);
 		}
 
-		[IteratorStateMachine(typeof(_003CLoadAsyncResources_003Ed__49))]
 		private IEnumerator LoadAsyncResources()
 		{
-			return null;
+			if (_downloader == null)
+			{
+				_downloader = ScriptableObject.CreateInstance<AssetsDownloader>();
+			}
+			_downloader.LoadingBar = _loadBar;
+			_downloader.Reset();
+
+			// Async loaders expose their Addressables keys before they start.
+			if (m_AsyncResourceLoaders != null)
+			{
+				for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+				{
+					IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
+					if (loader == null) continue;
+
+					IList<object> keys = loader.GetAssetKeys();
+					if (keys == null) continue;
+					for (int k = 0; k < keys.Count; k++)
+					{
+						if (keys[k] != null) _downloader.Assets.Add(keys[k]);
+					}
+				}
+			}
+
+			yield return _downloader.Download(10, 20);
+
+			if (m_AsyncResourceLoaders != null)
+			{
+				for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+				{
+					IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
+					if (loader != null) loader.BeginAsyncLoading();
+				}
+			}
+
+			while (IsWaitingOnAsyncResourceLoading() || IsBlocked())
+			{
+				yield return null;
+			}
+
+			if (m_AsyncResourceLoaders != null)
+			{
+				for (int i = 0; i < m_AsyncResourceLoaders.Count; i++)
+				{
+					IAsyncResourceLoader loader = m_AsyncResourceLoaders[i];
+					if (loader != null && loader.HasErrors()) _needsToReload = true;
+				}
+			}
+
+			if (m_PostAsyncLoadingActivators != null)
+			{
+				for (int i = 0; i < m_PostAsyncLoadingActivators.Count; i++)
+				{
+					IPostAsyncLoadingActivator activator = m_PostAsyncLoadingActivators[i];
+					if (activator != null) activator.BeginPostAsyncLoadingActivation();
+				}
+
+				bool waiting;
+				do
+				{
+					waiting = false;
+					for (int i = 0; i < m_PostAsyncLoadingActivators.Count; i++)
+					{
+						IPostAsyncLoadingActivator activator = m_PostAsyncLoadingActivators[i];
+						if (activator != null && !activator.HasFinishedPostAsyncLoadingActivation())
+						{
+							waiting = true;
+							break;
+						}
+					}
+					if (waiting) yield return null;
+				}
+				while (waiting);
+			}
+
+			if (m_DefferedActivators != null)
+			{
+				for (int i = 0; i < m_DefferedActivators.Count; i++)
+				{
+					IDeferredActivator activator = m_DefferedActivators[i];
+					if (activator != null) activator.BeginDeferredActivation();
+				}
+
+				bool waiting;
+				do
+				{
+					waiting = false;
+					for (int i = 0; i < m_DefferedActivators.Count; i++)
+					{
+						IDeferredActivator activator = m_DefferedActivators[i];
+						if (activator != null && !activator.HasFinishedDeferredActivation())
+						{
+							waiting = true;
+							break;
+						}
+					}
+					if (waiting) yield return null;
+				}
+				while (waiting);
+			}
 		}
 
 		[IteratorStateMachine(typeof(_003CLoadMenu_003Ed__50))]
