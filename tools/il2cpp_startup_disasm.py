@@ -155,7 +155,10 @@ def class_body(name):
                 return dump[start + 1:pos]
     return None
 
-all_rvas = sorted({int(value, 16) for value in re.findall(r"// RVA: 0x([0-9A-Fa-f]+)", dump)})
+all_rvas = sorted({
+    int(value, 16)
+    for value in re.findall(r"(?:// RVA:|\\|-RVA:) 0x([0-9A-Fa-f]+)", dump)
+})
 entries = []
 missing_classes = []
 for cls in classes:
@@ -169,6 +172,20 @@ for cls in classes:
             continue
         method = signature.split("(", 1)[0].split()[-1]
         entries.append((cls, method, int(match.group(1), 16)))
+
+# IL2CPP generic sharing stores concrete native instantiations in
+# GenericInstMethod blocks rather than ordinary // RVA declarations.
+generic_pattern = re.compile(
+    r"(?m)^\\s*\\|-RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n\\s*\\|-([^\\n]+)"
+)
+for match in generic_pattern.finditer(dump):
+    rva = int(match.group(1), 16)
+    name = match.group(2).strip()
+    if name.startswith("LoadResourceTask<object>."):
+        entries.append(("LoadResourceTask<object>", name.split(".", 1)[1], rva))
+    elif name == "Resources.Load<object>" and rva in (0x1473E08, 0x14740A8):
+        signature = "string-key" if rva == 0x1473E08 else "asset-reference"
+        entries.append(("GB.Core.Resources", "Load<object>_" + signature, rva))
 
 unique = {}
 for cls, method, rva in entries:
