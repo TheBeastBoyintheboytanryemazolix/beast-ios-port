@@ -227,7 +227,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for dir in GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/Managed GangBeastsUnityProject/ExportedProject/GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/ManagedStripped; do
+          for dir in GangBeastsUnityProject/ExportedProject/Library/Bee/PlayerScriptAssemblies GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/Managed GangBeastsUnityProject/ExportedProject/Library/Bee/artifacts/iOS/ManagedStripped; do
             echo "=== $dir ==="
             if [ -d "$dir" ]; then
               find "$dir" -maxdepth 1 -type f -name '*.dll' -printf '%s %p\n' | sort -n | head -n 60
