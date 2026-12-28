@@ -296,7 +296,15 @@ namespace GB.Core.Loading
 			{
 				return false;
 			}
-			return _defaultSceneData == null || _defaultSceneData.IsDone;
+			if (_sceneList == null)
+			{
+				return true;
+			}
+			if (_defaultSceneRef == null)
+			{
+				return true;
+			}
+			return _defaultSceneData != null && _defaultSceneData.IsDone;
 		}
 
 		public bool HasErrors()
@@ -309,8 +317,7 @@ namespace GB.Core.Loading
 			{
 				return true;
 			}
-			return _defaultSceneRef != null &&
-				(_defaultSceneData == null || _defaultSceneData.Status == AsyncOperationStatus.Failed);
+			return _defaultSceneRef != null && _defaultSceneData == null;
 		}
 	}
 }
