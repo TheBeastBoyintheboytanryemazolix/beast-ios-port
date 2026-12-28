@@ -8,6 +8,7 @@ on:
     paths:
       - 'GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/**'
       - '.github/workflows/il2cpp-analysis.yml'
+      - 'tools/il2cpp_startup_disasm.py'
 
 permissions:
   contents: read
@@ -69,6 +70,19 @@ jobs:
           test -s analysis-output/il2cpp.h
           echo "IL2CPP analysis completed. Generated files:"
           find analysis-output -maxdepth 2 -type f -printf '%s %p\n' | sort -n
+
+      - name: Disassemble startup and platform initialization methods
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y binutils-aarch64-linux-gnu
+          python3 tools/il2cpp_startup_disasm.py \\
+            GangBeastsUnityProject/AuxiliaryFiles/GameAssemblies/IL2CPP/libil2cpp.so \\
+            analysis-output/dump.cs \\
+            analysis-output/startup-disassembly.txt
+          test -s analysis-output/startup-disassembly.txt
+          sed -n '1,100p' analysis-output/startup-disassembly.txt
 
       - name: Upload IL2CPP analysis outputs
         if: always()
