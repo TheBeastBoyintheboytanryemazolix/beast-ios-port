@@ -1,4 +1,6 @@
 using System.Runtime.CompilerServices;
+using Audio;
+using GB.Data.Audio;
 using CoreNet;
 using CoreNet.Model;
 using CoreNet.Threading;
@@ -91,15 +93,6 @@ namespace GB.Core
 		private PlatformManager _Platform;
 
 		private DebugHandler _Debug;
-
-		[CompilerGenerated]
-		private Handler m_OnResetNetworkManager;
-
-		[CompilerGenerated]
-		private Handler m_OnResetScene;
-
-		[CompilerGenerated]
-		private SceneHandler m_OnChangeScene;
 
 		[CompilerGenerated]
 		private Handler m_OnResetNetworkManager;
