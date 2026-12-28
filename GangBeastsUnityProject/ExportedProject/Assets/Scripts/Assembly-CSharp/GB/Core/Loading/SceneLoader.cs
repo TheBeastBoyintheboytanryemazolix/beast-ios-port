@@ -148,54 +148,58 @@ namespace GB.Core.Loading
 
 		private bool _isDefaultSceneLoading;
 
-		public string CurrentScene => null;
+		public string CurrentScene => _currentScene;
 
-		public string CurrentKey => null;
+		public string CurrentKey => _currentKey;
 
-		public AssetReference SceneRef => null;
+		public AssetReference SceneRef => _sceneData != null ? _sceneData.SceneRef : (_defaultSceneData != null ? _defaultSceneData.SceneRef : null);
 
-		public SpawnList SpawnList => null;
+		public SpawnList SpawnList => Pick(_sceneData != null ? _sceneData.SpawnList : null, _defaultSceneData != null ? _defaultSceneData.SpawnList : null);
 
-		public SpawnPatternCarrier SpawnPattern => null;
+		public SpawnPatternCarrier SpawnPattern => Pick(_sceneData != null ? _sceneData.SpawnPattern : null, _defaultSceneData != null ? _defaultSceneData.SpawnPattern : null);
 
-		public WavesData WavesData => null;
+		public WavesData WavesData => Pick(_sceneData != null ? _sceneData.WavesData : null, _defaultSceneData != null ? _defaultSceneData.WavesData : null);
 
-		public RumbleData RumbleData => null;
+		public RumbleData RumbleData => Pick(_sceneData != null ? _sceneData.RumbleData : null, _defaultSceneData != null ? _defaultSceneData.RumbleData : null);
 
-		public FootballData FootballData => null;
+		public FootballData FootballData => Pick(_sceneData != null ? _sceneData.FootballData : null, _defaultSceneData != null ? _defaultSceneData.FootballData : null);
 
-		public CaptureTheFlagData CaptureTheFlagData => null;
+		public CaptureTheFlagData CaptureTheFlagData => Pick(_sceneData != null ? _sceneData.CaptureTheFlagData : null, _defaultSceneData != null ? _defaultSceneData.CaptureTheFlagData : null);
 
-		public KingOfTheHillData KingOfTheHillData => null;
+		public KingOfTheHillData KingOfTheHillData => Pick(_sceneData != null ? _sceneData.KingOfTheHillData : null, _defaultSceneData != null ? _defaultSceneData.KingOfTheHillData : null);
 
-		public IDataCache ModeOverrides => null;
+		public IDataCache ModeOverrides => Pick(_sceneData != null ? _sceneData.Overrides : null, _defaultSceneData != null ? _defaultSceneData.Overrides : null);
 
-		public SceneAudioConfig SceneAudioConfig => null;
+		public SceneAudioConfig SceneAudioConfig => Pick(_sceneData != null ? _sceneData.AudioConfig : null, _defaultSceneData != null ? _defaultSceneData.AudioConfig : null);
 
-		public SceneAudioConfig DefaultSceneAudioConfig => null;
+		public SceneAudioConfig DefaultSceneAudioConfig => _defaultSceneData != null ? _defaultSceneData.AudioConfig : null;
 
 		public static event Action OnSceneDataLoaded
 		{
 			add
 			{
+				m_OnSceneDataLoaded += value;
 			}
 			remove
 			{
+				m_OnSceneDataLoaded -= value;
 			}
 		}
 
 		private static T Pick<T>(T primary, T fallback) where T : class
 		{
-			return null;
+			return primary != null ? primary : fallback;
 		}
 
 		[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 		private static void ResetStatics()
 		{
+			m_OnSceneDataLoaded = null;
 		}
 
 		private void Awake()
 		{
+			GlobalSceneLoader.RegisterAsyncResourceLoader(this);
 		}
 
 		private void OnSceneUnloaded(Scene arg0)
@@ -204,6 +208,9 @@ namespace GB.Core.Loading
 
 		private void OnDestroy()
 		{
+			GlobalSceneLoader.UnregisterAsyncResourceLoader(this);
+			if (_sceneDataRef != null) GB.Core.Resources.Release(_sceneDataRef);
+			if (_defaultSceneRef != null) GB.Core.Resources.Release(_defaultSceneRef);
 		}
 
 		public void LoadMainMenuWithLoadingScreen(bool setupMenu = true, bool disconnectNetwork = true)
@@ -227,29 +234,83 @@ namespace GB.Core.Loading
 
 		public void BeginAsyncLoading()
 		{
+			if (_sceneList == null && !_isSceneListLoading && _sceneDataRef != null)
+			{
+				_isSceneListLoading = true;
+				object data;
+				ICompleteTracker tracker = GB.Core.Resources.LoadLoadedAsset(
+					_sceneDataRef, _sceneDataRef.RuntimeKey.ToString(), out data, OnSceneListComplete);
+				_sceneList = data as IDataCache;
+				if (tracker == null)
+				{
+					_isSceneListLoading = false;
+				}
+				return;
+			}
+
+			if (_sceneList != null && _defaultSceneData == null && !_isDefaultSceneLoading && _defaultSceneRef != null)
+			{
+				_isDefaultSceneLoading = true;
+				object data;
+				ICompleteTracker tracker = GB.Core.Resources.LoadLoadedAsset(
+					_defaultSceneRef, _defaultSceneRef.RuntimeKey.ToString(), out data, OnDefaultSceneComplete);
+				_defaultSceneData = data as SceneData;
+				if (tracker == null)
+				{
+					_isDefaultSceneLoading = false;
+				}
+			}
 		}
 
 		public IList<object> GetAssetKeys()
 		{
-			return null;
+			List<object> keys = new List<object>(2);
+			if (_sceneDataRef != null) keys.Add(_sceneDataRef);
+			if (_defaultSceneRef != null) keys.Add(_defaultSceneRef);
+			return keys;
 		}
 
 		private void OnSceneListComplete(AsyncOperationStatus result, AssetReference assetRef, object data)
 		{
+			_sceneList = result == AsyncOperationStatus.Succeeded ? data as IDataCache : null;
+			_isSceneListLoading = false;
+			if (_sceneList == null)
+			{
+				Debug.LogError("SceneLoader failed to load its scene list.");
+			}
 		}
 
 		private void OnDefaultSceneComplete(AsyncOperationStatus result, AssetReference assetRef, object data)
 		{
+			_defaultSceneData = result == AsyncOperationStatus.Succeeded ? data as SceneData : null;
+			_isDefaultSceneLoading = false;
+			if (_defaultSceneData == null)
+			{
+				Debug.LogError("SceneLoader failed to load its default SceneData.");
+			}
 		}
 
 		public bool HasFinishedAsyncLoading()
 		{
-			return false;
+			if (_isSceneListLoading || _isDefaultSceneLoading)
+			{
+				return false;
+			}
+			return _defaultSceneData == null || _defaultSceneData.IsDone;
 		}
 
 		public bool HasErrors()
 		{
-			return false;
+			if (_isSceneListLoading || _isDefaultSceneLoading)
+			{
+				return false;
+			}
+			if (_sceneDataRef != null && _sceneList == null)
+			{
+				return true;
+			}
+			return _defaultSceneRef != null &&
+				(_defaultSceneData == null || _defaultSceneData.Status == AsyncOperationStatus.Failed);
 		}
 	}
 }
