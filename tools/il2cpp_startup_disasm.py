@@ -157,7 +157,7 @@ def class_body(name):
 
 all_rvas = sorted({
     int(value, 16)
-    for value in re.findall(r"(?:// RVA:|\\|-RVA:) 0x([0-9A-Fa-f]+)", dump)
+    for value in re.findall(r"(?:// RVA:|\|-RVA:) 0x([0-9A-Fa-f]+)", dump)
 })
 entries = []
 missing_classes = []
@@ -176,7 +176,7 @@ for cls in classes:
 # IL2CPP generic sharing stores concrete native instantiations in
 # GenericInstMethod blocks rather than ordinary // RVA declarations.
 generic_pattern = re.compile(
-    r"(?m)^\\s*\\|-RVA: 0x([0-9A-Fa-f]+)[^\\n]*\\n\\s*\\|-([^\\n]+)"
+    r"(?m)^\s*\|-RVA: 0x([0-9A-Fa-f]+)[^\n]*\n\s*\|-([^\n]+)"
 )
 for match in generic_pattern.finditer(dump):
     rva = int(match.group(1), 16)
