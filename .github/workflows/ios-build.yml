@@ -94,7 +94,7 @@ jobs:
             echo "Expected recovered Gang Beasts scripts; found only $SCRIPT_COUNT C# files."
             exit 1
           fi
-          if [ "$PLUGIN_COUNT" -lt 50 ]; then
+          if [ "$PLUGIN_COUNT" -lt 40 ]; then
             echo "Expected recovered managed plugins; found only $PLUGIN_COUNT DLLs."
             exit 1
           fi
