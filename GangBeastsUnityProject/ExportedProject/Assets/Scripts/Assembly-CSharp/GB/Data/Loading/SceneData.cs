@@ -108,6 +108,11 @@ namespace GB.Data.Loading
 			if (callback != null) callback();
 		}
 
+		private bool HasLoadErrors()
+		{
+			return _overrideLoad != null && _overrideLoad.Status == AsyncOperationStatus.Failed;
+		}
+
 		public float PercentComplete()
 		{
 			if (_loaded) return 1f;
