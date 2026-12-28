@@ -254,16 +254,10 @@ namespace UnityStandardAssets.Utility
 		public void ChangeCamera(Camera camera)
 		{
 		}
-
-		[IteratorStateMachine(typeof(_003CFOVKickUp_003Ed__9))]
-		[IteratorStateMachine(typeof(_003CFOVKickUp_003Ed__11))]
 		public IEnumerator FOVKickUp()
 		{
 			return null;
 		}
-
-		[IteratorStateMachine(typeof(_003CFOVKickDown_003Ed__10))]
-		[IteratorStateMachine(typeof(_003CFOVKickDown_003Ed__12))]
 		public IEnumerator FOVKickDown()
 		{
 			return null;
