@@ -279,13 +279,13 @@ namespace Costumes
 
 		public static event Action OnPoolLoaded
 		{
-			[CompilerGenerated]
 			add
 			{
+				m_OnPoolLoaded += value;
 			}
-			[CompilerGenerated]
 			remove
 			{
+				m_OnPoolLoaded -= value;
 			}
 		}
 
