@@ -173,20 +173,25 @@ def main():
                     target = choices[0]
                     reason = "unique asset-name match"
                 else:
-                    stage_named = [
-                        p for p in choices
-                        if p.parent.name.casefold() == stem.casefold()
-                    ]
-                    if len(stage_named) == 1:
-                        target = stage_named[0]
-                        reason = "matching stage-folder name"
+                    exact_named = [p for p in choices if p.stem.casefold() == folded_stem]
+                    if len(exact_named) == 1:
+                        target = exact_named[0]
+                        reason = "exact asset-name match"
                     else:
-                        unresolved.append((
-                            old_guid, key,
-                            cache_name + ": ambiguous candidates " +
-                            ", ".join(str(p.relative_to(project)) for p in choices)
-                        ))
-                        continue
+                        stage_named = [
+                            p for p in choices
+                            if p.parent.name.casefold() == stem.casefold()
+                        ]
+                        if len(stage_named) == 1:
+                            target = stage_named[0]
+                            reason = "matching stage-folder name"
+                        else:
+                            unresolved.append((
+                                old_guid, key,
+                                cache_name + ": ambiguous candidates " +
+                                ", ".join(str(p.relative_to(project)) for p in choices)
+                            ))
+                            continue
             add_mapping(old_guid, target, cache_name + ": " + reason)
 
     if conflicts:
