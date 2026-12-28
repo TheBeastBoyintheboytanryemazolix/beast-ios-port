@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Debug = UnityEngine.Debug;
 using System.Runtime.CompilerServices;
 using Femur;
 using GB.Game;
@@ -333,21 +334,46 @@ public class GlobalManager : MonoBehaviour
 	[HideInInspector]
 	public float targetTimeScale;
 
-	public static GlobalManager I => null;
+	public static GlobalManager I => _instance;
 
-	public TimeManager TimeManager => null;
+	public TimeManager TimeManager => _timeManager;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
 	private static void ResetStatics()
 	{
+		_instance = null;
+		_lock = new object();
+		_executionQueue = new Queue<Action>();
 	}
 
 	public void Awake()
 	{
+		if (_lock == null) _lock = new object();
+		lock (_lock)
+		{
+			if (_instance != null && _instance != this)
+			{
+				Destroy(gameObject);
+				return;
+			}
+			_instance = this;
+		}
+
+		if (_executionQueue == null) _executionQueue = new Queue<Action>();
+		if (Actors == null) Actors = new List<Actor>();
+		if (_timeManager == null) _timeManager = GetComponent<TimeManager>();
+		DontDestroyOnLoad(gameObject);
+		LoadPrefs();
 	}
 
 	private void OnDestroy()
 	{
+		if (_instance == this) _instance = null;
+		if (loadAudioLevels != null)
+		{
+			StopCoroutine(loadAudioLevels);
+			loadAudioLevels = null;
+		}
 	}
 
 	[IteratorStateMachine(typeof(_003CLoadAudioLevelsRoutine_003Ed__29))]
@@ -363,40 +389,67 @@ public class GlobalManager : MonoBehaviour
 
 	private void OnEnable()
 	{
+		SceneManager.sceneLoaded += SceneManager_sceneLoaded;
 	}
 
 	private void OnDisable()
 	{
+		SceneManager.sceneLoaded -= SceneManager_sceneLoaded;
 	}
 
 	public void Enqueue(IEnumerator action)
 	{
+		if (action != null) StartCoroutine(action);
 	}
 
 	public void Enqueue(Action action)
 	{
+		if (action == null) return;
+		if (_executionQueue == null) _executionQueue = new Queue<Action>();
+		_executionQueue.Enqueue(action);
 	}
 
 	[IteratorStateMachine(typeof(_003CActionWrapper_003Ed__33))]
 	[IteratorStateMachine(typeof(_003CActionWrapper_003Ed__35))]
 	private IEnumerator ActionWrapper(Action a)
 	{
-		return null;
+		yield return null;
+		a?.Invoke();
 	}
 
 	private void Update()
 	{
+		if (_canTimeForce) Time.timeScale = 1f;
+		if (_executionQueue != null && _executionQueue.Count > 0)
+		{
+			Action next = _executionQueue.Dequeue();
+			next?.Invoke();
+		}
 	}
 
 	private void SceneManager_sceneLoaded(Scene arg0, LoadSceneMode arg1)
 	{
+		if (arg0.name == "Menu" || arg0.name == "MainMenu")
+		{
+			GameInProgress = false;
+			paused = false;
+			_canTimeForce = true;
+			Time.timeScale = 1f;
+		}
 	}
 
 	public void SavePrefs()
 	{
+		PlayerPrefs.SetInt("UI\\statusBars", statusBars ? 1 : 0);
+		PlayerPrefs.SetInt("UI\\hideUI", hideUI ? 1 : 0);
+		PlayerPrefs.Save();
 	}
 
 	public void StopGame()
 	{
+		GameInProgress = false;
+		paused = false;
+		_canTimeForce = true;
+		Time.timeScale = 1f;
 	}
 }
