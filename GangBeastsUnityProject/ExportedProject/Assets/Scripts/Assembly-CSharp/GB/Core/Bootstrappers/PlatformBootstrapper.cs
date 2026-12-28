@@ -46,14 +46,24 @@ namespace GB.Core.Bootstrappers
 			{
 				CompleteBootstrap();
 			}
+			else if (_loadingTracker == null)
+			{
+				// No platform cache is available in this export. Fall back to
+				// the explicit None platform so offline/local startup can proceed.
+				SetupNone();
+				_dataSetup = true;
+			}
 		}
 
 		private static void OnResourceLoaded(AsyncOperationStatus status, AssetReference item, object data)
 		{
 			if (status != AsyncOperationStatus.Succeeded)
 			{
-				Debug.LogError("PlatformBootstrapper failed to load Platform cache.");
-				_startActive = false;
+				Debug.LogError("PlatformBootstrapper failed to load Platform cache; using None platform.");
+				_loadingTracker = null;
+				SetupNone();
+				_dataSetup = true;
+				_startActive = true;
 				return;
 			}
 
