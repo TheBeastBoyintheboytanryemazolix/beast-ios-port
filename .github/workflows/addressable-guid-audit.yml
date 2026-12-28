@@ -27,7 +27,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [ "${{ inputs.apply }}" = "true" ]; then
+          APPLY=false
+          if [ "${{ inputs.apply }}" = "true" ] || [[ "${{ github.event.head_commit.message || '' }}" == *"[apply-addressables]"* ]]; then
+            APPLY=true
+          fi
+          if [ "$APPLY" = true ]; then
             python3 tools/repair_addressable_asset_guids.py \
               --project GangBeastsUnityProject/ExportedProject \
               --apply \
@@ -39,7 +43,7 @@ jobs:
           fi
 
       - name: Commit verified GUID repairs
-        if: ${{ inputs.apply }}
+        if: ${{ inputs.apply || contains(github.event.head_commit.message, '[apply-addressables]') }}
         shell: bash
         run: |
           set -euo pipefail
