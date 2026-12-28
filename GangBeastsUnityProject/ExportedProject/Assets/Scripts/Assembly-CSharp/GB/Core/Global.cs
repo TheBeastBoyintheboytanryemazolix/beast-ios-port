@@ -220,6 +220,7 @@ namespace GB.Core
 			CoinScreenHandler = FindGlobalComponent(CoinScreenHandler);
 			UIinputHandler = FindGlobalComponent(UIinputHandler);
 			buttonController = FindGlobalComponent(buttonController);
+			Matchmaking = FindGlobalComponent(Matchmaking);
 			_localizationLoader = FindGlobalComponent(_localizationLoader);
 			_sceneLoader = FindGlobalComponent(_sceneLoader);
 			_resourceLoader = FindGlobalComponent(_resourceLoader);
@@ -238,6 +239,7 @@ namespace GB.Core
 				if (uiCamera == null) uiCamera = GetComponentInChildren<Camera>(true);
 			}
 
+			_Instance = this;
 			DontDestroyOnLoad(gameObject);
 			SceneManager.activeSceneChanged -= SceneManager_activeSceneChanged;
 			SceneManager.activeSceneChanged += SceneManager_activeSceneChanged;
@@ -250,6 +252,7 @@ namespace GB.Core
 		{
 			SceneManager.activeSceneChanged -= SceneManager_activeSceneChanged;
 			GlobalSceneLoader.UnregisterDeferredActivator(this);
+			if (_Instance == this) _Instance = null;
 		}
 
 		public void BeginDeferredActivation()
