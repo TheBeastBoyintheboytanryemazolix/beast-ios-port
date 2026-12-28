@@ -54,7 +54,7 @@ namespace Bootstrap
 					T component = components[i];
 					if (component == null) continue;
 					if (first == null) first = component;
-					if (component is Bootstrapper bootstrapper) bootstrapper.Bootstrap();
+					if (component is Bootstrapper bootstrapper && bootstrapper != this) bootstrapper.Bootstrap();
 				}
 			}
 			else
