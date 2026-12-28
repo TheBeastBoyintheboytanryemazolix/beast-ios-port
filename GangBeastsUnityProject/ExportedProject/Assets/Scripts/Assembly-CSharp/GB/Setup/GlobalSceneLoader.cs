@@ -797,6 +797,11 @@ namespace GB.Setup
 			}
 			while (waitingOnLoaders || IsBlocked());
 
+			// The native async-loading phase fades the progress screen and
+			// presents the first configured logo before post-load activation.
+			yield return FadeLoading();
+			yield return DisplaySplashScreen(0, () => IsWaitingOnAsyncResourceLoading() || IsBlocked());
+
 			_postActivatorsStarted = true;
 			if (m_PostAsyncLoadingActivators != null)
 			{
@@ -938,12 +943,26 @@ namespace GB.Setup
 				while (true)
 				{
 					if (!IsBlocked()) time += Time.deltaTime;
-					if (time >= logo.showTime && AnyButtonCheck())
+
+					if (time >= logo.showTime)
 					{
-						// A splash remains visible while its associated loading task
-						// reports that it is still waiting.
-						if (isWaitingCheck == null || !isWaitingCheck()) break;
+						// Native behavior auto-advances as soon as its associated
+						// loading task is finished. Input only skips a splash while
+						// that task is still waiting; it must not be required to
+						// continue after loading has completed.
+						bool stillWaiting = isWaitingCheck != null && isWaitingCheck();
+						if (!stillWaiting) break;
+
+						if (_skipping || AnyButtonCheck())
+						{
+							if (isWaitingCheck == null || !isWaitingCheck())
+							{
+								_skipping = true;
+								break;
+							}
+						}
 					}
+
 					yield return null;
 				}
 			}
@@ -1048,10 +1067,20 @@ namespace GB.Setup
 			}
 
 			yield return LoadMenu();
-			if (!_needsToReload)
+			if (_needsToReload) yield break;
+
+			// Native Start presents any remaining configured logo cards after the
+			// menu scene is ready, beginning at index 2 (indices 0 and 1 are
+			// presented by the global-resource and menu loading phases).
+			if (_logos != null)
 			{
-				yield return FadeLoading();
+				for (int i = 2; i < _logos.Count; i++)
+				{
+					yield return DisplaySplashScreen(i, () => IsBlocked());
+				}
 			}
+
+			yield return FadeLoading();
 		}
 
 		private bool IsBlocked()
