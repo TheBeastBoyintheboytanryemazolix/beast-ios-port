@@ -1,8 +1,10 @@
 using System;
 using System.Collections;
+using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 using Costumes;
 using GB.Setup;
 using GB.Core.Bootstrappers;
@@ -10,6 +12,7 @@ using CS.CorePlatform;
 
 public class StartupLoader : MonoBehaviour
 {
+
 	[Serializable]
 	public class StringEvent : UnityEvent
 	{
@@ -47,7 +50,11 @@ public class StartupLoader : MonoBehaviour
 
 	private void OnEnable()
 		{
-
+			StartupDiagnostics.Log("StartupLoader.OnEnable instance=" + GetInstanceID() +
+				"; scene=" + gameObject.scene.path + "; object=" + gameObject.name +
+				"; loadType=" + _loadType + "; loadDataOnEnable=" + _loadDataOnEnable +
+				"; runOnLobbySetup=" + _runOnLobbySetup + "; PassedEventNull=" + (PassedEvent == null) +
+				"; persistentListeners=" + (PassedEvent == null ? 0 : PassedEvent.GetPersistentEventCount()));
 			_passed = false;
 			if (_loadDataOnEnable && SaveLoad.I != null && !SaveLoad.I.HasLoaded)
 				SaveLoad.I.Load();
@@ -56,8 +63,15 @@ public class StartupLoader : MonoBehaviour
 			CostumePool.OnPoolLoaded += CheckReady;
 			GlobalSceneLoader.OnStoppedBeforeMenu += CheckReady;
 
+			StartupDiagnostics.Log("StartupLoader subscriptions installed; SaveLoad=" + (SaveLoad.I != null) +
+				"; CostumePool=" + (CostumePool.I != null) + "; PlatformBootstrapper.IsReady=" + PlatformBootstrapper.IsReady);
 			CheckReady();
-			if (!_passed) _checkerLooper = StartCoroutine(ReadyChecker());
+			if (!_passed)
+			{
+				StartupDiagnostics.Log("StartupLoader starting ReadyChecker; readiness has not passed.");
+				_checkerLooper = StartCoroutine(ReadyChecker());
+			}
+			else StartupDiagnostics.Log("StartupLoader passed readiness during OnEnable.");
 		}
 
 	private void GotEntitlement(bool effect)
@@ -68,7 +82,8 @@ public class StartupLoader : MonoBehaviour
 
 	private void OnDisable()
 		{
-
+			StartupDiagnostics.Log("StartupLoader.OnDisable instance=" + GetInstanceID() +
+				"; object=" + gameObject.name + "; passed=" + _passed);
 			SaveLoad.OnLoadComplete -= CheckReady;
 			CostumePool.OnPoolLoaded -= CheckReady;
 			GlobalSceneLoader.OnStoppedBeforeMenu -= CheckReady;
@@ -82,6 +97,7 @@ public class StartupLoader : MonoBehaviour
 	private IEnumerator ReadyChecker()
 		{
 
+			StartupDiagnostics.Log("ReadyChecker entered for " + gameObject.name);
 			while (!_passed)
 			{
 				CheckReady();
@@ -121,9 +137,6 @@ public class StartupLoader : MonoBehaviour
 		}
 		else
 		{
-			bool entitlementChecked = managerReady && BasePlatformManager.EntitlementChecked;
-			bool entitlementReady = managerReady && BasePlatformManager.HasEntitlement;
-
 			if (platformReady) readyCount++;
 			if (managerReady) readyCount++;
 			if (entitlementChecked) readyCount++;
@@ -137,13 +150,24 @@ public class StartupLoader : MonoBehaviour
 		}
 
 		_loadedSaveData = _loadType == LoadType.Load && SaveLoad.I != null && SaveLoad.I.HasLoaded;
+		StartupDiagnostics.LogReadiness(gameObject.name + "#" + GetInstanceID(),
+			"loadType=" + _loadType + "; platformReady=" + platformReady +
+			"; managerReady=" + managerReady + "; entitlementChecked=" + entitlementChecked +
+			"; entitlementReady=" + entitlementReady + "; saveReady=" + saveReady +
+			"; costumesReady=" + costumesReady + "; storageReady=" + storageReady +
+			"; saveLoaded=" + _loadedSaveData + "; ready=" + readyCount + "/" + total +
+			"; managerLocalLoading=" + (managerReady && manager.IsLocalLoading) +
+			"; managerLoadBlocked=" + (managerReady && manager.IsLoadBlocked));
 		return readyCount == total;
 	}
 
 	public void CheckReady()
 		{
 
-			if (_passed || !Ready()) return;
+			if (_passed) return;
+			bool ready = Ready();
+			if (!ready) return;
+			StartupDiagnostics.Log("CheckReady PASSED for " + gameObject.name + "#" + GetInstanceID());
 			_passed = true;
 			if (_checkerLooper != null)
 			{
@@ -165,5 +189,94 @@ public class StartupLoader : MonoBehaviour
 
 	private void PS4OldSaveLayoutChange(string[] obj)
 	{
+	}
+}
+
+
+/// <summary>
+/// Writes startup diagnostics to Unity's player log and to a persistent file.
+/// On iOS, Application.persistentDataPath is the app's Documents directory.
+/// </summary>
+internal static class StartupDiagnostics
+{
+	private const string Prefix = "[GB-STARTUP]";
+	private static readonly object FileLock = new object();
+	private static bool _installed;
+	private static string _logPath;
+	private static string _lastReadiness;
+	private static float _lastHeartbeat;
+
+	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+	private static void Install()
+	{
+		if (_installed) return;
+		_installed = true;
+		try
+		{
+			_logPath = Path.Combine(Application.persistentDataPath, "gangbeasts-startup.log");
+			Application.logMessageReceivedThreaded += OnUnityLog;
+			SceneManager.sceneLoaded += OnSceneLoaded;
+			Log("Diagnostics installed; path=" + _logPath);
+			Log("Unity=" + Application.unityVersion + "; appVersion=" + Application.version +
+				"; platform=" + Application.platform + "; device=" + SystemInfo.deviceModel +
+				"; os=" + SystemInfo.operatingSystem + "; graphics=" + SystemInfo.graphicsDeviceType);
+			Log("persistentDataPath=" + Application.persistentDataPath +
+				"; streamingAssetsPath=" + Application.streamingAssetsPath);
+		}
+		catch (Exception exception)
+		{
+			Debug.LogError(Prefix + " Could not install diagnostics: " + exception);
+		}
+	}
+
+	internal static void Log(string message)
+	{
+		string line = DateTime.UtcNow.ToString("o") + " " + Prefix + " " + message;
+		WriteLine(line);
+		Debug.Log(Prefix + " " + message);
+	}
+
+	internal static void LogReadiness(string source, string state)
+	{
+		string value = source + " " + state;
+		float now = Time.unscaledTime;
+		if (value != _lastReadiness || now - _lastHeartbeat >= 10f)
+		{
+			_lastReadiness = value;
+			_lastHeartbeat = now;
+			Log("READINESS " + value);
+		}
+	}
+
+	private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+	{
+		Log("SCENE LOADED name=" + scene.name + "; path=" + scene.path +
+			"; mode=" + mode + "; buildIndex=" + scene.buildIndex +
+			"; activeScene=" + SceneManager.GetActiveScene().name);
+	}
+
+	private static void OnUnityLog(string condition, string stackTrace, LogType type)
+	{
+		if (type == LogType.Log) return;
+		WriteLine(DateTime.UtcNow.ToString("o") + " " + Prefix + " UNITY_" + type +
+			" " + condition + (string.IsNullOrEmpty(stackTrace) ? "" : "\n" + stackTrace));
+	}
+
+	private static void WriteLine(string line)
+	{
+		try
+		{
+			if (string.IsNullOrEmpty(_logPath))
+				_logPath = Path.Combine(Application.persistentDataPath, "gangbeasts-startup.log");
+			lock (FileLock)
+			{
+				File.AppendAllText(_logPath, line + Environment.NewLine);
+			}
+		}
+		catch (Exception exception)
+		{
+			// Avoid Debug.Log here: this method is also called by Unity's log callback.
+			System.Diagnostics.Trace.WriteLine(Prefix + " log-file write failed: " + exception);
+		}
 	}
 }
