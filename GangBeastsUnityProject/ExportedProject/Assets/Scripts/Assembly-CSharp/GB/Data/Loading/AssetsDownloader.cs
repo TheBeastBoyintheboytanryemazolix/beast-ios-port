@@ -204,10 +204,31 @@ namespace GB.Data.Loading
 			IsDownloading = true;
 			DownloadingStatus = AsyncOperationStatus.None;
 
+			// Addressables 1.21 requires an explicit MergeMode when the key
+			// argument is an enumerable. Passing IList through the single-key
+			// overload produces InvalidKeyException ("No MergeMode is set...").
+			// Also avoid sending an empty key collection to Addressables.
+			if (Assets == null || Assets.Count == 0)
+			{
+				Debug.LogWarning("[GB Addressables] Startup dependency list is empty; skipping dependency download instead of passing an empty key collection.");
+				DownloadingStatus = AsyncOperationStatus.Succeeded;
+				IsDownloading = false;
+				yield break;
+			}
+
+			for (int i = 0; i < Assets.Count; i++)
+			{
+				object key = Assets[i];
+				AssetReference reference = key as AssetReference;
+				Debug.Log("[GB Addressables] Startup dependency key[" + i + "] type=" +
+					(key == null ? "<null>" : key.GetType().FullName) +
+					"; runtimeKey=" + (reference != null ? reference.RuntimeKey : key));
+			}
+
 			AsyncOperationHandle downloadHandle;
 			try
 			{
-				downloadHandle = Addressables.DownloadDependenciesAsync(Assets);
+				downloadHandle = Addressables.DownloadDependenciesAsync(Assets, Addressables.MergeMode.Union);
 			}
 			catch (Exception exception)
 			{
