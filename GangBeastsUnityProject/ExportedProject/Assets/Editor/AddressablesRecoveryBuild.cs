@@ -199,7 +199,7 @@ namespace GangBeasts.CI
                 {
                     File.WriteAllText(file, updated);
                     string relative = file.Substring(Application.dataPath.Length + 1)
-                        .Replace('\\\\', '/');
+                        .Replace('\\', '/');
                     changedPaths.Add("Assets/" + relative);
                 }
             }
