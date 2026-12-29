@@ -80,7 +80,6 @@ namespace GangBeasts.CI
 
         public static void RepairUrpVolumeScriptReferences()
         {
-            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
             const string profileScriptPath =
                 "Packages/com.unity.render-pipelines.core/Runtime/Volume/VolumeProfile.cs";
             MonoScript profileScript =
