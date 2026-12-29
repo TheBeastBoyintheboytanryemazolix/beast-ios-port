@@ -186,6 +186,20 @@ public class StartupLoader : MonoBehaviour
 		StartupDiagnostics.Log("StartupEvent invoked for " + gameObject.name +
 			"; PassedEventNull=" + (PassedEvent == null) +
 			"; persistentListeners=" + (PassedEvent == null ? 0 : PassedEvent.GetPersistentEventCount()));
+		if (PassedEvent != null)
+		{
+			for (int i = 0; i < PassedEvent.GetPersistentEventCount(); i++)
+			{
+				UnityEngine.Object target = PassedEvent.GetPersistentTarget(i);
+				Component targetComponent = target as Component;
+				GameObject targetObject = target as GameObject;
+				StartupDiagnostics.Log("PassedEvent listener[" + i + "] target=" +
+					(target == null ? "<null>" : target.GetType().FullName + ":" + target.name) +
+					"; method=" + PassedEvent.GetPersistentMethodName(i) +
+					"; active=" + (targetComponent != null ? targetComponent.gameObject.activeInHierarchy :
+					(targetObject != null ? targetObject.activeInHierarchy : true)));
+			}
+		}
 		if (PassedEvent == null)
 		{
 			StartupDiagnostics.Log("WARNING: PassedEvent is null for " + gameObject.name);
@@ -273,7 +287,15 @@ internal static class StartupDiagnostics
 
 	private static void OnUnityLog(string condition, string stackTrace, LogType type)
 	{
-		if (type == LogType.Log) return;
+		if (type == LogType.Log &&
+			condition.IndexOf("Addressable", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("AssetBundle", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("Scene", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("Startup", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("Platform", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("Entitlement", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("Costume", StringComparison.OrdinalIgnoreCase) < 0 &&
+			condition.IndexOf("SaveLoad", StringComparison.OrdinalIgnoreCase) < 0) return;
 		WriteLine(DateTime.UtcNow.ToString("o") + " " + Prefix + " UNITY_" + type +
 			" " + condition + (string.IsNullOrEmpty(stackTrace) ? "" : "\n" + stackTrace));
 	}
