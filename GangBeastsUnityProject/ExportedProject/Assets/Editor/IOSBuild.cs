@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
@@ -187,6 +189,123 @@ namespace GangBeasts.CI
             }
         }
 
+        private static readonly Regex ScriptReferenceGuid =
+            new Regex(@"m_Script:\\s*\\{[^}]*guid:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+
+        private static readonly Regex AssetReferenceGuid =
+            new Regex(@"m_AssetGUID:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+
+        private static void ValidateCriticalScriptReferences()
+        {
+            // Follow the boot/global/core-cache reference graph. This validates
+            // the actual scripts used before the menu, including UI prefabs,
+            // rather than treating a successful C# compile as proof that every
+            // serialized MonoBehaviour can be resolved at runtime.
+            var pending = new Queue<string>();
+            var visited = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var missing = new List<string>();
+            string[] roots =
+            {
+                "Assets/Stages/_Setup/_bootScene.unity",
+                "Assets/Stages/_Menu/Menu Alley/Menu.unity",
+                "Assets/GameObject/Global.prefab",
+                "Assets/GameObject/GlobalManager.prefab",
+                "Assets/MonoBehaviour/UILists.asset",
+                "Assets/MonoBehaviour/DataList.asset",
+                "Assets/MonoBehaviour/BeastList.asset",
+                "Assets/MonoBehaviour/GraphicsList.asset",
+                "Assets/MonoBehaviour/PlatformList.asset"
+            };
+
+            foreach (string root in roots)
+            {
+                if (!File.Exists(Path.Combine(Application.dataPath, root.Substring("Assets/".Length))))
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts CI] Required startup script-audit root is missing: " + root);
+                }
+                pending.Enqueue(root);
+            }
+
+            int checkedAssets = 0;
+            int checkedScripts = 0;
+            while (pending.Count > 0)
+            {
+                string assetPath = pending.Dequeue();
+                if (!visited.Add(assetPath)) continue;
+
+                string absolutePath = Path.Combine(
+                    Directory.GetParent(Application.dataPath).FullName,
+                    assetPath.Replace('/', Path.DirectorySeparatorChar));
+                if (!File.Exists(absolutePath)) continue;
+
+                string extension = Path.GetExtension(assetPath);
+                if (!string.Equals(extension, ".unity", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".prefab", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".asset", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string yaml;
+                try
+                {
+                    yaml = File.ReadAllText(absolutePath);
+                }
+                catch (Exception exception)
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts CI] Could not audit startup asset " + assetPath, exception);
+                }
+                checkedAssets++;
+
+                MatchCollection scriptMatches = ScriptReferenceGuid.Matches(yaml);
+                foreach (Match match in scriptMatches)
+                {
+                    string guid = match.Groups[1].Value.ToLowerInvariant();
+                    if (guid == "00000000000000000000000000000000") continue;
+                    checkedScripts++;
+                    string scriptPath = AssetDatabase.GUIDToAssetPath(guid);
+                    if (string.IsNullOrEmpty(scriptPath))
+                    {
+                        missing.Add(assetPath + " -> missing script GUID " + guid);
+                    }
+                }
+
+                MatchCollection assetMatches = AssetReferenceGuid.Matches(yaml);
+                foreach (Match match in assetMatches)
+                {
+                    string guid = match.Groups[1].Value.ToLowerInvariant();
+                    string referencedPath = AssetDatabase.GUIDToAssetPath(guid);
+                    if (string.IsNullOrEmpty(referencedPath)) continue;
+                    if (referencedPath.StartsWith("Assets/", StringComparison.Ordinal) &&
+                        (referencedPath.EndsWith(".asset", StringComparison.OrdinalIgnoreCase) ||
+                         referencedPath.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase) ||
+                         referencedPath.EndsWith(".unity", StringComparison.OrdinalIgnoreCase)))
+                    {
+                        pending.Enqueue(referencedPath);
+                    }
+                }
+            }
+
+            Debug.Log(
+                "[GangBeasts CI] Startup script-reference audit: assets=" + checkedAssets +
+                "; MonoBehaviour script references=" + checkedScripts +
+                "; unresolved=" + missing.Count);
+
+            foreach (string item in missing.Distinct())
+            {
+                Debug.LogError("[GangBeasts CI][MISSING STARTUP SCRIPT] " + item);
+            }
+
+            if (missing.Count > 0)
+            {
+                throw new InvalidOperationException(
+                    "Startup dependency graph contains " + missing.Count +
+                    " unresolved MonoBehaviour script references. Refusing to export a broken iOS player.");
+            }
+        }
+
         public static void Build()
         {
             try
@@ -313,6 +432,9 @@ namespace GangBeasts.CI
                     target = BuildTarget.iOS,
                     options = BuildOptions.None
                 };
+
+                Debug.Log("[GangBeasts CI] Validating serialized startup MonoBehaviour references.");
+                ValidateCriticalScriptReferences();
 
                 Debug.Log("[GangBeasts CI] Rebuilding recovered Addressables catalog and content bundles.");
                 AddressablesRecoveryBuild.Build();
