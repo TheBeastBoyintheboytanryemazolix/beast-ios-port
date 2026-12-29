@@ -36,28 +36,51 @@ namespace GangBeasts.CI
 
         private static string GetUrpVolumeScriptGuid(string className)
         {
+            // Most VolumeComponent subclasses live in Runtime/Overrides. Other
+            // serialized URP ScriptableObjects such as PostProcessData live in
+            // Runtime/Data, so fall back to an exact MonoScript name match within
+            // the imported URP package.
             string scriptPath =
                 "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
                 className + ".cs";
             MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
-
             if (script == null)
             {
                 string[] candidates = AssetDatabase.FindAssets(className + " t:MonoScript");
+                var matches = new List<string>();
                 for (int i = 0; i < candidates.Length; i++)
                 {
                     string candidate = AssetDatabase.GUIDToAssetPath(candidates[i]);
-                    if (candidate.StartsWith(
-                            "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/",
-                            StringComparison.Ordinal) &&
+                    if ((candidate.StartsWith(
+                             "Packages/com.unity.render-pipelines.universal/",
+                             StringComparison.Ordinal) ||
+                         candidate.StartsWith(
+                             "Packages/com.unity.render-pipelines.core/",
+                             StringComparison.Ordinal)) &&
                         string.Equals(
                             Path.GetFileNameWithoutExtension(candidate),
                             className,
-                            StringComparison.Ordinal))
+                            StringComparison.Ordinal) &&
+                        AssetDatabase.LoadAssetAtPath<MonoScript>(candidate) != null)
                     {
-                        scriptPath = candidate;
+                        matches.Add(candidate);
+                    }
+                }
+
+                if (matches.Count == 1)
+                {
+                    scriptPath = matches[0];
+                    script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
+                }
+                else if (matches.Count > 1)
+                {
+                    string[] preferred = matches.FindAll(
+                        candidate => candidate.Contains("/Runtime/Overrides/") ||
+                                     candidate.Contains("/Runtime/Data/")).ToArray();
+                    if (preferred.Length == 1)
+                    {
+                        scriptPath = preferred[0];
                         script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
-                        if (script != null) break;
                     }
                 }
             }
@@ -65,7 +88,7 @@ namespace GangBeasts.CI
             if (script == null)
             {
                 throw new InvalidOperationException(
-                    "[GangBeasts Addressables] Could not find imported URP VolumeComponent source script for '" +
+                    "[GangBeasts Addressables] Could not find imported URP source script for '" +
                     className + "'. Expected " + scriptPath);
             }
 
