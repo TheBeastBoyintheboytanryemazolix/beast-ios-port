@@ -168,7 +168,7 @@ namespace GangBeasts.CI
                 { "GraphicRaycaster", "Packages/com.unity.ugui/Runtime/UI/Core/GraphicRaycaster.cs" },
                 { "GridLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/GridLayoutGroup.cs" },
                 { "HorizontalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs" },
-                { "HorizontalOrVerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalOrVerticalLayoutGroup.cs" },
+                { "RecoveredLayoutGroup", "Assets/Scripts/Assembly-CSharp/RecoveredLayoutGroup.cs" },
                 { "Image", "Packages/com.unity.ugui/Runtime/UI/Core/Image.cs" },
                 { "InputField", "Packages/com.unity.ugui/Runtime/UI/Core/InputField.cs" },
                 { "LayoutElement", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/LayoutElement.cs" },
@@ -221,8 +221,8 @@ namespace GangBeasts.CI
                 { "1741964061", "ContentSizeFitter" },
                 { "-2095666955", "GridLayoutGroup" },
                 { "-405508275", "HorizontalLayoutGroup" },
-                { "812294440", "HorizontalOrVerticalLayoutGroup" },
-                { "1297475563", "HorizontalOrVerticalLayoutGroup" },
+                { "812294440", "RecoveredLayoutGroup" },
+                { "1297475563", "RecoveredLayoutGroup" },
                 { "1679637790", "LayoutElement" },
                 { "-555945567", "LayoutGroup" },
                 { "-1200242548", "Mask" },
@@ -282,7 +282,7 @@ namespace GangBeasts.CI
                 HasUguiField(yamlBlock, "m_SubmitButton")) return "StandaloneInputModule";
             if (HasUguiField(yamlBlock, "m_ChildForceExpandWidth") &&
                 HasUguiField(yamlBlock, "m_ChildControlWidth") &&
-                HasUguiField(yamlBlock, "m_ReverseArrangement")) return "HorizontalOrVerticalLayoutGroup";
+                HasUguiField(yamlBlock, "m_ReverseArrangement")) return "RecoveredLayoutGroup";
 
             var fieldNames = new List<string>();
             foreach (Match fieldMatch in Regex.Matches(
