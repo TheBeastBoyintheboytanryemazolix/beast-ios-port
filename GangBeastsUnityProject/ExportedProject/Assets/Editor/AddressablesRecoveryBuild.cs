@@ -48,6 +48,16 @@ namespace GangBeasts.CI
                 scriptPath =
                     "Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererData.cs";
             }
+            else if (fileId == "938447500")
+            {
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs";
+            }
+            else if (fileId == "-1431003440")
+            {
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalLightData.cs";
+            }
             else if (className == "PostProcessData")
             {
                 scriptPath =
@@ -147,6 +157,21 @@ namespace GangBeasts.CI
             // renderer data, PostProcessData and other URP types; fileID identifies
             // the concrete type.
             var componentScriptGuids = new Dictionary<string, string>(StringComparer.Ordinal);
+
+            // These URP components occur in scenes and prefabs rather than as
+            // standalone ScriptableObject assets, so seed their known assembly
+            // fileIDs explicitly before scanning asset-backed types.
+            componentScriptGuids["-1575395517"] =
+                GetUrpRuntimeScriptGuid("UniversalRendererData", "-1575395517");
+            componentScriptGuids["938447500"] =
+                GetUrpRuntimeScriptGuid("UniversalAdditionalCameraData", "938447500");
+            componentScriptGuids["-1431003440"] =
+                GetUrpRuntimeScriptGuid("UniversalAdditionalLightData", "-1431003440");
+            componentScriptGuids["304953222"] =
+                GetUrpRuntimeScriptGuid("PostProcessData", "304953222");
+            componentScriptGuids["474283971"] =
+                GetUrpRuntimeScriptGuid("UniversalRenderPipelineGlobalSettings", "474283971");
+
             foreach (string file in Directory.GetFiles(
                          Application.dataPath, "*.asset", SearchOption.AllDirectories))
             {
