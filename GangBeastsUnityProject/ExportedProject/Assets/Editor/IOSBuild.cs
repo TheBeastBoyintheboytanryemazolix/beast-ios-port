@@ -190,10 +190,10 @@ namespace GangBeasts.CI
         }
 
         private static readonly Regex ScriptReferenceGuid =
-            new Regex(@"m_Script:\\s*\\{[^}]*guid:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+            new Regex(@"m_Script:\s*\{[^}]*guid:\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
 
         private static readonly Regex AssetReferenceGuid =
-            new Regex(@"m_AssetGUID:\\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
+            new Regex(@"m_AssetGUID:\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
 
         private static void ValidateCriticalScriptReferences()
         {
