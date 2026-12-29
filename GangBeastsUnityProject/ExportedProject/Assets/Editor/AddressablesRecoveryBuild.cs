@@ -52,6 +52,10 @@ namespace GangBeasts.CI
             {
                 bundled = group.AddSchema<BundledAssetGroupSchema>();
             }
+            // Every recovered group is part of the local player catalog. The
+            // original AssetBundle names are only grouping hints; they must not
+            // leave a startup dependency in a non-buildable group.
+            bundled.IncludeInBuild = true;
             bundled.BundleMode = BundledAssetGroupSchema.BundlePackingMode.PackTogether;
 
             if (group.GetSchema<ContentUpdateGroupSchema>() == null)
@@ -236,12 +240,100 @@ namespace GangBeasts.CI
                     continue;
                 }
 
-                if (settings.FindAssetEntry(guid) == null)
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null)
                 {
-                    settings.CreateOrMoveEntry(guid, defaultGroup);
+                    entry = settings.CreateOrMoveEntry(guid, defaultGroup);
                     added++;
                 }
+
+                // AssetReference.RuntimeKey is the original GUID. Preserve that
+                // exact key as an explicit catalog address as well, so recovery
+                // does not depend on Addressables' implicit GUID-key behavior.
+                entry.address = guid;
+                BundledAssetGroupSchema bundled = entry.parentGroup != null
+                    ? entry.parentGroup.GetSchema<BundledAssetGroupSchema>()
+                    : null;
+                if (bundled == null && entry.parentGroup != null)
+                {
+                    bundled = entry.parentGroup.AddSchema<BundledAssetGroupSchema>();
+                }
+                if (bundled != null) bundled.IncludeInBuild = true;
             }
+        }
+
+        private static readonly string[] RequiredStartupAssetGuids =
+        {
+            "39b2495a0a31a9044aa80aeb166ab09d", // UILists
+            "a7fc2445ab774424e942462e88cc1d19", // DataList
+            "22abf04e6e5bb2848b5f351cf53a799b", // BeastList
+            "7e1ed79dc892378498f1a16d066efdef", // GraphicsList
+            "63158c764921610488e10f4a18fa5d68", // PlatformList
+            "801490adc7a00f54c8f8776727c991d6", // Global
+            "950a5d189af763742adeb8ad1d48b3ce", // GlobalManager
+            "1799baabdb652b144a512dae31223740", // GraphicsTracker
+            "31c9e9a82f788184ebd56f61cd18c42b", // Post Processing Defaults
+            "7f8242b542637e84a9bd6f602ea431dd", // Xbox
+            "814c4adb4a7de604cb2ca09e957ec959", // Switch
+            "35414b4a7b6ab9d41939ce66e38d977b", // PS4_Default
+            "e0c8b12ca3a0961429764d17c61dd634", // PS4
+            "cebd018d906a573469256ed208ed3490"  // Oculus
+        };
+
+        private static void EnsureRequiredStartupEntries(
+            AddressableAssetSettings settings,
+            AddressableAssetGroup defaultGroup)
+        {
+            int verified = 0;
+            foreach (string guid in RequiredStartupAssetGuids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                if (string.IsNullOrEmpty(path))
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts Addressables] Required startup GUID has no asset path: " + guid);
+                }
+
+                UnityEngine.Object asset = AssetDatabase.LoadMainAssetAtPath(path);
+                if (asset == null)
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts Addressables] Required startup asset failed to import: " +
+                        guid + " -> " + path +
+                        ". Check its MonoBehaviour script/package dependencies.");
+                }
+
+                AddressableAssetEntry entry = settings.FindAssetEntry(guid);
+                if (entry == null)
+                {
+                    entry = settings.CreateOrMoveEntry(guid, defaultGroup);
+                }
+                if (entry == null || entry.parentGroup == null)
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts Addressables] Could not create a catalog entry for " +
+                        guid + " -> " + path);
+                }
+
+                entry.address = guid;
+                BundledAssetGroupSchema bundled =
+                    entry.parentGroup.GetSchema<BundledAssetGroupSchema>();
+                if (bundled == null)
+                {
+                    bundled = entry.parentGroup.AddSchema<BundledAssetGroupSchema>();
+                }
+                bundled.IncludeInBuild = true;
+                EditorUtility.SetDirty(entry.parentGroup);
+                verified++;
+                Debug.Log(
+                    "[GangBeasts Addressables] Required startup catalog entry verified: " +
+                    guid + " -> " + path + "; group=" + entry.parentGroup.Name +
+                    "; address=" + entry.address + "; IncludeInBuild=" + bundled.IncludeInBuild);
+            }
+
+            Debug.Log(
+                "[GangBeasts Addressables] Verified and forced " + verified +
+                " required startup assets into the local player catalog.");
         }
 
         public static void Build()
@@ -341,6 +433,11 @@ namespace GangBeasts.CI
             AddReferenceEntries(
                 settings, defaultGroup, referencedGuids,
                 ref referenceEntries, ref missingReferences);
+
+            // These assets are loaded before the menu can appear. Fail the CI
+            // build if any required cache/profile cannot be imported or entered
+            // into the local catalog, rather than shipping a black-screen IPA.
+            EnsureRequiredStartupEntries(settings, defaultGroup);
 
             // CostumeDatabase.Load() resolves the "Costume" label, while the
             // native startup downloader requests the two database labels.
