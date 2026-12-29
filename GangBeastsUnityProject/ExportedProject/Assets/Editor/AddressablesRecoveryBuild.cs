@@ -222,6 +222,7 @@ namespace GangBeasts.CI
                 { "-2095666955", "GridLayoutGroup" },
                 { "-405508275", "HorizontalLayoutGroup" },
                 { "812294440", "HorizontalOrVerticalLayoutGroup" },
+                { "1297475563", "HorizontalOrVerticalLayoutGroup" },
                 { "1679637790", "LayoutElement" },
                 { "-555945567", "LayoutGroup" },
                 { "-1200242548", "Mask" },
@@ -279,6 +280,9 @@ namespace GangBeasts.CI
             if (HasUguiField(yamlBlock, "m_FirstSelected")) return "EventSystem";
             if (HasUguiField(yamlBlock, "m_HorizontalAxis") &&
                 HasUguiField(yamlBlock, "m_SubmitButton")) return "StandaloneInputModule";
+            if (HasUguiField(yamlBlock, "m_ChildForceExpandWidth") &&
+                HasUguiField(yamlBlock, "m_ChildControlWidth") &&
+                HasUguiField(yamlBlock, "m_ReverseArrangement")) return "HorizontalOrVerticalLayoutGroup";
 
             var fieldNames = new List<string>();
             foreach (Match fieldMatch in Regex.Matches(
