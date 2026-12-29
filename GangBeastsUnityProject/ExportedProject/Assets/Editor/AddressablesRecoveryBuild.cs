@@ -149,6 +149,7 @@ namespace GangBeasts.CI
         }
 
         private const string LegacyUguiAssemblyGuid = "d3e719b59ab71ba3f6b398058c866280";
+        private const string LegacyTmpAssemblyGuid = "67dfb1fdfb2b407222eda8e23ac8b724";
 
         private static readonly Dictionary<string, string> UguiScriptPaths =
             new Dictionary<string, string>(StringComparer.Ordinal)
@@ -240,6 +241,25 @@ namespace GangBeasts.CI
                 { "-1184210157", "ToggleGroup" },
                 { "1649306735", "BaseMeshEffect" },
                 { "1849938685", "PositionAsUV1" }
+            };
+
+        // TextMesh Pro 3.0.6 package-conversion GUIDs. These replace the
+        // recovered runtime DLL's class fileIDs with package MonoScript assets.
+        private static readonly Dictionary<string, string> TmpFileIdGuids =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "-806885394", "9541d86e2fd84c1d9990edf0852d74ab" }, // TextMeshPro
+                { "-1620774994", "2da0c512f12947e489f739169773d7ca" }, // TMP_InputField
+                { "-1936749209", "ab2114bdc8544297b417dfefe9f1e410" }, // TMP_StyleSheet
+                { "-395462249", "2705215ac5b84b70bacc50632be6e391" }, // TMP_Settings
+                { "-667331979", "71c1514a6bd24e1e882cebbe1904ce04" }, // TMP_FontAsset
+                { "1148083418", "7b743370ac3e4ec2a1668f5455a8ef8a" }, // TMP_Dropdown
+                { "1330537494", "07994bfe8b0e4adb97d706de5dea48d5" }, // TMP_SubMesh
+                { "1453722849", "f4688fdb7df04437aeb418b961361dc5" }, // TextMeshProUGUI
+                { "1908110080", "058cba836c1846c3aa1c5fd2e28aea77" }, // TMP_SubMeshUI
+                { "2019389346", "84a92b25f83d49b9bc132d206b370281" }, // TMP_SpriteAsset
+                { "2108210716", "54d21f6ece3b46479f0c328f8c6007e0" }, // TMP_ColorGradient
+                { "311004786", "32d40088a6124c578ad6b428df586e2e" } // TextContainer
             };
 
         private static bool HasUguiField(string yamlBlock, string field)
@@ -395,6 +415,82 @@ namespace GangBeasts.CI
 
             Debug.Log(
                 "[GangBeasts Addressables] Repaired legacy UnityEngine.UI assembly references: " +
+                repaired + " components across " + changedPaths.Count + " serialized assets.");
+        }
+
+        public static void RepairTmpScriptReferences()
+        {
+            int repaired = 0;
+            var changedPaths = new List<string>();
+            foreach (string file in Directory.GetFiles(
+                         Application.dataPath, "*", SearchOption.AllDirectories))
+            {
+                string extension = Path.GetExtension(file);
+                if (!string.Equals(extension, ".asset", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".prefab", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".unity", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string original = File.ReadAllText(file);
+                if (original.IndexOf(LegacyTmpAssemblyGuid, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                string updated = MonoScriptReference.Replace(original, match =>
+                {
+                    if (!string.Equals(
+                            match.Groups[2].Value,
+                            LegacyTmpAssemblyGuid,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        return match.Value;
+                    }
+
+                    string fileId = match.Groups[1].Value;
+                    if (!TmpFileIdGuids.TryGetValue(fileId, out string guid))
+                    {
+                        throw new InvalidOperationException(
+                            "[GangBeasts TextMeshPro] No package script mapping for legacy fileID " +
+                            fileId + " in " + file);
+                    }
+
+                    string scriptPath = AssetDatabase.GUIDToAssetPath(guid);
+                    if (string.IsNullOrEmpty(scriptPath) ||
+                        AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath) == null)
+                    {
+                        throw new InvalidOperationException(
+                            "[GangBeasts TextMeshPro] Package 3.0.6 MonoScript GUID is unavailable: " +
+                            guid + " for legacy fileID " + fileId);
+                    }
+
+                    repaired++;
+                    return "m_Script: {fileID: 11500000, guid: " + guid + ", type: 3}";
+                });
+
+                if (updated != original)
+                {
+                    File.WriteAllText(file, updated);
+                    string relative = file.Substring(Application.dataPath.Length + 1)
+                        .Replace('\\', '/');
+                    changedPaths.Add("Assets/" + relative);
+                }
+            }
+
+            foreach (string assetPath in changedPaths)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            }
+            if (changedPaths.Count > 0)
+            {
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            Debug.Log(
+                "[GangBeasts TextMeshPro] Repaired legacy Unity.TextMeshPro.dll references: " +
                 repaired + " components across " + changedPaths.Count + " serialized assets.");
         }
 

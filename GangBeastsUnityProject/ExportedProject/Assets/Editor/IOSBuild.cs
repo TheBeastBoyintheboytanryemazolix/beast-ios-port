@@ -437,6 +437,8 @@ namespace GangBeasts.CI
                 AddressablesRecoveryBuild.RepairUrpVolumeScriptReferences();
                 Debug.Log("[GangBeasts CI] Repairing recovered UnityEngine.UI script references.");
                 AddressablesRecoveryBuild.RepairUguiScriptReferences();
+                Debug.Log("[GangBeasts CI] Repairing recovered TextMesh Pro script references.");
+                AddressablesRecoveryBuild.RepairTmpScriptReferences();
 
                 Debug.Log("[GangBeasts CI] Validating serialized startup MonoBehaviour references.");
                 ValidateCriticalScriptReferences();
