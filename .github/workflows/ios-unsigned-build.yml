@@ -6,8 +6,15 @@ on:
       source_run_id:
         description: "Successful Unity Xcode-export run ID"
         required: true
-        default: "52272386566"
+        default: "52463559337"
         type: string
+  workflow_run:
+    workflows:
+      - Build Gang Beasts for iOS
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   actions: read
@@ -19,6 +26,7 @@ concurrency:
 
 jobs:
   build-unsigned-ios:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     name: Compile unsigned iOS app
     runs-on: macos-15
     timeout-minutes: 120
@@ -35,7 +43,7 @@ jobs:
         with:
           name: GangBeasts-iOS-Xcode-Project
           repository: ${{ github.repository }}
-          run-id: ${{ inputs.source_run_id }}
+          run-id: ${{ github.event.workflow_run.id || inputs.source_run_id }}
           github-token: ${{ github.token }}
           path: .ios-xcode-export
 
