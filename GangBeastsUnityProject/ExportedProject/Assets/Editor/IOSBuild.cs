@@ -433,6 +433,9 @@ namespace GangBeasts.CI
                     options = BuildOptions.None
                 };
 
+                Debug.Log("[GangBeasts CI] Repairing recovered URP VolumeProfile and VolumeComponent script references.");
+                AddressablesRecoveryBuild.RepairUrpVolumeScriptReferences();
+
                 Debug.Log("[GangBeasts CI] Validating serialized startup MonoBehaviour references.");
                 ValidateCriticalScriptReferences();
 
