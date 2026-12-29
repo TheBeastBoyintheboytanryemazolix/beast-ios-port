@@ -138,54 +138,91 @@ namespace GangBeasts.CI
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 { "AspectRatioFitter", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/AspectRatioFitter.cs" },
+                { "BaseInput", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/BaseInput.cs" },
+                { "BaseInputModule", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/BaseInputModule.cs" },
+                { "BaseMeshEffect", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/BaseMeshEffect.cs" },
+                { "BaseRaycaster", "Packages/com.unity.ugui/Runtime/EventSystem/Raycasters/BaseRaycaster.cs" },
                 { "Button", "Packages/com.unity.ugui/Runtime/UI/Core/Button.cs" },
                 { "CanvasScaler", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/CanvasScaler.cs" },
                 { "ContentSizeFitter", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/ContentSizeFitter.cs" },
                 { "Dropdown", "Packages/com.unity.ugui/Runtime/UI/Core/Dropdown.cs" },
                 { "EventSystem", "Packages/com.unity.ugui/Runtime/EventSystem/EventSystem.cs" },
                 { "EventTrigger", "Packages/com.unity.ugui/Runtime/EventSystem/EventTrigger.cs" },
+                { "Graphic", "Packages/com.unity.ugui/Runtime/UI/Core/Graphic.cs" },
                 { "GraphicRaycaster", "Packages/com.unity.ugui/Runtime/UI/Core/GraphicRaycaster.cs" },
                 { "GridLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/GridLayoutGroup.cs" },
                 { "HorizontalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs" },
+                { "HorizontalOrVerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalOrVerticalLayoutGroup.cs" },
                 { "Image", "Packages/com.unity.ugui/Runtime/UI/Core/Image.cs" },
                 { "InputField", "Packages/com.unity.ugui/Runtime/UI/Core/InputField.cs" },
                 { "LayoutElement", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/LayoutElement.cs" },
+                { "LayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/LayoutGroup.cs" },
                 { "Mask", "Packages/com.unity.ugui/Runtime/UI/Core/Mask.cs" },
+                { "MaskableGraphic", "Packages/com.unity.ugui/Runtime/UI/Core/MaskableGraphic.cs" },
                 { "Outline", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/Outline.cs" },
+                { "Physics2DRaycaster", "Packages/com.unity.ugui/Runtime/EventSystem/Raycasters/Physics2DRaycaster.cs" },
+                { "PhysicsRaycaster", "Packages/com.unity.ugui/Runtime/EventSystem/Raycasters/PhysicsRaycaster.cs" },
+                { "PointerInputModule", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/PointerInputModule.cs" },
+                { "PositionAsUV1", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/PositionAsUV1.cs" },
                 { "RawImage", "Packages/com.unity.ugui/Runtime/UI/Core/RawImage.cs" },
                 { "RectMask2D", "Packages/com.unity.ugui/Runtime/UI/Core/RectMask2D.cs" },
                 { "Scrollbar", "Packages/com.unity.ugui/Runtime/UI/Core/Scrollbar.cs" },
                 { "ScrollRect", "Packages/com.unity.ugui/Runtime/UI/Core/ScrollRect.cs" },
+                { "Selectable", "Packages/com.unity.ugui/Runtime/UI/Core/Selectable.cs" },
                 { "Shadow", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/Shadow.cs" },
                 { "Slider", "Packages/com.unity.ugui/Runtime/UI/Core/Slider.cs" },
                 { "StandaloneInputModule", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/StandaloneInputModule.cs" },
                 { "Text", "Packages/com.unity.ugui/Runtime/UI/Core/Text.cs" },
                 { "Toggle", "Packages/com.unity.ugui/Runtime/UI/Core/Toggle.cs" },
                 { "ToggleGroup", "Packages/com.unity.ugui/Runtime/UI/Core/ToggleGroup.cs" },
+                { "TouchInputModule", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/TouchInputModule.cs" },
+                { "UIBehaviour", "Packages/com.unity.ugui/Runtime/EventSystem/UIBehaviour.cs" },
                 { "VerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/VerticalLayoutGroup.cs" }
             };
 
         private static readonly Dictionary<string, string> UguiFileIdClasses =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                { "-900027084", "Shadow" },
-                { "1392445389", "Button" },
-                { "-765806418", "Image" },
-                { "-98529514", "RawImage" },
-                { "-405508275", "HorizontalLayoutGroup" },
-                { "1297475563", "VerticalLayoutGroup" },
-                { "708705254", "Text" },
-                { "1301386320", "GraphicRaycaster" },
-                { "1679637790", "LayoutElement" },
+                { "-619905303", "EventSystem" },
                 { "-1862395651", "EventTrigger" },
-                { "1980459831", "CanvasScaler" },
-                { "-113659843", "Slider" },
-                { "1741964061", "ContentSizeFitter" },
-                { "-1254083943", "AspectRatioFitter" },
-                { "-1200242548", "Mask" },
-                { "-234403039", "Toggle" },
+                { "1327945023", "BaseInput" },
+                { "-1837839079", "BaseInputModule" },
+                { "-1235632416", "PointerInputModule" },
+                { "1077351063", "StandaloneInputModule" },
+                { "1997211142", "TouchInputModule" },
+                { "-1394661563", "BaseRaycaster" },
+                { "-1690312454", "Physics2DRaycaster" },
+                { "-768656878", "PhysicsRaycaster" },
+                { "479328781", "UIBehaviour" },
+                { "1392445389", "Button" },
+                { "853051423", "Dropdown" },
+                { "383007879", "Graphic" },
+                { "1301386320", "GraphicRaycaster" },
+                { "-765806418", "Image" },
                 { "575553740", "InputField" },
-                { "-2095666955", "GridLayoutGroup" }
+                { "-1254083943", "AspectRatioFitter" },
+                { "1980459831", "CanvasScaler" },
+                { "1741964061", "ContentSizeFitter" },
+                { "-2095666955", "GridLayoutGroup" },
+                { "-405508275", "HorizontalLayoutGroup" },
+                { "812294440", "HorizontalOrVerticalLayoutGroup" },
+                { "1679637790", "LayoutElement" },
+                { "-555945567", "LayoutGroup" },
+                { "-1200242548", "Mask" },
+                { "-1493381411", "MaskableGraphic" },
+                { "-98529514", "RawImage" },
+                { "-146154839", "RectMask2D" },
+                { "-2061169968", "Scrollbar" },
+                { "1367256648", "ScrollRect" },
+                { "-234403039", "Selectable" },
+                { "1573420865", "Shadow" },
+                { "-900027084", "Outline" },
+                { "-113659843", "Slider" },
+                { "708705254", "Text" },
+                { "2109663825", "Toggle" },
+                { "-1184210157", "ToggleGroup" },
+                { "1649306735", "BaseMeshEffect" },
+                { "1849938685", "PositionAsUV1" }
             };
 
         private static bool HasUguiField(string yamlBlock, string field)
@@ -223,8 +260,6 @@ namespace GangBeasts.CI
                 HasUguiField(yamlBlock, "m_FillCenter")) return "Image";
             if (HasUguiField(yamlBlock, "m_Texture") &&
                 HasUguiField(yamlBlock, "m_UVRect")) return "RawImage";
-            if (HasUguiField(yamlBlock, "m_EffectColor") &&
-                HasUguiField(yamlBlock, "m_EffectDistance")) return "Shadow";
             if (HasUguiField(yamlBlock, "m_FirstSelected")) return "EventSystem";
             if (HasUguiField(yamlBlock, "m_HorizontalAxis") &&
                 HasUguiField(yamlBlock, "m_SubmitButton")) return "StandaloneInputModule";
