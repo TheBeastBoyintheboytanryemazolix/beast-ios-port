@@ -21,6 +21,206 @@ namespace GangBeasts.CI
         private static readonly Regex AssetReferenceGuid =
             new Regex(@"m_AssetGUID:\s*([0-9a-fA-F]{32})", RegexOptions.Compiled);
 
+        // AssetRipper preserved script references to the compiled URP runtime
+        // assembly. This project rebuilds against URP package source scripts,
+        // whose MonoScript GUIDs and file IDs differ from the original DLL.
+        private const string LegacyVolumeComponentAssemblyGuid = "c88ab7b37c4f350242674d2efd621c19";
+        private const string LegacyVolumeProfileAssemblyGuid = "57c9a3e5193e26c4b968cc86e528416d";
+
+        private static readonly Regex MonoScriptReference =
+            new Regex(@"m_Script:\\s*\\{fileID:\\s*(-?\\d+),\\s*guid:\\s*([0-9a-fA-F]{32}),\\s*type:\\s*3\\}",
+                RegexOptions.Compiled);
+
+        private static readonly Regex SerializedAssetName =
+            new Regex(@"(?m)^\\s*m_Name:\\s*(.+?)\\s*$", RegexOptions.Compiled);
+
+        private static string GetUrpVolumeScriptGuid(string className, string projectRoot)
+        {
+            string scriptPath =
+                "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
+                className + ".cs";
+            string absolutePath = Path.Combine(
+                projectRoot, scriptPath.Replace('/', Path.DirectorySeparatorChar));
+
+            if (!File.Exists(absolutePath))
+            {
+                string[] candidates = AssetDatabase.FindAssets(className + " t:MonoScript");
+                for (int i = 0; i < candidates.Length; i++)
+                {
+                    string candidate = AssetDatabase.GUIDToAssetPath(candidates[i]);
+                    if (candidate.StartsWith(
+                            "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/",
+                            StringComparison.Ordinal) &&
+                        string.Equals(
+                            Path.GetFileNameWithoutExtension(candidate),
+                            className,
+                            StringComparison.Ordinal))
+                    {
+                        scriptPath = candidate;
+                        absolutePath = Path.Combine(
+                            projectRoot, scriptPath.Replace('/', Path.DirectorySeparatorChar));
+                        break;
+                    }
+                }
+            }
+
+            if (!File.Exists(absolutePath))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] Could not find URP VolumeComponent source script for '" +
+                    className + "'. Expected " + scriptPath);
+            }
+
+            string guid = AssetDatabase.AssetPathToGUID(scriptPath);
+            if (string.IsNullOrEmpty(guid))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] URP source script has no AssetDatabase GUID: " + scriptPath);
+            }
+            return guid;
+        }
+
+        public static void RepairUrpVolumeScriptReferences()
+        {
+            string projectRoot = Directory.GetParent(Application.dataPath).FullName;
+            const string profileScriptPath =
+                "Packages/com.unity.render-pipelines.core/Runtime/Volume/VolumeProfile.cs";
+            string profileAbsolutePath = Path.Combine(
+                projectRoot, profileScriptPath.Replace('/', Path.DirectorySeparatorChar));
+            if (!File.Exists(profileAbsolutePath))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] URP VolumeProfile source script is missing: " +
+                    profileScriptPath);
+            }
+
+            string profileScriptGuid = AssetDatabase.AssetPathToGUID(profileScriptPath);
+            if (string.IsNullOrEmpty(profileScriptGuid))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] URP VolumeProfile source script has no GUID.");
+            }
+
+            // Build a fileID-to-source-GUID map from the recovered individual
+            // VolumeComponent assets. All original components share one DLL GUID,
+            // with their type identity encoded in fileID.
+            var componentScriptGuids = new Dictionary<string, string>(StringComparer.Ordinal);
+            string monoBehaviourRoot = Path.Combine(Application.dataPath, "MonoBehaviour");
+            foreach (string file in Directory.GetFiles(
+                         monoBehaviourRoot, "*.asset", SearchOption.AllDirectories))
+            {
+                string yaml = File.ReadAllText(file);
+                Match scriptMatch = MonoScriptReference.Match(yaml);
+                if (!scriptMatch.Success ||
+                    !string.Equals(
+                        scriptMatch.Groups[2].Value,
+                        LegacyVolumeComponentAssemblyGuid,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                Match nameMatch = SerializedAssetName.Match(yaml);
+                if (!nameMatch.Success)
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts Addressables] Cannot identify URP component type in " + file);
+                }
+
+                string className = nameMatch.Groups[1].Value.Trim().Trim('"');
+                string sourceGuid = GetUrpVolumeScriptGuid(className, projectRoot);
+                string fileId = scriptMatch.Groups[1].Value;
+                if (componentScriptGuids.TryGetValue(fileId, out string existingGuid) &&
+                    !string.Equals(existingGuid, sourceGuid, StringComparison.OrdinalIgnoreCase))
+                {
+                    throw new InvalidOperationException(
+                        "[GangBeasts Addressables] Conflicting URP component fileID mapping: " +
+                        fileId + " -> " + existingGuid + " / " + sourceGuid);
+                }
+                componentScriptGuids[fileId] = sourceGuid;
+            }
+
+            int repairedProfiles = 0;
+            int repairedComponents = 0;
+            var changedPaths = new List<string>();
+            string[] serializedFiles = Directory.GetFiles(
+                Application.dataPath, "*", SearchOption.AllDirectories);
+
+            foreach (string file in serializedFiles)
+            {
+                string extension = Path.GetExtension(file);
+                if (!string.Equals(extension, ".asset", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".prefab", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".unity", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string original = File.ReadAllText(file);
+                if (original.IndexOf(LegacyVolumeComponentAssemblyGuid, StringComparison.OrdinalIgnoreCase) < 0 &&
+                    original.IndexOf(LegacyVolumeProfileAssemblyGuid, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                string updated = MonoScriptReference.Replace(original, match =>
+                {
+                    string fileId = match.Groups[1].Value;
+                    string oldGuid = match.Groups[2].Value;
+                    string newGuid;
+                    if (string.Equals(
+                            oldGuid, LegacyVolumeProfileAssemblyGuid,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        newGuid = profileScriptGuid;
+                        repairedProfiles++;
+                    }
+                    else if (string.Equals(
+                                 oldGuid, LegacyVolumeComponentAssemblyGuid,
+                                 StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (!componentScriptGuids.TryGetValue(fileId, out newGuid))
+                        {
+                            throw new InvalidOperationException(
+                                "[GangBeasts Addressables] No URP source-script mapping for " +
+                                "legacy VolumeComponent fileID " + fileId + " in " + file);
+                        }
+                        repairedComponents++;
+                    }
+                    else
+                    {
+                        return match.Value;
+                    }
+
+                    return "m_Script: {fileID: 11500000, guid: " + newGuid + ", type: 3}";
+                });
+
+                if (updated != original)
+                {
+                    File.WriteAllText(file, updated);
+                    string relative = file.Substring(Application.dataPath.Length + 1)
+                        .Replace('\\\\', '/');
+                    changedPaths.Add("Assets/" + relative);
+                }
+            }
+
+            foreach (string assetPath in changedPaths)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            }
+            if (changedPaths.Count > 0)
+            {
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            Debug.Log(
+                "[GangBeasts Addressables] Repaired compiled-assembly URP script references: " +
+                repairedProfiles + " VolumeProfile references, " +
+                repairedComponents + " VolumeComponent references across " +
+                changedPaths.Count + " serialized assets.");
+        }
+
         private static readonly HashSet<string> SerializedExtensions =
             new HashSet<string>(StringComparer.OrdinalIgnoreCase)
             {
