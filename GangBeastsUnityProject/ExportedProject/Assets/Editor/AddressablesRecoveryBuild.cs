@@ -28,11 +28,11 @@ namespace GangBeasts.CI
         private const string LegacyVolumeProfileAssemblyGuid = "57c9a3e5193e26c4b968cc86e528416d";
 
         private static readonly Regex MonoScriptReference =
-            new Regex(@"m_Script:\\s*\\{fileID:\\s*(-?\\d+),\\s*guid:\\s*([0-9a-fA-F]{32}),\\s*type:\\s*3\\}",
+            new Regex(@"m_Script:\s*\{fileID:\s*(-?\d+),\s*guid:\s*([0-9a-fA-F]{32}),\s*type:\s*3\}",
                 RegexOptions.Compiled);
 
         private static readonly Regex SerializedAssetName =
-            new Regex(@"(?m)^\\s*m_Name:\\s*(.+?)\\s*$", RegexOptions.Compiled);
+            new Regex(@"(?m)^\s*m_Name:\s*(.+?)\s*$", RegexOptions.Compiled);
 
         private static string GetUrpVolumeScriptGuid(string className, string projectRoot)
         {
