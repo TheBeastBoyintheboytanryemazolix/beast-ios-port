@@ -132,6 +132,209 @@ namespace GangBeasts.CI
             return guid;
         }
 
+        private const string LegacyUguiAssemblyGuid = "d3e719b59ab71ba3f6b398058c866280";
+
+        private static readonly Dictionary<string, string> UguiScriptPaths =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "AspectRatioFitter", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/AspectRatioFitter.cs" },
+                { "Button", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Button.cs" },
+                { "CanvasScaler", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/CanvasScaler.cs" },
+                { "ContentSizeFitter", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/ContentSizeFitter.cs" },
+                { "Dropdown", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Dropdown.cs" },
+                { "EventSystem", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/EventSystem.cs" },
+                { "EventTrigger", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/EventTrigger.cs" },
+                { "GraphicRaycaster", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/GraphicRaycaster.cs" },
+                { "GridLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/GridLayoutGroup.cs" },
+                { "HorizontalLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/HorizontalLayoutGroup.cs" },
+                { "Image", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs" },
+                { "InputField", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/InputField.cs" },
+                { "LayoutElement", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/LayoutElement.cs" },
+                { "Mask", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Mask.cs" },
+                { "Outline", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Outline.cs" },
+                { "RawImage", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/RawImage.cs" },
+                { "RectMask2D", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/RectMask2D.cs" },
+                { "Scrollbar", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Scrollbar.cs" },
+                { "ScrollRect", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/ScrollRect.cs" },
+                { "Shadow", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Shadow.cs" },
+                { "Slider", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Slider.cs" },
+                { "StandaloneInputModule", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/InputModules/StandaloneInputModule.cs" },
+                { "Text", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Text.cs" },
+                { "Toggle", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Toggle.cs" },
+                { "ToggleGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/ToggleGroup.cs" },
+                { "VerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/VerticalLayoutGroup.cs" }
+            };
+
+        private static readonly Dictionary<string, string> UguiFileIdClasses =
+            new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                { "-900027084", "Shadow" },
+                { "1392445389", "Button" },
+                { "-765806418", "Image" },
+                { "-98529514", "RawImage" },
+                { "-405508275", "HorizontalLayoutGroup" },
+                { "1297475563", "VerticalLayoutGroup" },
+                { "708705254", "Text" },
+                { "1301386320", "GraphicRaycaster" },
+                { "1679637790", "LayoutElement" },
+                { "-1862395651", "EventTrigger" },
+                { "1980459831", "CanvasScaler" },
+                { "-113659843", "Slider" },
+                { "1741964061", "ContentSizeFitter" },
+                { "-1254083943", "AspectRatioFitter" },
+                { "-1200242548", "Mask" },
+                { "-234403039", "Toggle" },
+                { "575553740", "InputField" },
+                { "-2095666955", "GridLayoutGroup" }
+            };
+
+        private static bool HasUguiField(string yamlBlock, string field)
+        {
+            return Regex.IsMatch(
+                yamlBlock,
+                @"(?m)^\\s{2}" + Regex.Escape(field) + @":");
+        }
+
+        private static string InferUguiScriptClass(string yamlBlock, string fileId)
+        {
+            if (HasUguiField(yamlBlock, "m_Template")) return "Dropdown";
+            if (HasUguiField(yamlBlock, "m_NumberOfSteps")) return "Scrollbar";
+            if (HasUguiField(yamlBlock, "m_Content") &&
+                HasUguiField(yamlBlock, "m_MovementType")) return "ScrollRect";
+            if (HasUguiField(yamlBlock, "m_Softness") &&
+                HasUguiField(yamlBlock, "m_Padding")) return "RectMask2D";
+            if (HasUguiField(yamlBlock, "m_IgnoreReversedGraphics")) return "GraphicRaycaster";
+            if (HasUguiField(yamlBlock, "m_IgnoreLayout")) return "LayoutElement";
+            if (HasUguiField(yamlBlock, "m_FontData")) return "Text";
+            if (HasUguiField(yamlBlock, "m_TextComponent") &&
+                HasUguiField(yamlBlock, "m_Placeholder")) return "InputField";
+            if (HasUguiField(yamlBlock, "m_UiScaleMode")) return "CanvasScaler";
+            if (HasUguiField(yamlBlock, "m_Delegates")) return "EventTrigger";
+            if (HasUguiField(yamlBlock, "m_ShowMaskGraphic")) return "Mask";
+            if (HasUguiField(yamlBlock, "m_AspectMode")) return "AspectRatioFitter";
+            if (HasUguiField(yamlBlock, "m_HorizontalFit")) return "ContentSizeFitter";
+            if (HasUguiField(yamlBlock, "m_FillRect")) return "Slider";
+            if (HasUguiField(yamlBlock, "m_IsOn") &&
+                HasUguiField(yamlBlock, "m_OnValueChanged")) return "Toggle";
+            if (HasUguiField(yamlBlock, "m_OnClick")) return "Button";
+            if (HasUguiField(yamlBlock, "m_StartCorner")) return "GridLayoutGroup";
+            if (HasUguiField(yamlBlock, "m_Sprite") &&
+                HasUguiField(yamlBlock, "m_FillCenter")) return "Image";
+            if (HasUguiField(yamlBlock, "m_Texture") &&
+                HasUguiField(yamlBlock, "m_UVRect")) return "RawImage";
+            if (HasUguiField(yamlBlock, "m_EffectColor") &&
+                HasUguiField(yamlBlock, "m_EffectDistance")) return "Shadow";
+            if (HasUguiField(yamlBlock, "m_FirstSelected")) return "EventSystem";
+            if (HasUguiField(yamlBlock, "m_HorizontalAxis") &&
+                HasUguiField(yamlBlock, "m_SubmitButton")) return "StandaloneInputModule";
+
+            throw new InvalidOperationException(
+                "[GangBeasts Addressables] Cannot infer Unity UI script class for legacy fileID " +
+                fileId + ". YAML component fields: " +
+                string.Join(", ", Regex.Matches(yamlBlock, @"(?m)^\\s{2}([A-Za-z_]\\w*):")
+                    .Cast<Match>().Select(match => match.Groups[1].Value).Distinct().ToArray()));
+        }
+
+        private static string GetUguiScriptGuid(string className)
+        {
+            if (!UguiScriptPaths.TryGetValue(className, out string scriptPath))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] No uGUI source-script path is registered for " +
+                    className);
+            }
+
+            MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
+            if (script == null)
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] uGUI source script is not imported: " + scriptPath);
+            }
+
+            string guid = AssetDatabase.AssetPathToGUID(scriptPath);
+            if (string.IsNullOrEmpty(guid))
+            {
+                throw new InvalidOperationException(
+                    "[GangBeasts Addressables] uGUI source script has no AssetDatabase GUID: " +
+                    scriptPath);
+            }
+            return guid;
+        }
+
+        public static void RepairUguiScriptReferences()
+        {
+            int repaired = 0;
+            var changedPaths = new List<string>();
+            foreach (string file in Directory.GetFiles(
+                         Application.dataPath, "*", SearchOption.AllDirectories))
+            {
+                string extension = Path.GetExtension(file);
+                if (!string.Equals(extension, ".asset", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".prefab", StringComparison.OrdinalIgnoreCase) &&
+                    !string.Equals(extension, ".unity", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                string original = File.ReadAllText(file);
+                if (original.IndexOf(LegacyUguiAssemblyGuid, StringComparison.OrdinalIgnoreCase) < 0)
+                {
+                    continue;
+                }
+
+                string updated = MonoScriptReference.Replace(original, match =>
+                {
+                    if (!string.Equals(
+                            match.Groups[2].Value,
+                            LegacyUguiAssemblyGuid,
+                            StringComparison.OrdinalIgnoreCase))
+                    {
+                        return match.Value;
+                    }
+
+                    string fileId = match.Groups[1].Value;
+                    string className;
+                    if (!UguiFileIdClasses.TryGetValue(fileId, out className))
+                    {
+                        int blockStart = original.LastIndexOf(
+                            "--- !u!", match.Index, StringComparison.Ordinal);
+                        int blockEnd = original.IndexOf(
+                            "--- !u!", match.Index + match.Length, StringComparison.Ordinal);
+                        if (blockStart < 0) blockStart = 0;
+                        if (blockEnd < 0) blockEnd = original.Length;
+                        string block = original.Substring(blockStart, blockEnd - blockStart);
+                        className = InferUguiScriptClass(block, fileId);
+                    }
+
+                    string guid = GetUguiScriptGuid(className);
+                    repaired++;
+                    return "m_Script: {fileID: 11500000, guid: " + guid + ", type: 3}";
+                });
+
+                if (updated != original)
+                {
+                    File.WriteAllText(file, updated);
+                    string relative = file.Substring(Application.dataPath.Length + 1)
+                        .Replace('\\\\', '/');
+                    changedPaths.Add("Assets/" + relative);
+                }
+            }
+
+            foreach (string assetPath in changedPaths)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+            }
+            if (changedPaths.Count > 0)
+            {
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
+            }
+
+            Debug.Log(
+                "[GangBeasts Addressables] Repaired legacy UnityEngine.UI assembly references: " +
+                repaired + " components across " + changedPaths.Count + " serialized assets.");
+        }
+
         public static void RepairUrpVolumeScriptReferences()
         {
             const string profileScriptPath =
