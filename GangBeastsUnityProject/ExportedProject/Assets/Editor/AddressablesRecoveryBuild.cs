@@ -34,16 +34,36 @@ namespace GangBeasts.CI
         private static readonly Regex SerializedAssetName =
             new Regex(@"(?m)^\s*m_Name:\s*(.+?)\s*$", RegexOptions.Compiled);
 
-        private static string GetUrpVolumeScriptGuid(string className)
+        private static string GetUrpRuntimeScriptGuid(string className, string fileId)
         {
             // Most VolumeComponent subclasses live in Runtime/Overrides. Other
             // serialized URP ScriptableObjects such as PostProcessData live in
             // Runtime/Data, so fall back to an exact MonoScript name match within
             // the imported URP package.
-            string scriptPath = className == "PostProcessData"
-                ? "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.cs"
-                : "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
-                  className + ".cs";
+            string scriptPath;
+            if (fileId == "-1575395517")
+            {
+                // AssetRipper retained the assembly fileID but named renderer
+                // assets after their source asset rather than the script type.
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/UniversalRendererData.cs";
+            }
+            else if (className == "PostProcessData")
+            {
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.cs";
+            }
+            else if (className == "UniversalRenderPipelineGlobalSettings")
+            {
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/UniversalRenderPipelineGlobalSettings.cs";
+            }
+            else
+            {
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
+                    className + ".cs";
+            }
             MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
             if (script == null)
             {
@@ -122,13 +142,13 @@ namespace GangBeasts.CI
                     "[GangBeasts Addressables] URP VolumeProfile source script has no GUID.");
             }
 
-            // Build a fileID-to-source-GUID map from the recovered individual
-            // VolumeComponent assets. All original components share one DLL GUID,
-            // with their type identity encoded in fileID.
+            // Build a fileID-to-source-GUID map from every recovered ScriptableObject
+            // asset. The original URP runtime DLL GUID is shared by VolumeComponents,
+            // renderer data, PostProcessData and other URP types; fileID identifies
+            // the concrete type.
             var componentScriptGuids = new Dictionary<string, string>(StringComparer.Ordinal);
-            string monoBehaviourRoot = Path.Combine(Application.dataPath, "MonoBehaviour");
             foreach (string file in Directory.GetFiles(
-                         monoBehaviourRoot, "*.asset", SearchOption.AllDirectories))
+                         Application.dataPath, "*.asset", SearchOption.AllDirectories))
             {
                 string yaml = File.ReadAllText(file);
                 Match scriptMatch = MonoScriptReference.Match(yaml);
@@ -149,7 +169,7 @@ namespace GangBeasts.CI
                 }
 
                 string className = nameMatch.Groups[1].Value.Trim().Trim('"');
-                string sourceGuid = GetUrpVolumeScriptGuid(className);
+                string sourceGuid = GetUrpRuntimeScriptGuid(className, fileId);
                 string fileId = scriptMatch.Groups[1].Value;
                 if (componentScriptGuids.TryGetValue(fileId, out string existingGuid) &&
                     !string.Equals(existingGuid, sourceGuid, StringComparison.OrdinalIgnoreCase))
