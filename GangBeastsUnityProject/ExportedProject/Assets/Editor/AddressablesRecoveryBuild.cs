@@ -197,6 +197,7 @@ namespace GangBeasts.CI
 
         private static string InferUguiScriptClass(string yamlBlock, string fileId)
         {
+            if (HasUguiField(yamlBlock, "m_AllowSwitchOff")) return "ToggleGroup";
             if (HasUguiField(yamlBlock, "m_Template")) return "Dropdown";
             if (HasUguiField(yamlBlock, "m_NumberOfSteps")) return "Scrollbar";
             if (HasUguiField(yamlBlock, "m_Content") &&
