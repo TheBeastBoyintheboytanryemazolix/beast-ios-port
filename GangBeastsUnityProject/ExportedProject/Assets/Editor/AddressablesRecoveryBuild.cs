@@ -192,7 +192,7 @@ namespace GangBeasts.CI
         {
             return Regex.IsMatch(
                 yamlBlock,
-                @"(?m)^\\s{2}" + Regex.Escape(field) + @":");
+                @"(?m)^\s{2}" + Regex.Escape(field) + @":");
         }
 
         private static string InferUguiScriptClass(string yamlBlock, string fileId)
@@ -230,7 +230,7 @@ namespace GangBeasts.CI
 
             var fieldNames = new List<string>();
             foreach (Match fieldMatch in Regex.Matches(
-                         yamlBlock, @"(?m)^\\s{2}([A-Za-z_]\\w*):"))
+                         yamlBlock, @"(?m)^\s{2}([A-Za-z_]\w*):"))
             {
                 string fieldName = fieldMatch.Groups[1].Value;
                 if (!fieldNames.Contains(fieldName)) fieldNames.Add(fieldName);
@@ -322,7 +322,7 @@ namespace GangBeasts.CI
                 {
                     File.WriteAllText(file, updated);
                     string relative = file.Substring(Application.dataPath.Length + 1)
-                        .Replace('\\\\', '/');
+                        .Replace('\\', '/');
                     changedPaths.Add("Assets/" + relative);
                 }
             }
