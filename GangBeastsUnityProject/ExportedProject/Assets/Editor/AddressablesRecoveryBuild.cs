@@ -40,9 +40,10 @@ namespace GangBeasts.CI
             // serialized URP ScriptableObjects such as PostProcessData live in
             // Runtime/Data, so fall back to an exact MonoScript name match within
             // the imported URP package.
-            string scriptPath =
-                "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
-                className + ".cs";
+            string scriptPath = className == "PostProcessData"
+                ? "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.cs"
+                : "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
+                  className + ".cs";
             MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
             if (script == null)
             {
