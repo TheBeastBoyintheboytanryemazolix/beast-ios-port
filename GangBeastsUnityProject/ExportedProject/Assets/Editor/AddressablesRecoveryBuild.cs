@@ -228,11 +228,18 @@ namespace GangBeasts.CI
             if (HasUguiField(yamlBlock, "m_HorizontalAxis") &&
                 HasUguiField(yamlBlock, "m_SubmitButton")) return "StandaloneInputModule";
 
+            var fieldNames = new List<string>();
+            foreach (Match fieldMatch in Regex.Matches(
+                         yamlBlock, @"(?m)^\\s{2}([A-Za-z_]\\w*):"))
+            {
+                string fieldName = fieldMatch.Groups[1].Value;
+                if (!fieldNames.Contains(fieldName)) fieldNames.Add(fieldName);
+            }
+
             throw new InvalidOperationException(
                 "[GangBeasts Addressables] Cannot infer Unity UI script class for legacy fileID " +
                 fileId + ". YAML component fields: " +
-                string.Join(", ", Regex.Matches(yamlBlock, @"(?m)^\\s{2}([A-Za-z_]\\w*):")
-                    .Cast<Match>().Select(match => match.Groups[1].Value).Distinct().ToArray()));
+                string.Join(", ", fieldNames.ToArray()));
         }
 
         private static string GetUguiScriptGuid(string className)
