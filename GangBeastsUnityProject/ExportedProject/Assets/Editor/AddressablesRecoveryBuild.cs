@@ -41,7 +41,15 @@ namespace GangBeasts.CI
             // Runtime/Data, so fall back to an exact MonoScript name match within
             // the imported URP package.
             string scriptPath;
-            if (fileId == "-1575395517")
+            if (fileId == "-549186028")
+            {
+                // Recovered pipeline assets keep their original assembly fileID,
+                // but m_Name is the asset name (for example GB_Android_URP), not
+                // the MonoScript class name. Resolve the actual URP asset type.
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/Data/UniversalRenderPipelineAsset.cs";
+            }
+            else if (fileId == "-1575395517")
             {
                 // AssetRipper retained the assembly fileID but named renderer
                 // assets after their source asset rather than the script type.
