@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
+using UnityEditor.Callbacks;
 using UnityEditor.iOS.Xcode;
 using ReflectionAssembly = System.Reflection.Assembly;
 using ReflectionBindingFlags = System.Reflection.BindingFlags;
