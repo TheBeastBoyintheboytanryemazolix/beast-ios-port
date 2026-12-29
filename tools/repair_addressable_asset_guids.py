@@ -62,6 +62,17 @@ MANUAL_TARGETS = {
     "530a8849027bda4448f7dbd48f933d1e": "Assets/GameObject/PersistantButtonPair-Left.prefab",
     "19fe3368697221c40bc927b4bbfbaa0f": "Assets/MonoBehaviour/MenuInputConfig.asset",
     "5d3f50bc6954a514da147beb69964794": "Assets/MonoBehaviour/LoadingConfig.asset",
+
+    # Top-level resource caches referenced by GlobalSceneLoader in _bootScene.
+    # These were separate AddressableDataCache assets in the original project;
+    # the AssetRipper export retained their payloads under the matching list names
+    # but assigned new local GUIDs. Map the original boot-scene references so the
+    # initial dependency download has valid keys for all five core resource sets.
+    "39b2495a0a31a9044aa80aeb166ab09d": "Assets/MonoBehaviour/UILists.asset",
+    "a7fc2445ab774424e942462e88cc1d19": "Assets/MonoBehaviour/DataList.asset",
+    "22abf04e6e5bb2848b5f351cf53a799b": "Assets/MonoBehaviour/BeastList.asset",
+    "7e1ed79dc892378498f1a16d066efdef": "Assets/MonoBehaviour/GraphicsList.asset",
+    "63158c764921610488e10f4a18fa5d68": "Assets/MonoBehaviour/PlatformList.asset",
 }
 
 TEXT_ASSET_EXTENSIONS = {
