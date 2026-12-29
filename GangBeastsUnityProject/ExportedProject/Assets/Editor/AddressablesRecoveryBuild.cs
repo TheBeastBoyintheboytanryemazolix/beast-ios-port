@@ -137,32 +137,32 @@ namespace GangBeasts.CI
         private static readonly Dictionary<string, string> UguiScriptPaths =
             new Dictionary<string, string>(StringComparer.Ordinal)
             {
-                { "AspectRatioFitter", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/AspectRatioFitter.cs" },
-                { "Button", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Button.cs" },
-                { "CanvasScaler", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/CanvasScaler.cs" },
-                { "ContentSizeFitter", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/ContentSizeFitter.cs" },
-                { "Dropdown", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Dropdown.cs" },
-                { "EventSystem", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/EventSystem.cs" },
-                { "EventTrigger", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/EventTrigger.cs" },
-                { "GraphicRaycaster", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/GraphicRaycaster.cs" },
-                { "GridLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/GridLayoutGroup.cs" },
-                { "HorizontalLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/HorizontalLayoutGroup.cs" },
-                { "Image", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Image.cs" },
-                { "InputField", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/InputField.cs" },
-                { "LayoutElement", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/LayoutElement.cs" },
-                { "Mask", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Mask.cs" },
-                { "Outline", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Outline.cs" },
-                { "RawImage", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/RawImage.cs" },
-                { "RectMask2D", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/RectMask2D.cs" },
-                { "Scrollbar", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Scrollbar.cs" },
-                { "ScrollRect", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/ScrollRect.cs" },
-                { "Shadow", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/VertexModifiers/Shadow.cs" },
-                { "Slider", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Slider.cs" },
-                { "StandaloneInputModule", "Packages/com.unity.ugui/Runtime/UGUI/EventSystem/InputModules/StandaloneInputModule.cs" },
-                { "Text", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Text.cs" },
-                { "Toggle", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Toggle.cs" },
-                { "ToggleGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/ToggleGroup.cs" },
-                { "VerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UGUI/UI/Core/Layout/VerticalLayoutGroup.cs" }
+                { "AspectRatioFitter", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/AspectRatioFitter.cs" },
+                { "Button", "Packages/com.unity.ugui/Runtime/UI/Core/Button.cs" },
+                { "CanvasScaler", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/CanvasScaler.cs" },
+                { "ContentSizeFitter", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/ContentSizeFitter.cs" },
+                { "Dropdown", "Packages/com.unity.ugui/Runtime/UI/Core/Dropdown.cs" },
+                { "EventSystem", "Packages/com.unity.ugui/Runtime/EventSystem/EventSystem.cs" },
+                { "EventTrigger", "Packages/com.unity.ugui/Runtime/EventSystem/EventTrigger.cs" },
+                { "GraphicRaycaster", "Packages/com.unity.ugui/Runtime/UI/Core/GraphicRaycaster.cs" },
+                { "GridLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/GridLayoutGroup.cs" },
+                { "HorizontalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/HorizontalLayoutGroup.cs" },
+                { "Image", "Packages/com.unity.ugui/Runtime/UI/Core/Image.cs" },
+                { "InputField", "Packages/com.unity.ugui/Runtime/UI/Core/InputField.cs" },
+                { "LayoutElement", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/LayoutElement.cs" },
+                { "Mask", "Packages/com.unity.ugui/Runtime/UI/Core/Mask.cs" },
+                { "Outline", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/Outline.cs" },
+                { "RawImage", "Packages/com.unity.ugui/Runtime/UI/Core/RawImage.cs" },
+                { "RectMask2D", "Packages/com.unity.ugui/Runtime/UI/Core/RectMask2D.cs" },
+                { "Scrollbar", "Packages/com.unity.ugui/Runtime/UI/Core/Scrollbar.cs" },
+                { "ScrollRect", "Packages/com.unity.ugui/Runtime/UI/Core/ScrollRect.cs" },
+                { "Shadow", "Packages/com.unity.ugui/Runtime/UI/Core/VertexModifiers/Shadow.cs" },
+                { "Slider", "Packages/com.unity.ugui/Runtime/UI/Core/Slider.cs" },
+                { "StandaloneInputModule", "Packages/com.unity.ugui/Runtime/EventSystem/InputModules/StandaloneInputModule.cs" },
+                { "Text", "Packages/com.unity.ugui/Runtime/UI/Core/Text.cs" },
+                { "Toggle", "Packages/com.unity.ugui/Runtime/UI/Core/Toggle.cs" },
+                { "ToggleGroup", "Packages/com.unity.ugui/Runtime/UI/Core/ToggleGroup.cs" },
+                { "VerticalLayoutGroup", "Packages/com.unity.ugui/Runtime/UI/Core/Layout/VerticalLayoutGroup.cs" }
             };
 
         private static readonly Dictionary<string, string> UguiFileIdClasses =
@@ -405,8 +405,8 @@ namespace GangBeasts.CI
                 }
 
                 string className = nameMatch.Groups[1].Value.Trim().Trim('"');
-                string sourceGuid = GetUrpRuntimeScriptGuid(className, fileId);
                 string fileId = scriptMatch.Groups[1].Value;
+                string sourceGuid = GetUrpRuntimeScriptGuid(className, fileId);
                 if (componentScriptGuids.TryGetValue(fileId, out string existingGuid) &&
                     !string.Equals(existingGuid, sourceGuid, StringComparison.OrdinalIgnoreCase))
                 {
