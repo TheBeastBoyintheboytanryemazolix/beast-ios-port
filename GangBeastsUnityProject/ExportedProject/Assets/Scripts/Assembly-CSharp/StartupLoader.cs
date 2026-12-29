@@ -108,11 +108,15 @@ public class StartupLoader : MonoBehaviour
 	private bool Ready()
 	{
 		// The boot-scene GlobalSceneLoader is destroyed when LoadMenu switches
-		// to the menu scene. Do not use its Instance as a menu readiness gate:
-		// the native StartupLoader.Ready implementation does not depend on it.
+		// to the menu scene. Do not use its Instance as a menu readiness gate.
 		BasePlatformManager manager = BasePlatformManager.Instance;
 		bool platformReady = PlatformBootstrapper.IsReady;
 		bool managerReady = manager != null;
+		bool entitlementChecked = managerReady && BasePlatformManager.EntitlementChecked;
+		bool entitlementReady = managerReady && BasePlatformManager.HasEntitlement;
+		bool saveReady = false;
+		bool costumesReady = false;
+		bool storageReady = false;
 
 		int readyCount = 0;
 		int total;
@@ -121,18 +125,16 @@ public class StartupLoader : MonoBehaviour
 		{
 			SaveLoad save = SaveLoad.I;
 			CostumePool pool = CostumePool.I;
-			bool saveReady = save != null && save.HasLoaded;
-			bool costumesReady = pool != null && !pool.IsLoading;
-			bool storageReady = managerReady && !manager.IsLocalLoading && !manager.IsLoadBlocked;
-			bool entitlementReady = managerReady &&
-				BasePlatformManager.EntitlementChecked && BasePlatformManager.HasEntitlement;
+			saveReady = save != null && save.HasLoaded;
+			costumesReady = pool != null && !pool.IsLoading;
+			storageReady = managerReady && !manager.IsLocalLoading && !manager.IsLoadBlocked;
 
 			if (platformReady) readyCount++;
 			if (managerReady) readyCount++;
 			if (saveReady) readyCount++;
 			if (costumesReady) readyCount++;
 			if (storageReady) readyCount++;
-			if (entitlementReady) readyCount++;
+			if (entitlementChecked && entitlementReady) readyCount++;
 			total = 6;
 		}
 		else
@@ -145,9 +147,7 @@ public class StartupLoader : MonoBehaviour
 		}
 
 		if (_loadBar != null)
-		{
 			_loadBar.value = Mathf.Clamp01((float)readyCount / total);
-		}
 
 		_loadedSaveData = _loadType == LoadType.Load && SaveLoad.I != null && SaveLoad.I.HasLoaded;
 		StartupDiagnostics.LogReadiness(gameObject.name + "#" + GetInstanceID(),
@@ -182,10 +182,26 @@ public class StartupLoader : MonoBehaviour
 	}
 
 	private void StartupEvent()
+	{
+		StartupDiagnostics.Log("StartupEvent invoked for " + gameObject.name +
+			"; PassedEventNull=" + (PassedEvent == null) +
+			"; persistentListeners=" + (PassedEvent == null ? 0 : PassedEvent.GetPersistentEventCount()));
+		if (PassedEvent == null)
 		{
-
-			if (PassedEvent != null) PassedEvent.Invoke();
+			StartupDiagnostics.Log("WARNING: PassedEvent is null for " + gameObject.name);
+			return;
 		}
+		try
+		{
+			PassedEvent.Invoke();
+			StartupDiagnostics.Log("PassedEvent.Invoke completed for " + gameObject.name);
+		}
+		catch (Exception exception)
+		{
+			StartupDiagnostics.Log("PassedEvent.Invoke EXCEPTION: " + exception);
+			throw;
+		}
+	}
 
 	private void PS4OldSaveLayoutChange(string[] obj)
 	{
