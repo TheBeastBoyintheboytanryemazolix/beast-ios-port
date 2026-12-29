@@ -74,10 +74,10 @@ namespace GangBeasts.CI
                 }
                 else if (matches.Count > 1)
                 {
-                    string[] preferred = matches.FindAll(
+                    List<string> preferred = matches.FindAll(
                         candidate => candidate.Contains("/Runtime/Overrides/") ||
-                                     candidate.Contains("/Runtime/Data/")).ToArray();
-                    if (preferred.Length == 1)
+                                     candidate.Contains("/Runtime/Data/"));
+                    if (preferred.Count == 1)
                     {
                         scriptPath = preferred[0];
                         script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
