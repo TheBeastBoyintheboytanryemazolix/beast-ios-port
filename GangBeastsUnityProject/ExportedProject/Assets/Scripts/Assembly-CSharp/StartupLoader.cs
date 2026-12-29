@@ -90,44 +90,62 @@ public class StartupLoader : MonoBehaviour
 		}
 
 	private bool Ready()
+	{
+		// The boot-scene GlobalSceneLoader is destroyed when LoadMenu switches
+		// to the menu scene. Do not use its Instance as a menu readiness gate:
+		// the native StartupLoader.Ready implementation does not depend on it.
+		BasePlatformManager manager = BasePlatformManager.Instance;
+		bool platformReady = PlatformBootstrapper.IsReady;
+		bool managerReady = manager != null;
+
+		int readyCount = 0;
+		int total;
+
+		if (_loadType == LoadType.Load)
 		{
-
-			bool platformReady = PlatformBootstrapper.IsReady;
-			bool resourcesReady = GlobalSceneLoader.Instance != null && GlobalSceneLoader.Instance.StartResourcesLoaded;
-			CostumePool pool = CostumePool.I;
-			bool costumesReady = pool != null && !pool.IsLoading;
 			SaveLoad save = SaveLoad.I;
+			CostumePool pool = CostumePool.I;
 			bool saveReady = save != null && save.HasLoaded;
-			_loadedSaveData = saveReady;
+			bool costumesReady = pool != null && !pool.IsLoading;
+			bool storageReady = managerReady && !manager.IsLocalLoading && !manager.IsLoadBlocked;
+			bool entitlementReady = managerReady &&
+				BasePlatformManager.EntitlementChecked && BasePlatformManager.HasEntitlement;
 
-			int readyCount = 0;
 			if (platformReady) readyCount++;
-			if (resourcesReady) readyCount++;
-			if (costumesReady) readyCount++;
+			if (managerReady) readyCount++;
 			if (saveReady) readyCount++;
-
-			int total = 4;
-			if (_loadType == LoadType.Load)
-			{
-				BasePlatformManager manager = BasePlatformManager.Instance;
-				bool storageReady = manager == null || (!manager.IsLocalLoading && !manager.IsLoadBlocked);
-				bool entitlementReady = manager == null ||
-					(BasePlatformManager.EntitlementChecked && BasePlatformManager.HasEntitlement);
-				if (storageReady) readyCount++;
-				if (entitlementReady) readyCount++;
-				total = 6;
-			}
-
-			bool lobbyReady = !_runOnLobbySetup || BasePlatformManager.GameSetup;
-			if (_runOnLobbySetup)
-			{
-				total++;
-				if (lobbyReady) readyCount++;
-			}
-
-			if (_loadBar != null) _loadBar.value = Mathf.Clamp01((float)readyCount / total);
-			return readyCount == total && lobbyReady;
+			if (costumesReady) readyCount++;
+			if (storageReady) readyCount++;
+			if (entitlementReady) readyCount++;
+			total = 6;
 		}
+		else
+		{
+			bool entitlementChecked = managerReady && BasePlatformManager.EntitlementChecked;
+			bool entitlementReady = managerReady && BasePlatformManager.HasEntitlement;
+
+			if (platformReady) readyCount++;
+			if (managerReady) readyCount++;
+			if (entitlementChecked) readyCount++;
+			if (entitlementReady) readyCount++;
+			total = 4;
+		}
+
+		bool lobbyReady = !_runOnLobbySetup || BasePlatformManager.GameSetup;
+		if (_runOnLobbySetup)
+		{
+			total++;
+			if (lobbyReady) readyCount++;
+		}
+
+		if (_loadBar != null)
+		{
+			_loadBar.value = Mathf.Clamp01((float)readyCount / total);
+		}
+
+		_loadedSaveData = _loadType == LoadType.Load && SaveLoad.I != null && SaveLoad.I.HasLoaded;
+		return readyCount == total && lobbyReady;
+	}
 
 	public void CheckReady()
 		{
