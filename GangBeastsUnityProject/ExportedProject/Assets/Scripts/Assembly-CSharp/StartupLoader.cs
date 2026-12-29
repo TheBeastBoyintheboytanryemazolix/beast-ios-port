@@ -131,20 +131,13 @@ public class StartupLoader : MonoBehaviour
 			total = 4;
 		}
 
-		bool lobbyReady = !_runOnLobbySetup || BasePlatformManager.GameSetup;
-		if (_runOnLobbySetup)
-		{
-			total++;
-			if (lobbyReady) readyCount++;
-		}
-
 		if (_loadBar != null)
 		{
 			_loadBar.value = Mathf.Clamp01((float)readyCount / total);
 		}
 
 		_loadedSaveData = _loadType == LoadType.Load && SaveLoad.I != null && SaveLoad.I.HasLoaded;
-		return readyCount == total && lobbyReady;
+		return readyCount == total;
 	}
 
 	public void CheckReady()
