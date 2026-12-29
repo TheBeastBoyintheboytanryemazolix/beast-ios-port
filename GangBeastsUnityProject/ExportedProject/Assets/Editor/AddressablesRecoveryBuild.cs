@@ -34,15 +34,14 @@ namespace GangBeasts.CI
         private static readonly Regex SerializedAssetName =
             new Regex(@"(?m)^\s*m_Name:\s*(.+?)\s*$", RegexOptions.Compiled);
 
-        private static string GetUrpVolumeScriptGuid(string className, string projectRoot)
+        private static string GetUrpVolumeScriptGuid(string className)
         {
             string scriptPath =
                 "Packages/com.unity.render-pipelines.universal/Runtime/Overrides/" +
                 className + ".cs";
-            string absolutePath = Path.Combine(
-                projectRoot, scriptPath.Replace('/', Path.DirectorySeparatorChar));
+            MonoScript script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
 
-            if (!File.Exists(absolutePath))
+            if (script == null)
             {
                 string[] candidates = AssetDatabase.FindAssets(className + " t:MonoScript");
                 for (int i = 0; i < candidates.Length; i++)
@@ -57,17 +56,16 @@ namespace GangBeasts.CI
                             StringComparison.Ordinal))
                     {
                         scriptPath = candidate;
-                        absolutePath = Path.Combine(
-                            projectRoot, scriptPath.Replace('/', Path.DirectorySeparatorChar));
-                        break;
+                        script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
+                        if (script != null) break;
                     }
                 }
             }
 
-            if (!File.Exists(absolutePath))
+            if (script == null)
             {
                 throw new InvalidOperationException(
-                    "[GangBeasts Addressables] Could not find URP VolumeComponent source script for '" +
+                    "[GangBeasts Addressables] Could not find imported URP VolumeComponent source script for '" +
                     className + "'. Expected " + scriptPath);
             }
 
@@ -85,12 +83,12 @@ namespace GangBeasts.CI
             string projectRoot = Directory.GetParent(Application.dataPath).FullName;
             const string profileScriptPath =
                 "Packages/com.unity.render-pipelines.core/Runtime/Volume/VolumeProfile.cs";
-            string profileAbsolutePath = Path.Combine(
-                projectRoot, profileScriptPath.Replace('/', Path.DirectorySeparatorChar));
-            if (!File.Exists(profileAbsolutePath))
+            MonoScript profileScript =
+                AssetDatabase.LoadAssetAtPath<MonoScript>(profileScriptPath);
+            if (profileScript == null)
             {
                 throw new InvalidOperationException(
-                    "[GangBeasts Addressables] URP VolumeProfile source script is missing: " +
+                    "[GangBeasts Addressables] URP VolumeProfile source script is not imported: " +
                     profileScriptPath);
             }
 
@@ -128,7 +126,7 @@ namespace GangBeasts.CI
                 }
 
                 string className = nameMatch.Groups[1].Value.Trim().Trim('"');
-                string sourceGuid = GetUrpVolumeScriptGuid(className, projectRoot);
+                string sourceGuid = GetUrpVolumeScriptGuid(className);
                 string fileId = scriptMatch.Groups[1].Value;
                 if (componentScriptGuids.TryGetValue(fileId, out string existingGuid) &&
                     !string.Equals(existingGuid, sourceGuid, StringComparison.OrdinalIgnoreCase))
