@@ -435,6 +435,8 @@ namespace GangBeasts.CI
 
                 Debug.Log("[GangBeasts CI] Repairing recovered URP VolumeProfile and VolumeComponent script references.");
                 AddressablesRecoveryBuild.RepairUrpVolumeScriptReferences();
+                Debug.Log("[GangBeasts CI] Repairing recovered UnityEngine.UI script references.");
+                AddressablesRecoveryBuild.RepairUguiScriptReferences();
 
                 Debug.Log("[GangBeasts CI] Validating serialized startup MonoBehaviour references.");
                 ValidateCriticalScriptReferences();
