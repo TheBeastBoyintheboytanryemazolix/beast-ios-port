@@ -66,6 +66,14 @@ namespace GangBeasts.CI
                 scriptPath =
                     "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalLightData.cs";
             }
+            else if (className == "SSAO")
+            {
+                // AssetRipper preserves the renderer-feature asset name "SSAO",
+                // but the URP 12.1 source MonoScript class is
+                // ScreenSpaceAmbientOcclusion in RendererFeatures.
+                scriptPath =
+                    "Packages/com.unity.render-pipelines.universal/Runtime/RendererFeatures/ScreenSpaceAmbientOcclusion.cs";
+            }
             else if (className == "PostProcessData")
             {
                 scriptPath =
