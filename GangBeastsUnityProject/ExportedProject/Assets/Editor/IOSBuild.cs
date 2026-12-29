@@ -4,6 +4,7 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.Compilation;
+using UnityEditor.iOS.Xcode;
 using ReflectionAssembly = System.Reflection.Assembly;
 using ReflectionBindingFlags = System.Reflection.BindingFlags;
 using UnityEngine;
@@ -347,4 +348,26 @@ namespace GangBeasts.CI
             }
         }
     }
+
+    /// <summary>
+    /// Exposes the app's Documents directory through iOS file sharing so the
+    /// persistent startup log can be retrieved from Files/Finder after a test.
+    /// </summary>
+    public sealed class GangBeastsStartupLogFileSharing
+    {
+        [PostProcessBuild(1000)]
+        public static void EnableStartupLogRetrieval(BuildTarget target, string buildPath)
+        {
+            if (target != BuildTarget.iOS) return;
+
+            var plistPath = Path.Combine(buildPath, "Info.plist");
+            var plist = new PlistDocument();
+            plist.ReadFromFile(plistPath);
+            plist.root.SetBoolean("UIFileSharingEnabled", true);
+            plist.root.SetBoolean("LSSupportsOpeningDocumentsInPlace", true);
+            plist.WriteToFile(plistPath);
+            Debug.Log("[GangBeasts CI] Enabled iOS Documents file sharing for gangbeasts-startup.log.");
+        }
+    }
+
 }
