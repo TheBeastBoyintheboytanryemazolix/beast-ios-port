@@ -306,6 +306,57 @@ namespace GangBeasts.CI
             }
         }
 
+        private static void DisableBrokenSsaoForIosBuild()
+        {
+            // The recovered URP renderer feature emits invalid pass-index errors
+            // on Metal at boot. Disable only that optional effect for this iOS
+            // export; leave the recovered renderer and all other features intact.
+            int rendererCount = 0;
+            int ssaoCount = 0;
+            string[] guids = AssetDatabase.FindAssets("t:UniversalRendererData");
+            foreach (string guid in guids)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                ScriptableObject rendererData = AssetDatabase.LoadAssetAtPath<ScriptableObject>(path);
+                if (rendererData == null) continue;
+
+                var type = rendererData.GetType();
+                object featureCollection = null;
+                var property = type.GetProperty("rendererFeatures",
+                    ReflectionBindingFlags.Public | ReflectionBindingFlags.NonPublic | ReflectionBindingFlags.Instance);
+                if (property != null) featureCollection = property.GetValue(rendererData, null);
+                if (featureCollection == null)
+                {
+                    var field = type.GetField("m_RendererFeatures",
+                        ReflectionBindingFlags.Public | ReflectionBindingFlags.NonPublic | ReflectionBindingFlags.Instance);
+                    if (field != null) featureCollection = field.GetValue(rendererData);
+                }
+
+                var features = featureCollection as System.Collections.IEnumerable;
+                if (features == null) continue;
+                rendererCount++;
+                foreach (object feature in features)
+                {
+                    if (feature == null || feature.GetType().Name != "ScreenSpaceAmbientOcclusion") continue;
+                    var setActive = feature.GetType().GetMethod("SetActive",
+                        ReflectionBindingFlags.Public | ReflectionBindingFlags.NonPublic | ReflectionBindingFlags.Instance,
+                        null, new[] { typeof(bool) }, null);
+                    if (setActive != null)
+                    {
+                        setActive.Invoke(feature, new object[] { false });
+                        EditorUtility.SetDirty((UnityEngine.Object)feature);
+                        EditorUtility.SetDirty(rendererData);
+                        ssaoCount++;
+                        Debug.Log("[GangBeasts CI] Disabled broken SSAO renderer feature in " + path);
+                    }
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("[GangBeasts CI] iOS SSAO compatibility pass: renderers=" +
+                      rendererCount + "; disabled features=" + ssaoCount);
+        }
+
         public static void Build()
         {
             try
