@@ -701,16 +701,48 @@ namespace GB.Setup
 				yield break;
 			}
 
-			StartupDiagnostics.Log("GLOBAL LOAD instantiating Global prefab; runtimeKey=" + _globalAssetRef.RuntimeKey);
-			AsyncOperationHandle<GameObject> globalCreator = _globalAssetRef.InstantiateAsync();
+			StartupDiagnostics.Log("GLOBAL LOAD instantiate call entering; runtimeKey=" + _globalAssetRef.RuntimeKey);
+			AsyncOperationHandle<GameObject> globalCreator;
+			try
+			{
+				globalCreator = _globalAssetRef.InstantiateAsync();
+				StartupDiagnostics.Log("GLOBAL LOAD instantiate call returned; valid=" + globalCreator.IsValid() +
+					"; done=" + (globalCreator.IsValid() && globalCreator.IsDone) +
+					"; status=" + (globalCreator.IsValid() ? globalCreator.Status.ToString() : "<invalid>"));
+			}
+			catch (Exception ex)
+			{
+				StartupDiagnostics.Log("GLOBAL LOAD instantiate call threw " + ex.GetType().FullName + ": " + ex);
+				_needsToReload = true;
+				yield break;
+			}
+
+			if (!globalCreator.IsValid())
+			{
+				StartupDiagnostics.Log("GLOBAL LOAD instantiate returned an invalid Addressables handle.");
+				_needsToReload = true;
+				yield break;
+			}
+
+			float nextInstantiateHeartbeat = Time.unscaledTime + 5f;
 			while (!globalCreator.IsDone)
 			{
+				if (Time.unscaledTime >= nextInstantiateHeartbeat)
+				{
+					StartupDiagnostics.Log("GLOBAL LOAD instantiate heartbeat; status=" + globalCreator.Status +
+						"; percent=" + globalCreator.PercentComplete +
+						"; frame=" + Time.frameCount +
+						"; memory=" + UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong());
+					nextInstantiateHeartbeat = Time.unscaledTime + 5f;
+				}
 				if (_loadBar != null)
 				{
 					_loadBar.UpdateLoad(90 + Mathf.RoundToInt(globalCreator.PercentComplete * 10f));
 				}
 				yield return null;
 			}
+			StartupDiagnostics.Log("GLOBAL LOAD instantiate operation completed; status=" + globalCreator.Status +
+				"; resultNull=" + (globalCreator.Result == null));
 
 			if (globalCreator.Status != AsyncOperationStatus.Succeeded || globalCreator.Result == null)
 			{
