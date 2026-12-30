@@ -233,8 +233,10 @@ internal static class StartupDiagnostics
 	private static readonly object FileLock = new object();
 	private static bool _installed;
 	private static string _logPath;
-	private static string _lastReadiness;
 	private static float _lastHeartbeat;
+	private static int _unityLogCount;
+	private static int _errorCount;
+	private static int _warningCount;
 
 	[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
 	private static void Install()
@@ -246,12 +248,30 @@ internal static class StartupDiagnostics
 			_logPath = Path.Combine(Application.persistentDataPath, "gangbeasts-startup.log");
 			Application.logMessageReceivedThreaded += OnUnityLog;
 			SceneManager.sceneLoaded += OnSceneLoaded;
+			SceneManager.sceneUnloaded += OnSceneUnloaded;
+			SceneManager.activeSceneChanged += OnActiveSceneChanged;
+			Application.lowMemory += OnLowMemory;
+			Application.quitting += OnQuitting;
+
+			GameObject host = new GameObject("GangBeastsRuntimeDiagnostics");
+			UnityEngine.Object.DontDestroyOnLoad(host);
+			host.hideFlags = HideFlags.HideInHierarchy;
+			host.AddComponent<GangBeastsRuntimeDiagnosticsHost>();
+
 			Log("Diagnostics installed; path=" + _logPath);
 			Log("Unity=" + Application.unityVersion + "; appVersion=" + Application.version +
 				"; platform=" + Application.platform + "; device=" + SystemInfo.deviceModel +
-				"; os=" + SystemInfo.operatingSystem + "; graphics=" + SystemInfo.graphicsDeviceType);
+				"; os=" + SystemInfo.operatingSystem + "; graphics=" + SystemInfo.graphicsDeviceType +
+				"; graphicsDevice=" + SystemInfo.graphicsDeviceName);
 			Log("persistentDataPath=" + Application.persistentDataPath +
-				"; streamingAssetsPath=" + Application.streamingAssetsPath);
+				"; streamingAssetsPath=" + Application.streamingAssetsPath +
+				"; dataPath=" + Application.dataPath);
+			Log("SYSTEM memorySizeMB=" + SystemInfo.systemMemorySize +
+				"; graphicsMemoryMB=" + SystemInfo.graphicsMemorySize +
+				"; processor=" + SystemInfo.processorType +
+				"; processorCount=" + SystemInfo.processorCount +
+				"; operatingSystemFamily=" + SystemInfo.operatingSystemFamily);
+			LogLoadedScenes("runtime initialization");
 		}
 		catch (Exception exception)
 		{
@@ -268,13 +288,57 @@ internal static class StartupDiagnostics
 
 	internal static void LogReadiness(string source, string state)
 	{
-		string value = source + " " + state;
-		float now = Time.unscaledTime;
-		if (value != _lastReadiness || now - _lastHeartbeat >= 10f)
+		Log("READINESS " + source + " " + state);
+	}
+
+	internal static void Heartbeat(string reason)
+	{
+		Scene active = SceneManager.GetActiveScene();
+		long allocated = 0;
+		long reserved = 0;
+		long unused = 0;
+		try
 		{
-			_lastReadiness = value;
-			_lastHeartbeat = now;
-			Log("READINESS " + value);
+			allocated = UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong();
+			reserved = UnityEngine.Profiling.Profiler.GetTotalReservedMemoryLong();
+			unused = UnityEngine.Profiling.Profiler.GetTotalUnusedReservedMemoryLong();
+		}
+		catch { }
+		Log("HEARTBEAT reason=" + reason +
+			"; realtime=" + Time.realtimeSinceStartup.ToString("F1") +
+			"; frame=" + Time.frameCount +
+			"; timeScale=" + Time.timeScale +
+			"; activeScene=" + active.name + "; scenePath=" + active.path +
+			"; loadedSceneCount=" + SceneManager.sceneCount +
+			"; appPaused=" + (Application.isMobilePlatform ? "mobile" : "no") +
+			"; memoryAllocated=" + allocated +
+			"; memoryReserved=" + reserved +
+			"; memoryUnusedReserved=" + unused +
+			"; unityLogs=" + _unityLogCount +
+			"; warnings=" + _warningCount + "; errors=" + _errorCount);
+		LogLoadedScenes("heartbeat");
+	}
+
+	private static void LogLoadedScenes(string reason)
+	{
+		for (int i = 0; i < SceneManager.sceneCount; i++)
+		{
+			Scene scene = SceneManager.GetSceneAt(i);
+			if (!scene.IsValid()) continue;
+			GameObject[] roots = scene.GetRootGameObjects();
+			Log("SCENE STATE reason=" + reason + "; index=" + i +
+				"; name=" + scene.name + "; path=" + scene.path +
+				"; loaded=" + scene.isLoaded + "; roots=" + roots.Length);
+			foreach (GameObject root in roots)
+			{
+				if (root == null) continue;
+				Component[] components = root.GetComponents<Component>();
+				string componentNames = string.Join(",", Array.ConvertAll(components,
+					component => component == null ? "<MissingScript>" : component.GetType().FullName));
+				Log("SCENE ROOT name=" + root.name + "; active=" + root.activeInHierarchy +
+					"; layer=" + root.layer + "; children=" + root.transform.childCount +
+					"; components=" + componentNames);
+			}
 		}
 	}
 
@@ -283,21 +347,47 @@ internal static class StartupDiagnostics
 		Log("SCENE LOADED name=" + scene.name + "; path=" + scene.path +
 			"; mode=" + mode + "; buildIndex=" + scene.buildIndex +
 			"; activeScene=" + SceneManager.GetActiveScene().name);
+		LogLoadedScenes("scene loaded " + scene.name);
+	}
+
+	private static void OnSceneUnloaded(Scene scene)
+	{
+		Log("SCENE UNLOADED name=" + scene.name + "; path=" + scene.path +
+			"; activeScene=" + SceneManager.GetActiveScene().name);
+	}
+
+	private static void OnActiveSceneChanged(Scene previous, Scene next)
+	{
+		Log("ACTIVE SCENE CHANGED from=" + previous.name + " (" + previous.path +
+			") to=" + next.name + " (" + next.path + ")");
+	}
+
+	private static void OnLowMemory()
+	{
+		Log("LOW MEMORY notification received by Unity.");
+		Heartbeat("low-memory");
+	}
+
+	private static void OnQuitting()
+	{
+		Log("APPLICATION QUITTING");
 	}
 
 	private static void OnUnityLog(string condition, string stackTrace, LogType type)
 	{
-		if (type == LogType.Log &&
-			condition.IndexOf("Addressable", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("AssetBundle", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("Scene", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("Startup", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("Platform", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("Entitlement", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("Costume", StringComparison.OrdinalIgnoreCase) < 0 &&
-			condition.IndexOf("SaveLoad", StringComparison.OrdinalIgnoreCase) < 0) return;
-		WriteLine(DateTime.UtcNow.ToString("o") + " " + Prefix + " UNITY_" + type +
-			" " + condition + (string.IsNullOrEmpty(stackTrace) ? "" : "\n" + stackTrace));
+		// StartupDiagnostics.Log already wrote its own line before calling Debug.Log.
+		// Skip that echo, but persist every other Unity log from every subsystem.
+		if (!string.IsNullOrEmpty(condition) && condition.StartsWith(Prefix, StringComparison.Ordinal))
+			return;
+		System.Threading.Interlocked.Increment(ref _unityLogCount);
+		if (type == LogType.Warning) System.Threading.Interlocked.Increment(ref _warningCount);
+		if (type == LogType.Error || type == LogType.Exception || type == LogType.Assert)
+			System.Threading.Interlocked.Increment(ref _errorCount);
+		string line = DateTime.UtcNow.ToString("o") + " " + Prefix +
+			" UNITY_" + type + " " + condition;
+		if (!string.IsNullOrEmpty(stackTrace))
+			line += Environment.NewLine + stackTrace;
+		WriteLine(line);
 	}
 
 	private static void WriteLine(string line)
@@ -313,8 +403,51 @@ internal static class StartupDiagnostics
 		}
 		catch (Exception exception)
 		{
-			// Avoid Debug.Log here: this method is also called by Unity's log callback.
 			System.Diagnostics.Trace.WriteLine(Prefix + " log-file write failed: " + exception);
 		}
+	}
+}
+
+internal sealed class GangBeastsRuntimeDiagnosticsHost : MonoBehaviour
+{
+	private float _nextHeartbeat;
+	private int _lastFrame;
+
+	private void Awake()
+	{
+		StartupDiagnostics.Log("DIAGNOSTICS HOST Awake; instance=" + GetInstanceID());
+		_nextHeartbeat = Time.realtimeSinceStartup + 5f;
+	}
+
+	private void Start()
+	{
+		StartupDiagnostics.Log("DIAGNOSTICS HOST Start");
+		StartupDiagnostics.Heartbeat("first-start");
+	}
+
+	private void Update()
+	{
+		_lastFrame = Time.frameCount;
+		if (Time.realtimeSinceStartup < _nextHeartbeat) return;
+		_nextHeartbeat = Time.realtimeSinceStartup + 10f;
+		StartupDiagnostics.Heartbeat("update");
+	}
+
+	private void OnApplicationPause(bool paused)
+	{
+		StartupDiagnostics.Log("APPLICATION PAUSE paused=" + paused +
+			"; frame=" + _lastFrame + "; realtime=" + Time.realtimeSinceStartup);
+		StartupDiagnostics.Heartbeat(paused ? "pause" : "resume");
+	}
+
+	private void OnApplicationFocus(bool focused)
+	{
+		StartupDiagnostics.Log("APPLICATION FOCUS focused=" + focused +
+			"; frame=" + _lastFrame + "; realtime=" + Time.realtimeSinceStartup);
+	}
+
+	private void OnDestroy()
+	{
+		StartupDiagnostics.Log("DIAGNOSTICS HOST OnDestroy; frame=" + _lastFrame);
 	}
 }
