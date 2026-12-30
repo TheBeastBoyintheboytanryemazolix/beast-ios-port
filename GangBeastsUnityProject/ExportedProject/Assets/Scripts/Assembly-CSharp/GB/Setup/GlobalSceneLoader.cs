@@ -570,6 +570,7 @@ namespace GB.Setup
 
 		private IEnumerator LoadGlobal()
 		{
+			StartupDiagnostics.Log("GLOBAL LOAD begin; resourceCaches=" + (_resourceList == null ? -1 : _resourceList.Count) + "; resourceItems=" + (_resourceItemsList == null ? -1 : _resourceItemsList.Count) + "; globalRefNull=" + (_globalAssetRef == null));
 			_needsToReload = false;
 
 			if (_downloader == null)
@@ -604,8 +605,10 @@ namespace GB.Setup
 				}
 			}
 
+			StartupDiagnostics.Log("GLOBAL LOAD dependency download starting; keyCount=" + _downloader.Assets.Count);
 			if (_loadBar != null) _loadBar.UpdateLoad(0);
 			yield return _downloader.Download(0, 50);
+			StartupDiagnostics.Log("GLOBAL LOAD dependency download coroutine returned; status=" + _downloaderStatusForDiagnostics());
 
 			int total = (_resourceList != null ? _resourceList.Count : 0) +
 				(_resourceItemsList != null ? _resourceItemsList.Count : 0);
@@ -630,7 +633,9 @@ namespace GB.Setup
 						markComplete();
 						continue;
 					}
+					StartupDiagnostics.Log("GLOBAL LOAD ResourceCache[" + i + "] LoadData begin; key=" + cache.name);
 					cache.LoadData(markComplete);
+					StartupDiagnostics.Log("GLOBAL LOAD ResourceCache[" + i + "] LoadData returned; status=" + cache.Status + "; loading=" + cache.Loading());
 				}
 			}
 
@@ -644,14 +649,24 @@ namespace GB.Setup
 						markComplete();
 						continue;
 					}
+					StartupDiagnostics.Log("GLOBAL LOAD ResourceObject[" + i + "] LoadData begin; type=" + item.GetType().FullName);
 					item.LoadData(markComplete);
+					StartupDiagnostics.Log("GLOBAL LOAD ResourceObject[" + i + "] LoadData returned; status=" + item.Status);
 				}
 			}
 
+			StartupDiagnostics.Log("GLOBAL LOAD waiting for caches; total=" + total + "; completed=" + completed + "; resourcesLoading=" + GB.Core.Resources.Loading());
+			float nextCacheHeartbeat = Time.unscaledTime + 5f;
 			while (completed < total || GB.Core.Resources.Loading())
 			{
+				if (Time.unscaledTime >= nextCacheHeartbeat)
+				{
+					StartupDiagnostics.Log("GLOBAL LOAD cache heartbeat; total=" + total + "; completed=" + completed + "; resourcesLoading=" + GB.Core.Resources.Loading());
+					nextCacheHeartbeat = Time.unscaledTime + 5f;
+				}
 				yield return null;
 			}
+			StartupDiagnostics.Log("GLOBAL LOAD all caches complete; total=" + total);
 
 			if (_resourceList != null)
 			{
@@ -686,6 +701,7 @@ namespace GB.Setup
 				yield break;
 			}
 
+			StartupDiagnostics.Log("GLOBAL LOAD instantiating Global prefab; runtimeKey=" + _globalAssetRef.RuntimeKey);
 			AsyncOperationHandle<GameObject> globalCreator = _globalAssetRef.InstantiateAsync();
 			while (!globalCreator.IsDone)
 			{
@@ -705,6 +721,7 @@ namespace GB.Setup
 
 			// Match the native path: persist the instantiated Global prefab,
 			// finish the global loading bar, then activate deferred systems in order.
+			StartupDiagnostics.Log("GLOBAL LOAD Global prefab instantiated; name=" + globalCreator.Result.name + "; activating deferred systems=" + (m_DefferedActivators == null ? 0 : m_DefferedActivators.Count));
 			DontDestroyOnLoad(globalCreator.Result);
 			if (_loadBar != null) _loadBar.UpdateLoad(100);
 
@@ -1040,19 +1057,25 @@ namespace GB.Setup
 
 		private IEnumerator Start()
 		{
+			StartupDiagnostics.Log("GLOBAL START entered; object=" + name + "; scene=" + gameObject.scene.path);
 			_startResourcesLoaded = false;
 			Instance = this;
 			_networkSetup = FindObjectOfType<NetworkBootstrapper>();
 
+			StartupDiagnostics.Log("GLOBAL START yielding LoadGlobal");
 			yield return LoadGlobal();
+			StartupDiagnostics.Log("GLOBAL START LoadGlobal returned; needsReload=" + _needsToReload);
 			if (_needsToReload)
 			{
 				Debug.LogError("Global resource loading failed; menu startup is blocked.");
 				yield break;
 			}
 
+			StartupDiagnostics.Log("GLOBAL START invoking PlatformBootstrapper.ForceStart");
 			PlatformBootstrapper.ForceStart(false);
+			StartupDiagnostics.Log("GLOBAL START beginning LoadAsyncResources");
 			yield return LoadAsyncResources();
+			StartupDiagnostics.Log("GLOBAL START LoadAsyncResources returned; needsReload=" + _needsToReload);
 			if (_needsToReload)
 			{
 				Debug.LogError("Asynchronous resource initialization failed; menu startup is blocked.");
@@ -1081,6 +1104,11 @@ namespace GB.Setup
 			}
 
 			yield return FadeLoading();
+		}
+
+		private string _downloaderStatusForDiagnostics()
+		{
+			return _downloader == null ? "<null>" : "assets=" + _downloader.Assets.Count;
 		}
 
 		private bool IsBlocked()
