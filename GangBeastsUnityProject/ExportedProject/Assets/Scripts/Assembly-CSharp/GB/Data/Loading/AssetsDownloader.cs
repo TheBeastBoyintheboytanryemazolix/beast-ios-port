@@ -225,10 +225,13 @@ namespace GB.Data.Loading
 					"; runtimeKey=" + (reference != null ? reference.RuntimeKey : key));
 			}
 
+			Debug.Log("[GB Addressables] Requesting startup dependency download; keyCount=" + Assets.Count + "; mergeMode=Union.");
 			AsyncOperationHandle downloadHandle;
 			try
 			{
 				downloadHandle = Addressables.DownloadDependenciesAsync(Assets, Addressables.MergeMode.Union);
+				Debug.Log("[GB Addressables] DownloadDependenciesAsync returned; valid=" + downloadHandle.IsValid() +
+					"; done=" + (downloadHandle.IsValid() && downloadHandle.IsDone));
 			}
 			catch (Exception exception)
 			{
@@ -239,8 +242,15 @@ namespace GB.Data.Loading
 			}
 
 			float progress = 0f;
+			float nextDiagnostic = Time.unscaledTime + 5f;
 			while (downloadHandle.IsValid() && !downloadHandle.IsDone)
 			{
+				if (Time.unscaledTime >= nextDiagnostic)
+				{
+					Debug.Log("[GB Addressables] Startup download heartbeat; valid=" + downloadHandle.IsValid() +
+						"; status=" + downloadHandle.Status + "; percent=" + downloadHandle.PercentComplete);
+					nextDiagnostic = Time.unscaledTime + 5f;
+				}
 				float current = downloadHandle.PercentComplete;
 				if (current > progress * 1.01f)
 				{
@@ -256,6 +266,9 @@ namespace GB.Data.Loading
 			DownloadingStatus = downloadHandle.IsValid()
 				? downloadHandle.Status
 				: AsyncOperationStatus.Failed;
+			Debug.Log("[GB Addressables] Startup download completed; valid=" + downloadHandle.IsValid() +
+				"; status=" + DownloadingStatus + "; percent=" +
+				(downloadHandle.IsValid() ? downloadHandle.PercentComplete : -1f));
 			IsDownloading = false;
 
 			if (downloadHandle.IsValid())
