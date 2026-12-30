@@ -633,7 +633,7 @@ namespace GB.Setup
 						markComplete();
 						continue;
 					}
-					StartupDiagnostics.Log("GLOBAL LOAD ResourceCache[" + i + "] LoadData begin; key=" + cache.name);
+					StartupDiagnostics.Log("GLOBAL LOAD ResourceCache[" + i + "] LoadData begin; runtimeKey=" + (cache.AssetsCache == null ? "<null>" : cache.AssetsCache.RuntimeKey));
 					cache.LoadData(markComplete);
 					StartupDiagnostics.Log("GLOBAL LOAD ResourceCache[" + i + "] LoadData returned; status=" + cache.Status + "; loading=" + cache.Loading());
 				}
