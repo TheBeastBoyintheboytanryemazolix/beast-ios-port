@@ -234,6 +234,8 @@ internal static class StartupDiagnostics
 	private static bool _installed;
 	private static string _logPath;
 	private static float _lastHeartbeat;
+	private static float _lastReadinessTime;
+	private static string _lastReadiness;
 	private static int _unityLogCount;
 	private static int _errorCount;
 	private static int _warningCount;
@@ -288,7 +290,12 @@ internal static class StartupDiagnostics
 
 	internal static void LogReadiness(string source, string state)
 	{
-		Log("READINESS " + source + " " + state);
+		string value = source + " " + state;
+		float now = Time.unscaledTime;
+		if (value == _lastReadiness && now - _lastReadinessTime < 10f) return;
+		_lastReadiness = value;
+		_lastReadinessTime = now;
+		Log("READINESS " + value);
 	}
 
 	internal static void Heartbeat(string reason)
