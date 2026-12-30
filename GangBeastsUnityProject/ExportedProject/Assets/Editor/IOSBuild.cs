@@ -496,6 +496,7 @@ namespace GangBeasts.CI
 
                 Debug.Log("[GangBeasts CI] Rebuilding recovered Addressables catalog and content bundles.");
                 AddressablesRecoveryBuild.Build();
+                DisableBrokenSsaoForIosBuild();
 
                 BuildReport report = BuildPipeline.BuildPlayer(options);
                 if (report == null || report.summary.result != BuildResult.Succeeded)
