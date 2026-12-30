@@ -780,8 +780,8 @@ namespace GB.Setup
 
 			// Match the native path: persist the instantiated Global prefab,
 			// finish the global loading bar, then activate deferred systems in order.
-			StartupDiagnostics.Log("GLOBAL LOAD Global prefab instantiated; name=" + globalCreator.Result.name + "; activating deferred systems=" + (m_DefferedActivators == null ? 0 : m_DefferedActivators.Count));
-			DontDestroyOnLoad(globalCreator.Result);
+			StartupDiagnostics.Log("GLOBAL LOAD Global prefab instantiated; name=" + globalInstance.name + "; activating deferred systems=" + (m_DefferedActivators == null ? 0 : m_DefferedActivators.Count));
+			DontDestroyOnLoad(globalInstance);
 			if (_loadBar != null) _loadBar.UpdateLoad(100);
 
 			_deferredActivatorsStarted = true;
