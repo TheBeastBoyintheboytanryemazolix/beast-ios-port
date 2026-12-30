@@ -439,6 +439,9 @@ namespace GB.Setup
 
 		private AsyncOperation globalLoader;
 
+		// Keep the Addressables asset handle alive for the manually instantiated persistent Global object.
+		private static AsyncOperationHandle<GameObject> s_GlobalPrefabLoadHandle;
+
 		private SceneLoadTask menuLoader;
 
 		private bool _skipping;
@@ -701,53 +704,77 @@ namespace GB.Setup
 				yield break;
 			}
 
-			StartupDiagnostics.Log("GLOBAL LOAD instantiate call entering; runtimeKey=" + _globalAssetRef.RuntimeKey);
-			AsyncOperationHandle<GameObject> globalCreator;
+			// Split Addressables loading from Unity object creation to isolate the on-device stall.
+			StartupDiagnostics.Log("GLOBAL LOAD asset load call entering; runtimeKey=" + _globalAssetRef.RuntimeKey);
 			try
 			{
-				globalCreator = _globalAssetRef.InstantiateAsync();
-				StartupDiagnostics.Log("GLOBAL LOAD instantiate call returned; valid=" + globalCreator.IsValid() +
-					"; done=" + (globalCreator.IsValid() && globalCreator.IsDone) +
-					"; status=" + (globalCreator.IsValid() ? globalCreator.Status.ToString() : "<invalid>"));
+				s_GlobalPrefabLoadHandle = _globalAssetRef.LoadAssetAsync<GameObject>();
+				StartupDiagnostics.Log("GLOBAL LOAD asset load call returned; valid=" + s_GlobalPrefabLoadHandle.IsValid() +
+					"; done=" + (s_GlobalPrefabLoadHandle.IsValid() && s_GlobalPrefabLoadHandle.IsDone) +
+					"; status=" + (s_GlobalPrefabLoadHandle.IsValid() ? s_GlobalPrefabLoadHandle.Status.ToString() : "<invalid>"));
 			}
 			catch (Exception ex)
 			{
-				StartupDiagnostics.Log("GLOBAL LOAD instantiate call threw " + ex.GetType().FullName + ": " + ex);
+				StartupDiagnostics.Log("GLOBAL LOAD asset load call threw " + ex.GetType().FullName + ": " + ex);
 				_needsToReload = true;
 				yield break;
 			}
 
-			if (!globalCreator.IsValid())
+			if (!s_GlobalPrefabLoadHandle.IsValid())
 			{
-				StartupDiagnostics.Log("GLOBAL LOAD instantiate returned an invalid Addressables handle.");
+				StartupDiagnostics.Log("GLOBAL LOAD asset load returned an invalid Addressables handle.");
 				_needsToReload = true;
 				yield break;
 			}
 
-			float nextInstantiateHeartbeat = Time.unscaledTime + 5f;
-			while (!globalCreator.IsDone)
+			float nextAssetHeartbeat = Time.unscaledTime + 5f;
+			while (!s_GlobalPrefabLoadHandle.IsDone)
 			{
-				if (Time.unscaledTime >= nextInstantiateHeartbeat)
+				if (Time.unscaledTime >= nextAssetHeartbeat)
 				{
-					StartupDiagnostics.Log("GLOBAL LOAD instantiate heartbeat; status=" + globalCreator.Status +
-						"; percent=" + globalCreator.PercentComplete +
+					StartupDiagnostics.Log("GLOBAL LOAD asset load heartbeat; status=" + s_GlobalPrefabLoadHandle.Status +
+						"; percent=" + s_GlobalPrefabLoadHandle.PercentComplete +
 						"; frame=" + Time.frameCount +
 						"; memory=" + UnityEngine.Profiling.Profiler.GetTotalAllocatedMemoryLong());
-					nextInstantiateHeartbeat = Time.unscaledTime + 5f;
+					nextAssetHeartbeat = Time.unscaledTime + 5f;
 				}
 				if (_loadBar != null)
 				{
-					_loadBar.UpdateLoad(90 + Mathf.RoundToInt(globalCreator.PercentComplete * 10f));
+					_loadBar.UpdateLoad(90 + Mathf.RoundToInt(s_GlobalPrefabLoadHandle.PercentComplete * 5f));
 				}
 				yield return null;
 			}
-			StartupDiagnostics.Log("GLOBAL LOAD instantiate operation completed; status=" + globalCreator.Status +
-				"; resultNull=" + (globalCreator.Result == null));
 
-			if (globalCreator.Status != AsyncOperationStatus.Succeeded || globalCreator.Result == null)
+			StartupDiagnostics.Log("GLOBAL LOAD asset load completed; status=" + s_GlobalPrefabLoadHandle.Status +
+				"; resultNull=" + (s_GlobalPrefabLoadHandle.Result == null) +
+				"; resultName=" + (s_GlobalPrefabLoadHandle.Result == null ? "<null>" : s_GlobalPrefabLoadHandle.Result.name));
+			if (s_GlobalPrefabLoadHandle.Status != AsyncOperationStatus.Succeeded || s_GlobalPrefabLoadHandle.Result == null)
 			{
 				_needsToReload = true;
-				Debug.LogError("GlobalSceneLoader failed to instantiate the Global prefab: " + globalCreator.OperationException);
+				Debug.LogError("GlobalSceneLoader failed to load the Global prefab asset: " + s_GlobalPrefabLoadHandle.OperationException);
+				yield break;
+			}
+
+			StartupDiagnostics.Log("GLOBAL LOAD Object.Instantiate entering; prefab=" + s_GlobalPrefabLoadHandle.Result.name +
+				"; frame=" + Time.frameCount);
+			GameObject globalInstance;
+			try
+			{
+				globalInstance = UnityEngine.Object.Instantiate(s_GlobalPrefabLoadHandle.Result);
+				StartupDiagnostics.Log("GLOBAL LOAD Object.Instantiate returned; instanceNull=" + (globalInstance == null) +
+					"; frame=" + Time.frameCount);
+			}
+			catch (Exception ex)
+			{
+				StartupDiagnostics.Log("GLOBAL LOAD Object.Instantiate threw " + ex.GetType().FullName + ": " + ex);
+				_needsToReload = true;
+				yield break;
+			}
+
+			if (globalInstance == null)
+			{
+				_needsToReload = true;
+				Debug.LogError("GlobalSceneLoader instantiated a null Global prefab.");
 				yield break;
 			}
 
